@@ -168,26 +168,22 @@ $('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify({format:'ritmo-v1'
 $('todayLabel').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'short',day:'numeric',month:'short'});$('workouts').innerHTML=['A','B','C'].map(cardPlan).join('')+runCard;$('trainCards').innerHTML=$('workouts').innerHTML;renderHome();renderLibrary();renderHistory();
 // Ilustrações Canvas 2.0: movimento mais fluido, cenário em camadas e renderização eficiente.
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const visibleCanvases=new Set();
-if('IntersectionObserver' in window){
- const canvasObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
-  if(entry.isIntersecting)visibleCanvases.add(entry.target);else visibleCanvases.delete(entry.target);
- }),{rootMargin:'100px'});
- document.querySelectorAll('canvas[data-anim]').forEach(c=>canvasObserver.observe(c));
-}else{document.querySelectorAll('canvas[data-anim]').forEach(c=>visibleCanvases.add(c))}
-if('MutationObserver' in window && typeof canvasObserver!=='undefined'){
- const canvasMutations=new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(node=>{
-  if(node.nodeType!==1)return;
-  if(node.matches?.('canvas[data-anim]'))canvasObserver.observe(node);
-  node.querySelectorAll?.('canvas[data-anim]').forEach(canvas=>canvasObserver.observe(canvas));
- })));
- canvasMutations.observe(document.body,{childList:true,subtree:true});
-}
-function draw(c,t){
- const rect=c.getBoundingClientRect();if(!rect.width||!rect.height)return;
+// As telas de detalhes e de treino recriam seus canvases a cada navegação.
+ // Consulte os elementos atuais, em vez de manter referências a elementos removidos.
+ function drawVisible(t){
+  const modalOpen=!$('modal').hidden;
+  const root=modalOpen?$('modal'):document;
+  const vw=document.documentElement.clientWidth,vh=document.documentElement.clientHeight;
+  root.querySelectorAll('canvas[data-anim]').forEach(c=>{
+   const rect=c.getBoundingClientRect();
+   if(rect.width>0&&rect.height>0&&rect.bottom>0&&rect.right>0&&rect.top<vh&&rect.left<vw)draw(c,t,rect);
+  });
+ }
+ function draw(c,t,rect=c.getBoundingClientRect()){
+ if(!rect.width||!rect.height)return;
  const w=rect.width,h=rect.height,dpr=Math.min(devicePixelRatio||1,2);
  if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
- const g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
+ const g=c.getContext('2d');if(!g)return;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
  const scale=Math.min(w/320,h/200),ox=(w-320*scale)/2,oy=(h-200*scale)/2;
  g.save();g.translate(ox,oy);g.scale(scale,scale);
  const dark=c.hasAttribute('data-dark'),a=c.dataset.anim;
@@ -201,11 +197,12 @@ function draw(c,t){
  function line(a,b,color,width){g.strokeStyle=color;g.lineWidth=width;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke()}
  function circle(pt,r,color){g.fillStyle=color;g.beginPath();g.arc(pt[0],pt[1],r,0,Math.PI*2);g.fill()}
  function ellipse(x,y,rx,ry,col){g.fillStyle=col;g.beginPath();g.ellipse(x,y,rx,ry,0,0,Math.PI*2);g.fill()}
- function roundrect(x,y,ww,hh,r,col){g.fillStyle=col;g.beginPath();g.roundRect(x,y,ww,hh,r);g.fill()}
+ function roundedPath(x,y,ww,hh,r){r=Math.min(r,ww/2,hh/2);g.beginPath();g.moveTo(x+r,y);g.lineTo(x+ww-r,y);g.quadraticCurveTo(x+ww,y,x+ww,y+r);g.lineTo(x+ww,y+hh-r);g.quadraticCurveTo(x+ww,y+hh,x+ww-r,y+hh);g.lineTo(x+r,y+hh);g.quadraticCurveTo(x,y+hh,x,y+hh-r);g.lineTo(x,y+r);g.quadraticCurveTo(x,y,x+r,y);g.closePath()}
+ function roundrect(x,y,ww,hh,r,col){g.fillStyle=col;roundedPath(x,y,ww,hh,r);g.fill()}
  function leg(hip,knee,ankle,end,far=false){line(hip,knee,far?back:pants,18);line(hip,knee,far?'#ffffff22':'#ffffff30',3);line(knee,ankle,far?back:skin,12);line(ankle,end,far?back:shoe,11);line(end,[end[0]+3,end[1]+3],far?back:pants,3)}
  function arm(sh,el,hand,far=false){line(sh,el,far?back:skin,12);line(sh,el,'#ffffff35',2.5);line(el,hand,far?back:skin,9);circle(hand,5,far?back:skin)}
  function torso(hip,sh,head){line(hip,sh,shirt,35);line(hip,sh,'#ffffff35',4);line(sh,head,skin,13);circle(head,14,skin);g.fillStyle=dark?'#244333':'#344b3c';g.beginPath();g.arc(head[0]-2,head[1]-5,13,Math.PI,Math.PI*2.08);g.fill();circle([head[0]+8,head[1]+2],1.5,'#263c32');}
- function bag(x,y){roundrect(x-14,y-5,28,24,7,dark?'#f0b98e':'#bc7e4e');g.strokeStyle=pants;g.lineWidth=2;g.beginPath();g.roundRect(x-6,y-10,12,8,3);g.stroke();circle([x,y+6],2,dark?'#7d573d':'#865536')}
+ function bag(x,y){roundrect(x-14,y-5,28,24,7,dark?'#f0b98e':'#bc7e4e');g.strokeStyle=pants;g.lineWidth=2;roundedPath(x-6,y-10,12,8,3);g.stroke();circle([x,y+6],2,dark?'#7d573d':'#865536')}
  // Sombra acompanha o centro de massa.
  ellipse(160,181,92+Math.abs(run)*7,7,dark?'#061e142e':'#30482b20');
  line([22,186],[298,186],floor,2);
@@ -252,6 +249,7 @@ function draw(c,t){
  a==='lunge'?[[110+28*p,136+24*p],[191+11*p,132+4*p]]:
  a==='push'?[[86,148+5*p],[190-8*p,88+25*p]]:
  a==='row'?[[150,135],[180,66]]:
+ a==='curl'?[[158,135],[160,91]]:
  a==='bridge'?[[210,116-8*p],[146,153-44*p]]:
  a==='calf'?[[145,135-13*p],[155,135-13*p]]:
  a==='plank'?[[85,162],[208,97]]:[[147,149],[173,149]];
@@ -262,15 +260,33 @@ function draw(c,t){
  g.globalAlpha=.18+pulse*.12;g.fillStyle=dark?'#d7f589':'#52764a';g.beginPath();g.arc(286,27,3,0,Math.PI*2);g.fill();g.globalAlpha=1;
  g.restore();
 }
-let lastFrame=0;
-function frame(t){
- if(!document.hidden && t-lastFrame>32){lastFrame=t;visibleCanvases.forEach(c=>{if(c.isConnected)draw(c,t);else visibleCanvases.delete(c)})}
- if(!reduced&&!document.hidden)requestAnimationFrame(frame);
-}
-if(reduced){document.querySelectorAll('canvas[data-anim]').forEach(c=>{if(c.getClientRects().length)draw(c,0)})}
-else requestAnimationFrame(frame);
-document.addEventListener('visibilitychange',()=>{if(!reduced&&!document.hidden){lastFrame=0;requestAnimationFrame(frame)}});
-// Diary additions. The original keys and workout records are retained.
+let lastFrame=-Infinity,animationFrame=null;
+ function queueFrame(){
+  if(animationFrame===null&&!document.hidden)animationFrame=requestAnimationFrame(frame);
+ }
+ function frame(t){
+  animationFrame=null;
+  if(document.hidden)return;
+  if(reduced||t-lastFrame>=32){lastFrame=t;drawVisible(reduced?0:t)}
+  if(!reduced)queueFrame();
+ }
+ // Em movimento reduzido, renderize uma pose estática também em modais novos,
+ // após navegação, rolagem e mudanças de tamanho.
+ if(reduced){
+  if('MutationObserver' in window){
+   const staticObserver=new MutationObserver(queueFrame);
+   staticObserver.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
+  }
+  document.addEventListener('click',queueFrame);
+  document.addEventListener('scroll',queueFrame,true);
+  window.addEventListener('resize',queueFrame);
+ }
+ document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){if(animationFrame!==null)cancelAnimationFrame(animationFrame);animationFrame=null}
+  else{lastFrame=-Infinity;queueFrame()}
+ });
+ queueFrame();
+ // Diary additions. The original keys and workout records are retained.
 const mealNames=['Café da manhã','Lanche da manhã','Almoço','Lanche da tarde','Jantar','Ceia'];
 const foods=[{name:'Arroz branco cozido',protein:2.5,qty:100},{name:'Feijão carioca cozido',protein:4.8,qty:100},{name:'Peito de frango grelhado',protein:32,qty:120},{name:'Arroz integral cozido',protein:2.6,qty:100},{name:'Ovo cozido',qty:1,unit:'unidade'},{name:'Maçã',qty:1,unit:'unidade'},{name:'Mamão',qty:150},{name:'Manga',qty:100},{name:'Laranja',qty:1,unit:'unidade'},{name:'Goma de tapioca hidratada',qty:30},{name:'Queijo minas frescal',qty:50},{name:'Sardinha',qty:100},{name:'Aveia',qty:30},{name:'Pão',qty:1,unit:'unidade'},{name:'Iogurte',qty:170},{name:'Leite',qty:200,unit:'mL'},{name:'Salada',qty:100},{name:'Carne',qty:100},{name:'Batata',qty:100}];
 let diaryDate=today;
