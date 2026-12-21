@@ -10,6 +10,28 @@
 .nav button{min-width:0;padding:9px 4px}.nutri-summary{display:grid;grid-template-columns:1fr 1fr;gap:11px}.nutri-summary button{text-align:left}.nutrition-card{background:#e3ecd8}.water-card{background:#e1edf0}.water-card .num,.nutrition-card .num{font-size:29px;line-height:1.1;letter-spacing:-1.4px;font-weight:850;display:block;margin:8px 0}.water-progress{background:#bdced2;height:9px;border-radius:20px;overflow:hidden}.water-progress i{display:block;background:#367c90;height:100%;border-radius:20px}.water-tools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.water-tools button{background:#fff;border:1px solid #b8d3d8;color:#1f5868;padding:13px 5px;border-radius:13px;font-weight:750}.water-tools button:active,.quickfoods button:active,.btn:active{transform:scale(.98)}.water-panel{background:#dcebef;border-color:#ccdee2}.water-main{display:flex;align-items:center;gap:18px}.water-vessel{width:67px;height:90px;border:3px solid #4f8590;border-radius:12px 12px 22px 22px;overflow:hidden;position:relative;flex:none;background:#f5fbfb}.water-vessel i{position:absolute;bottom:0;left:0;right:0;background:#64a8b9;transition:height .35s}.water-vessel:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#fff7 0%,transparent 35%)}.water-main .num{font-size:34px;font-weight:850;letter-spacing:-1.5px}.water-main small{display:block}.daynav{display:grid;grid-template-columns:42px 1fr 42px;gap:8px;align-items:center}.daynav input{margin:0;text-align:center}.meal-entry{padding:12px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}.meal-entry:last-child{border-bottom:none;padding-bottom:0}.meal-entry .desc{flex:1;min-width:0;overflow-wrap:anywhere}.meal-entry small{display:block}.meal-entry .iconbtn{padding:8px;min-width:36px;font-size:13px}.quickfoods{display:flex;gap:7px;flex-wrap:wrap}.quickfoods button{padding:8px 12px;background:#e7efde;border:1px solid #d6e4ca;border-radius:20px;font-size:12px;font-weight:700}.meal-title{display:flex;justify-content:space-between;align-items:center;gap:8px}.meal-title button{min-height:36px;font-size:13px;padding:7px 12px}.nutri-total{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.nutri-total strong{font-size:24px;display:block;margin-top:5px}.source-links a{font-size:12px;color:#285b4b;text-decoration:underline}.quick-water{display:flex;align-items:center;gap:7px;margin-top:9px}.quick-water button{padding:8px;border-radius:10px;background:#fff;color:#285b70;font-size:12px;font-weight:750;flex:1}.buttonrow{display:flex;gap:8px;flex-wrap:wrap}.buttonrow>*{flex:1}.profileline{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.profileline span{padding:7px 10px;border-radius:9px;background:#edf1e7;font-weight:700;font-size:13px}.saveflash{animation:pop .22s ease}@keyframes pop{50%{transform:scale(1.025)}}@media(max-width:365px){.shell{padding-left:12px;padding-right:12px}.nutri-summary{gap:6px}.nutri-summary .card{padding:12px}.nutri-summary .num{font-size:25px}.water-main .num{font-size:29px}}
 
 .recipe-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.recipe-card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;text-align:left;padding:0;box-shadow:var(--shadow)}.recipe-art{height:88px;display:grid;place-items:center;font-size:39px;background:#e6eddb}.recipe-card:nth-child(3n+2) .recipe-art{background:#f6e6d7}.recipe-card:nth-child(3n+3) .recipe-art{background:#e4ecec}.recipe-copy{padding:12px}.recipe-copy h3{font-size:15px;line-height:1.3;margin-bottom:5px}.recipe-copy small{display:block;line-height:1.4}.recipe-copy .tag{margin-top:8px}.recipe-card:active{transform:scale(.98)}.recipe-banner{background:#e5eedb;border:1px solid #d2e0c5}.ingredient-list{display:grid;gap:0}.ingredient-row{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}.ingredient-row:last-child{border-bottom:0}.ingredient-row strong{font-size:14px;white-space:nowrap}.portion-control{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center;gap:12px}.portion-control b{font-size:24px}.recipe-metric{background:#e9f0df;border-radius:13px;padding:12px}.recipe-metric strong{font-size:22px;display:block}.recipe-search{margin-bottom:10px}.recipe-steps{padding-left:22px;display:grid;gap:8px;line-height:1.5}.recipe-hero{background:#e6eddb;border-radius:18px;padding:15px;display:flex;align-items:center;justify-content:space-between;gap:12px}.recipe-hero .symbol{font-size:48px}.recipe-hero h2{margin:0}.recipe-hero small{display:block;margin-top:5px}@media(min-width:650px){.recipe-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.recipe-art{height:110px}}
+
+/* Motion polish: subtle entrance, tactile feedback and accessible reduced-motion fallback. */
+:root{scroll-behavior:smooth}
+.card,.workout,.recipe-card,.exercise{transition:transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .24s ease,border-color .24s ease}
+.card:hover,.workout:hover,.recipe-card:hover,.exercise:hover{transform:translateY(-3px);box-shadow:0 14px 34px #1f392018}
+.btn,.iconbtn,.tabs button,.nav button,.day{transition:transform .18s ease,background-color .2s ease,box-shadow .2s ease}
+.btn:active,.iconbtn:active,.tabs button:active,.nav button:active,.day:active{transform:scale(.96)}
+.btn:focus-visible,.iconbtn:focus-visible,.tabs button:focus-visible,.nav button:focus-visible{outline-offset:3px}
+.page:not([hidden]){animation:pageEnter .38s cubic-bezier(.2,.75,.25,1) both}
+.page:not([hidden]) .pagehead h1{animation:titleEnter .45s cubic-bezier(.2,.75,.25,1) both}
+.hero{isolation:isolate}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;pointer-events:none;z-index:-1}
+.hero:before{width:180px;height:180px;right:3%;top:-75px;background:#d7f58918;animation:heroFloat 7s ease-in-out infinite}
+.hero:after{width:90px;height:90px;right:30%;bottom:-55px;border:1px solid #d7f58930;animation:heroFloat 9s ease-in-out infinite reverse}
+.progress i,.water-progress i{transition:width .65s cubic-bezier(.2,.8,.2,1)}
+.water-vessel i{transition:height .75s cubic-bezier(.2,.8,.2,1)}
+.toast{animation:toastIn .24s ease-out both}
+@keyframes pageEnter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes titleEnter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes heroFloat{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(-9px,12px,0)}}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
@@ -104,32 +126,77 @@ document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)ret
 document.addEventListener('change',e=>{if(e.target.dataset.habit){state.habits[today]={...(state.habits[today]||{}),[e.target.dataset.habit]:e.target.checked};save();$('habitCount').textContent=habits.filter(x=>state.habits[today][x[0]]).length+'/4'}});
 $('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify({format:'ritmo-v1',records:state.records,habits:state.habits,food:state.food,water:state.water,profile:state.profile},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ritmo-backup-'+today+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let j=JSON.parse(await f.text());if(j.format!=='ritmo-v1'||!Array.isArray(j.records)||j.records.length>10000||!j.records.every(r=>r&&typeof r.id==='string'&&typeof r.name==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(r.date)&&Number.isFinite(r.created)&&(r.type==='run'?Number.isFinite(r.km)&&r.km>0&&Number.isFinite(r.seconds)&&r.seconds>0&&typeof r.effort==='string':r.type==='strength'&&Array.isArray(r.exercises)&&r.exercises.every(x=>exercises.some(e=>e.id===x.id)&&Number.isInteger(x.done)&&x.done>0&&Number.isFinite(x.reps)&&x.reps>0))))throw Error();let by=new Map(state.records.map(r=>[r.id,r]));j.records.forEach(r=>by.set(r.id,r));state.records=[...by.values()];if(j.habits&&typeof j.habits==='object'&&!Array.isArray(j.habits))state.habits={...state.habits,...j.habits};mergeNutrition(j);persist('Backup importado!');renderNutrition()}catch(err){say('Arquivo inválido. Escolha um backup do Ritmo.')}e.target.value=''};
 $('todayLabel').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'short',day:'numeric',month:'short'});$('workouts').innerHTML=['A','B','C'].map(cardPlan).join('')+runCard;$('trainCards').innerHTML=$('workouts').innerHTML;renderHome();renderLibrary();renderHistory();
-// Original articulated canvas illustrations, with a continuous demonstration loop.
+// Ilustrações Canvas 2.0: movimento mais fluido, cenário em camadas e renderização eficiente.
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function draw(c,t){let rect=c.getBoundingClientRect();if(!rect.width||!rect.height)return;const w=rect.width,h=rect.height,dpr=Math.min(devicePixelRatio||1,2);if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}let g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);let scale=Math.min(w/320,h/200),ox=(w-320*scale)/2,oy=(h-200*scale)/2;g.translate(ox,oy);g.scale(scale,scale);let dark=c.hasAttribute('data-dark'),skin=dark?'#efd2aa':'#d99a74',shirt=dark?'#dbf78f':'#36745b',pants=dark?'#9fc1ab':'#243b36',shoe=dark?'#fff4dc':'#f8f6e9',back=dark?'#65917a':'#95a9a0',floor=dark?'#80a891':'#a5b59d';let a=c.dataset.anim,phase=reduced?0.62:t/1000*1.7,p=(1-Math.cos(phase*2))/2,run=Math.sin(phase*3),opp=Math.cos(phase*3);
-function line(a,b,color,width){g.strokeStyle=color;g.lineWidth=width;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke()}
-function poly(points,color,width){g.strokeStyle=color;g.lineWidth=width;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(...points[0]);points.slice(1).forEach(pt=>g.lineTo(...pt));g.stroke()}
-function circle(pt,r,color){g.fillStyle=color;g.beginPath();g.arc(pt[0],pt[1],r,0,7);g.fill()}
-function ellipse(x,y,rx,ry,col){g.fillStyle=col;g.beginPath();g.ellipse(x,y,rx,ry,0,0,7);g.fill()}
-function roundrect(x,y,ww,hh,r,col){g.fillStyle=col;g.beginPath();g.roundRect(x,y,ww,hh,r);g.fill()}
-function leg(hip,knee,ankle,end,far=false){line(hip,knee,far?back:pants,17);line(knee,ankle,far?back:skin,12);line(ankle,end,far?back:shoe,10);line(end,[end[0]+2,end[1]+3],far?back:pants,3)}
-function arm(sh,el,hand,far=false){line(sh,el,far?back:skin,11);line(el,hand,far?back:skin,9);circle(hand,4.7,far?back:skin)}
-function torso(hip,sh,head){line(hip,sh,shirt,33);line(sh,head,skin,12);circle(head,13,skin);g.fillStyle=pants;g.beginPath();g.arc(head[0]-2,head[1]-4,12,Math.PI,Math.PI*2.08);g.fill();circle([head[0]+8,head[1]+2],1.3,pants)}
-function bag(x,y){roundrect(x-13,y-4,26,23,6,dark?'#eeb486':'#bc7e4e');g.strokeStyle=pants;g.lineWidth=2;g.beginPath();g.roundRect(x-5,y-9,10,7,3);g.stroke()}
-ellipse(160,179,110,7,dark?'#ffffff14':'#475b3618');line([28,184],[292,184],floor,1.5);
-if(a==='run'){let hip=[154,107+4*opp],sh=[171,58+4*opp],head=[184,29+4*opp],k1=[154+45*run,142-16*Math.max(0,run)],k2=[154-45*run,142+16*Math.min(0,run)],f1=[k1[0]-25*opp,173-27*Math.max(0,-opp)],f2=[k2[0]+25*opp,173-27*Math.max(0,opp)];leg(hip,k2,f2,[f2[0]+16,f2[1]+3],true);arm(sh,[sh[0]-26*run-11,88],[sh[0]-36*run+17,78],true);leg(hip,k1,f1,[f1[0]+16,f1[1]+3]);torso(hip,sh,head);arm(sh,[sh[0]+28*run-13,88],[sh[0]+38*run+15,78]);for(let i=0;i<3;i++)line([38+i*9,85+i*19],[66+i*12,85+i*19],floor,2)}
-else if(a==='squat'){let hip=[146-39*p,94+35*p],sh=[153-10*p,46+46*p],head=[160+1*p,20+46*p],k=[164+18*p,139+4*p],ank=[151,171];leg(hip,[k[0]-9,k[1]],[ank[0]-8,171],[ank[0]+9,175],true);leg(hip,k,ank,[170,175]);torso(hip,sh,head);arm(sh,[180+8*p,75+15*p],[208+12*p,73+10*p])}
-else if(a==='lunge'){let hip=[154,95+36*p],sh=[154,47+36*p],head=[159,20+36*p];leg(hip,[110+28*p,136+24*p],[88,171],[106,175],true);leg(hip,[191+11*p,132+4*p],[210,171],[228,175]);torso(hip,sh,head);arm(sh,[141,81+36*p],[151,101+36*p]);}
-else if(a==='push'){roundrect(215,110,68,8,3,back);roundrect(226,118,7,62,2,back);roundrect(270,118,7,62,2,back);let hip=[126,126+14*p],sh=[190-8*p,88+25*p],head=[213-7*p,71+25*p],ank=[46,169];leg(hip,[86,148+5*p],ank,[31,177]);torso(hip,sh,head);arm(sh,[208-32*p,99+22*p],[229,107]);}
-else if(a==='row'){let hip=[132,98],sh=[180,66],head=[205,52],k=[150,135],ank=[142,171];leg(hip,[142,136],[133,171],[151,175],true);leg(hip,k,ank,[162,175]);torso(hip,sh,head);arm(sh,[186-38*p,106-32*p],[187-28*p,141-40*p]);bag(187-28*p,147-40*p)}
-else if(a==='curl'){let hip=[150,94],sh=[155,48],head=[159,19];leg(hip,[143,135],[143,171],[163,175],true);leg(hip,[158,135],[159,171],[179,175]);torso(hip,sh,head);arm(sh,[160,91],[177+12*p,128-59*p]);bag(177+12*p,134-59*p)}
-else if(a==='bridge'){let hip=[146,153-44*p],sh=[83,158],head=[55,164];leg(hip,[210,116-8*p],[241,171],[258,175],true);leg(hip,[207,115-8*p],[236,171],[254,175]);torso(hip,sh,head);arm(sh,[112,172],[145,174]);}
-else if(a==='calf'){let hip=[150,95-17*p],sh=[150,47-17*p],head=[157,20-17*p];leg(hip,[145,135-13*p],[143,171-14*p],[160,175],true);leg(hip,[155,135-13*p],[155,171-14*p],[173,175]);torso(hip,sh,head);arm(sh,[171,76-17*p],[184,83-17*p])}
-else if(a==='plank'){let hip=[145,126],sh=[208,97],head=[232,81];leg(hip,[85,162],[57,170],[42,174]);torso(hip,sh,head);arm(sh,[207,164],[244,174]);line([65,175],[262,175],floor,3)}
-else if(a==='angel'){ellipse(160,104,117,81,dark?'#ffffff10':'#94ad801b');let hip=[160,124],sh=[160,70],head=[160,43];leg(hip,[147,149],[146,174],[143,181],true);leg(hip,[173,149],[174,174],[177,181]);torso(hip,sh,head);let angle=1.1+2*p;for(let s of [-1,1]){let shoulder=[160+s*12,72],el=[160+s*(12+34*Math.sin(angle)),72-34*Math.cos(angle)],hand=[160+s*(12+67*Math.sin(angle)),72-67*Math.cos(angle)];arm(shoulder,el,hand)}}
+const visibleCanvases=new Set();
+if('IntersectionObserver' in window){
+ const canvasObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  if(entry.isIntersecting)visibleCanvases.add(entry.target);else visibleCanvases.delete(entry.target);
+ }),{rootMargin:'100px'});
+ document.querySelectorAll('canvas[data-anim]').forEach(c=>canvasObserver.observe(c));
+}else{document.querySelectorAll('canvas[data-anim]').forEach(c=>visibleCanvases.add(c))}
+function draw(c,t){
+ const rect=c.getBoundingClientRect();if(!rect.width||!rect.height)return;
+ const w=rect.width,h=rect.height,dpr=Math.min(devicePixelRatio||1,2);
+ if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
+ const g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
+ const scale=Math.min(w/320,h/200),ox=(w-320*scale)/2,oy=(h-200*scale)/2;
+ g.save();g.translate(ox,oy);g.scale(scale,scale);
+ const dark=c.hasAttribute('data-dark'),a=c.dataset.anim;
+ const skin=dark?'#f3d4b3':'#d99a74',shirt=dark?'#dcf78f':'#36745b',pants=dark?'#a9c8b4':'#243b36',shoe=dark?'#fff4dc':'#f8f6e9',back=dark?'#86aa91':'#a1b4a2',floor=dark?'#9bb9a0':'#a5b59d';
+ const phase=reduced?1.05:t/1000*1.55,p=(1-Math.cos(phase*2))/2,run=Math.sin(phase*3),opp=Math.cos(phase*3),breath=Math.sin(phase*1.4)*1.4;
+ // Fundo com luz suave, formas orgânicas e chão em perspectiva.
+ const bg=g.createLinearGradient(0,0,320,200);bg.addColorStop(0,dark?'#24553f':'#f0f4e9');bg.addColorStop(1,dark?'#123b2e':'#dce8d5');g.fillStyle=bg;g.fillRect(0,0,320,200);
+ g.globalAlpha=dark?.13:.28;g.fillStyle=dark?'#d7f589':'#ffffff';g.beginPath();g.arc(260,35,35+Math.sin(phase)*2,0,Math.PI*2);g.fill();g.beginPath();g.arc(45,145,24,0,Math.PI*2);g.fill();g.globalAlpha=1;
+ g.strokeStyle=dark?'#ffffff20':'#66845b20';g.lineWidth=1;
+ for(let i=0;i<5;i++){g.beginPath();g.moveTo(20+i*65,185);g.lineTo(75+i*65,200);g.stroke()}
+ function line(a,b,color,width){g.strokeStyle=color;g.lineWidth=width;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke()}
+ function circle(pt,r,color){g.fillStyle=color;g.beginPath();g.arc(pt[0],pt[1],r,0,Math.PI*2);g.fill()}
+ function ellipse(x,y,rx,ry,col){g.fillStyle=col;g.beginPath();g.ellipse(x,y,rx,ry,0,0,Math.PI*2);g.fill()}
+ function roundrect(x,y,ww,hh,r,col){g.fillStyle=col;g.beginPath();g.roundRect(x,y,ww,hh,r);g.fill()}
+ function leg(hip,knee,ankle,end,far=false){line(hip,knee,far?back:pants,18);line(hip,knee,far?'#ffffff22':'#ffffff30',3);line(knee,ankle,far?back:skin,12);line(ankle,end,far?back:shoe,11);line(end,[end[0]+3,end[1]+3],far?back:pants,3)}
+ function arm(sh,el,hand,far=false){line(sh,el,far?back:skin,12);line(sh,el,'#ffffff35',2.5);line(el,hand,far?back:skin,9);circle(hand,5,far?back:skin)}
+ function torso(hip,sh,head){line(hip,sh,shirt,35);line(hip,sh,'#ffffff35',4);line(sh,head,skin,13);circle(head,14,skin);g.fillStyle=dark?'#244333':'#344b3c';g.beginPath();g.arc(head[0]-2,head[1]-5,13,Math.PI,Math.PI*2.08);g.fill();circle([head[0]+8,head[1]+2],1.5,'#263c32');}
+ function bag(x,y){roundrect(x-14,y-5,28,24,7,dark?'#f0b98e':'#bc7e4e');g.strokeStyle=pants;g.lineWidth=2;g.beginPath();g.roundRect(x-6,y-10,12,8,3);g.stroke();circle([x,y+6],2,dark?'#7d573d':'#865536')}
+ // Sombra acompanha o centro de massa.
+ ellipse(160,181,92+Math.abs(run)*7,7,dark?'#061e142e':'#30482b20');
+ line([22,186],[298,186],floor,2);
+ // Pequenos traços de movimento na corrida.
+ if(a==='run'){g.globalAlpha=.25;for(let i=0;i<4;i++){let x=((t/18+i*82)%350)-20;line([x,72+i*19],[x+22,72+i*19],dark?'#e1f5c4':'#668c5c',2)}g.globalAlpha=1}
+ if(a==='run'){
+  const bob=4*opp,hip=[154,107+bob+breath],sh=[171,58+bob],head=[184,29+bob],k1=[154+45*run,142-16*Math.max(0,run)],k2=[154-45*run,142+16*Math.min(0,run)],f1=[k1[0]-25*opp,173-27*Math.max(0,-opp)],f2=[k2[0]+25*opp,173-27*Math.max(0,opp)];
+  leg(hip,k2,f2,[f2[0]+16,f2[1]+3],true);arm(sh,[sh[0]-26*run-11,88],[sh[0]-36*run+17,78],true);leg(hip,k1,f1,[f1[0]+16,f1[1]+3]);torso(hip,sh,head);arm(sh,[sh[0]+28*run-13,88],[sh[0]+38*run+15,78]);
+  // Partículas discretas sob os pés.
+  g.globalAlpha=.5;for(let i=0;i<3;i++)circle([90+i*12+(t/45%18),167+i%2*5],2,dark?'#e2f3c5':'#6c8b5b');g.globalAlpha=1;
+ }else if(a==='squat'){
+  let hip=[146-39*p,94+35*p],sh=[153-10*p,46+46*p],head=[160,20+46*p],k=[164+18*p,139+4*p],ank=[151,171];leg(hip,[k[0]-9,k[1]],[ank[0]-8,171],[ank[0]+9,175],true);leg(hip,k,ank,[170,175]);torso(hip,sh,head);arm(sh,[180+8*p,75+15*p],[208+12*p,73+10*p]);
+ }else if(a==='lunge'){
+  let hip=[154,95+36*p],sh=[154,47+36*p],head=[159,20+36*p];leg(hip,[110+28*p,136+24*p],[88,171],[106,175],true);leg(hip,[191+11*p,132+4*p],[210,171],[228,175]);torso(hip,sh,head);arm(sh,[141,81+36*p],[151,101+36*p]);
+ }else if(a==='push'){
+  roundrect(215,110,68,8,3,back);roundrect(226,118,7,62,2,back);roundrect(270,118,7,62,2,back);let hip=[126,126+14*p],sh=[190-8*p,88+25*p],head=[213-7*p,71+25*p],ank=[46,169];leg(hip,[86,148+5*p],ank,[31,177]);torso(hip,sh,head);arm(sh,[208-32*p,99+22*p],[229,107]);
+ }else if(a==='row'){
+  let hip=[132,98],sh=[180,66],head=[205,52],k=[150,135],ank=[142,171];leg(hip,[142,136],[133,171],[151,175],true);leg(hip,k,ank,[162,175]);torso(hip,sh,head);arm(sh,[186-38*p,106-32*p],[187-28*p,141-40*p]);bag(187-28*p,147-40*p);
+ }else if(a==='curl'){
+  let hip=[150,94],sh=[155,48],head=[159,19];leg(hip,[143,135],[143,171],[163,175],true);leg(hip,[158,135],[159,171],[179,175]);torso(hip,sh,head);arm(sh,[160,91],[177+12*p,128-59*p]);bag(177+12*p,134-59*p);
+ }else if(a==='bridge'){
+  let hip=[146,153-44*p],sh=[83,158],head=[55,164];leg(hip,[210,116-8*p],[241,171],[258,175],true);leg(hip,[207,115-8*p],[236,171],[254,175]);torso(hip,sh,head);arm(sh,[112,172],[145,174]);
+ }else if(a==='calf'){
+  let hip=[150,95-17*p],sh=[150,47-17*p],head=[157,20-17*p];leg(hip,[145,135-13*p],[143,171-14*p],[160,175],true);leg(hip,[155,135-13*p],[155,171-14*p],[173,175]);torso(hip,sh,head);arm(sh,[171,76-17*p],[184,83-17*p]);
+ }else if(a==='plank'){
+  let hip=[145,126],sh=[208,97],head=[232,81];leg(hip,[85,162],[57,170],[42,174]);torso(hip,sh,head);arm(sh,[207,164],[244,174]);line([65,175],[262,175],floor,3);
+ }else if(a==='angel'){
+  ellipse(160,104,117,81,dark?'#ffffff10':'#94ad801b');let hip=[160,124],sh=[160,70],head=[160,43];leg(hip,[147,149],[146,174],[143,181],true);leg(hip,[173,149],[174,174],[177,181]);torso(hip,sh,head);let angle=1.1+2*p;for(let side of [-1,1]){let shoulder=[160+side*12,72],el=[160+side*(12+34*Math.sin(angle)),72-34*Math.cos(angle)],hand=[160+side*(12+67*Math.sin(angle)),72-67*Math.cos(angle)];arm(shoulder,el,hand)}
+ }
+ g.restore();
 }
-function frame(t){document.querySelectorAll('canvas[data-anim]').forEach(c=>{if(c.getClientRects().length)draw(c,t)});requestAnimationFrame(frame)}requestAnimationFrame(frame);
-
+let lastFrame=0;
+function frame(t){
+ if(!document.hidden && t-lastFrame>32){lastFrame=t;visibleCanvases.forEach(c=>{if(c.isConnected)draw(c,t);else visibleCanvases.delete(c)})}
+ if(!reduced)requestAnimationFrame(frame);
+}
+if(reduced){document.querySelectorAll('canvas[data-anim]').forEach(c=>{if(c.getClientRects().length)draw(c,0)})}
+else requestAnimationFrame(frame);
+document.addEventListener('visibilitychange',()=>{if(!reduced&&!document.hidden){lastFrame=0;requestAnimationFrame(frame)}});
 // Diary additions. The original keys and workout records are retained.
 const mealNames=['Café da manhã','Lanche da manhã','Almoço','Lanche da tarde','Jantar','Ceia'];
 const foods=[{name:'Arroz branco cozido',protein:2.5,qty:100},{name:'Feijão carioca cozido',protein:4.8,qty:100},{name:'Peito de frango grelhado',protein:32,qty:120},{name:'Arroz integral cozido',protein:2.6,qty:100},{name:'Ovo cozido',qty:1,unit:'unidade'},{name:'Maçã',qty:1,unit:'unidade'},{name:'Mamão',qty:150},{name:'Manga',qty:100},{name:'Laranja',qty:1,unit:'unidade'},{name:'Goma de tapioca hidratada',qty:30},{name:'Queijo minas frescal',qty:50},{name:'Sardinha',qty:100},{name:'Aveia',qty:30},{name:'Pão',qty:1,unit:'unidade'},{name:'Iogurte',qty:170},{name:'Leite',qty:200,unit:'mL'},{name:'Salada',qty:100},{name:'Carne',qty:100},{name:'Batata',qty:100}];
