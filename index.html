@@ -135,6 +135,14 @@ if('IntersectionObserver' in window){
  }),{rootMargin:'100px'});
  document.querySelectorAll('canvas[data-anim]').forEach(c=>canvasObserver.observe(c));
 }else{document.querySelectorAll('canvas[data-anim]').forEach(c=>visibleCanvases.add(c))}
+if('MutationObserver' in window && typeof canvasObserver!=='undefined'){
+ const canvasMutations=new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(node=>{
+  if(node.nodeType!==1)return;
+  if(node.matches?.('canvas[data-anim]'))canvasObserver.observe(node);
+  node.querySelectorAll?.('canvas[data-anim]').forEach(canvas=>canvasObserver.observe(canvas));
+ })));
+ canvasMutations.observe(document.body,{childList:true,subtree:true});
+}
 function draw(c,t){
  const rect=c.getBoundingClientRect();if(!rect.width||!rect.height)return;
  const w=rect.width,h=rect.height,dpr=Math.min(devicePixelRatio||1,2);
@@ -192,7 +200,7 @@ function draw(c,t){
 let lastFrame=0;
 function frame(t){
  if(!document.hidden && t-lastFrame>32){lastFrame=t;visibleCanvases.forEach(c=>{if(c.isConnected)draw(c,t);else visibleCanvases.delete(c)})}
- if(!reduced)requestAnimationFrame(frame);
+ if(!reduced&&!document.hidden)requestAnimationFrame(frame);
 }
 if(reduced){document.querySelectorAll('canvas[data-anim]').forEach(c=>{if(c.getClientRects().length)draw(c,0)})}
 else requestAnimationFrame(frame);
