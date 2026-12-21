@@ -192,7 +192,7 @@ function draw(c,t){
  g.save();g.translate(ox,oy);g.scale(scale,scale);
  const dark=c.hasAttribute('data-dark'),a=c.dataset.anim;
  const skin=dark?'#f3d4b3':'#d99a74',shirt=dark?'#dcf78f':'#36745b',pants=dark?'#a9c8b4':'#243b36',shoe=dark?'#fff4dc':'#f8f6e9',back=dark?'#86aa91':'#a1b4a2',floor=dark?'#9bb9a0':'#a5b59d';
- const phase=reduced?1.05:t/1000*1.55,p=(1-Math.cos(phase*2))/2,run=Math.sin(phase*3),opp=Math.cos(phase*3),breath=Math.sin(phase*1.4)*1.4;
+ const phase=reduced?1.05:-t/1000*1.55,p=(1-Math.cos(phase*2))/2,run=Math.sin(phase*3),opp=Math.cos(phase*3),breath=Math.sin(phase*1.4)*1.4;
  // Fundo com luz suave, formas orgânicas e chão em perspectiva.
  const bg=g.createLinearGradient(0,0,320,200);bg.addColorStop(0,dark?'#24553f':'#f0f4e9');bg.addColorStop(1,dark?'#123b2e':'#dce8d5');g.fillStyle=bg;g.fillRect(0,0,320,200);
  g.globalAlpha=dark?.13:.28;g.fillStyle=dark?'#d7f589':'#ffffff';g.beginPath();g.arc(260,35,35+Math.sin(phase)*2,0,Math.PI*2);g.fill();g.beginPath();g.arc(45,145,24,0,Math.PI*2);g.fill();g.globalAlpha=1;
@@ -210,12 +210,12 @@ function draw(c,t){
  ellipse(160,181,92+Math.abs(run)*7,7,dark?'#061e142e':'#30482b20');
  line([22,186],[298,186],floor,2);
  // Pequenos traços de movimento na corrida.
- if(a==='run'){g.globalAlpha=.25;for(let i=0;i<4;i++){let x=((t/18+i*82)%350)-20;line([x,72+i*19],[x+22,72+i*19],dark?'#e1f5c4':'#668c5c',2)}g.globalAlpha=1}
+ if(a==='run'){g.globalAlpha=.25;for(let i=0;i<4;i++){let x=330-((t/18+i*82)%350);line([x,72+i*19],[x+22,72+i*19],dark?'#e1f5c4':'#668c5c',2)}g.globalAlpha=1}
  if(a==='run'){
   const bob=4*opp,hip=[154,107+bob+breath],sh=[171,58+bob],head=[184,29+bob],k1=[154+45*run,142-16*Math.max(0,run)],k2=[154-45*run,142+16*Math.min(0,run)],f1=[k1[0]-25*opp,173-27*Math.max(0,-opp)],f2=[k2[0]+25*opp,173-27*Math.max(0,opp)];
   leg(hip,k2,f2,[f2[0]+16,f2[1]+3],true);arm(sh,[sh[0]-26*run-11,88],[sh[0]-36*run+17,78],true);leg(hip,k1,f1,[f1[0]+16,f1[1]+3]);torso(hip,sh,head);arm(sh,[sh[0]+28*run-13,88],[sh[0]+38*run+15,78]);
   // Partículas discretas sob os pés.
-  g.globalAlpha=.5;for(let i=0;i<3;i++)circle([90+i*12+(t/45%18),167+i%2*5],2,dark?'#e2f3c5':'#6c8b5b');g.globalAlpha=1;
+  g.globalAlpha=.5;for(let i=0;i<3;i++)circle([90+i*12-(t/45%18),167+i%2*5],2,dark?'#e2f3c5':'#6c8b5b');g.globalAlpha=1;
  }else if(a==='squat'){
   let hip=[146-39*p,94+35*p],sh=[153-10*p,46+46*p],head=[160,20+46*p],k=[164+18*p,139+4*p],ank=[151,171];leg(hip,[k[0]-9,k[1]],[ank[0]-8,171],[ank[0]+9,175],true);leg(hip,k,ank,[170,175]);torso(hip,sh,head);arm(sh,[180+8*p,75+15*p],[208+12*p,73+10*p]);
  }else if(a==='lunge'){
