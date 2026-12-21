@@ -32,6 +32,46 @@
 @keyframes heroFloat{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(-9px,12px,0)}}
 @keyframes toastIn{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* Ritmo Motion System — acabamento visual consistente e acessível. */
+:root{--motion-ease:cubic-bezier(.22,.75,.25,1);--motion-fast:180ms;--motion-base:320ms}
+.hero{box-shadow:0 18px 48px #163e2b20}
+.hero canvas{filter:drop-shadow(0 12px 12px #0b2c1c20);transform-origin:50% 70%;animation:heroCharacter 5.5s ease-in-out infinite}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:8px}
+.hero .eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px #d7f58920;animation:statusPulse 2.2s ease-out infinite}
+.workout{border:1px solid #dce5d8;box-shadow:0 5px 18px #1f39200a;transition:transform .28s var(--motion-ease),box-shadow .28s var(--motion-ease)}
+.workout:hover{transform:translateY(-5px) scale(1.012);box-shadow:0 16px 30px #1f39201a}
+.workout canvas,.exercise canvas,.demo{position:relative;isolation:isolate}
+.workout canvas{background-image:linear-gradient(135deg,#ffffff38,transparent 58%)}
+.exercise{border-radius:17px;padding:9px;transition:background .22s ease,transform .22s var(--motion-ease)}
+.exercise:hover{background:#ffffffb8}
+.recipe-card{transition:transform .25s var(--motion-ease),box-shadow .25s ease}
+.recipe-card:hover{transform:translateY(-4px) scale(1.01);box-shadow:0 14px 28px #1f392018}
+.recipe-art{position:relative;overflow:hidden}
+.recipe-art:after{content:"";position:absolute;inset:-60% auto -60% -35%;width:30%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,#ffffff80,transparent);animation:recipeShine 6s ease-in-out infinite}
+.nav button{position:relative;transition:color .2s ease,background .2s ease,transform .2s ease}
+.nav button.active{box-shadow:inset 0 0 0 1px #d9e8cb}
+.nav button.active:after{content:"";position:absolute;top:2px;width:18px;height:3px;border-radius:5px;background:#86a95b}
+.water-vessel{box-shadow:inset 0 0 0 1px #ffffff90,0 8px 18px #24576a12}
+.water-vessel i{background:linear-gradient(180deg,#8dc7d2,#4f94a7)}
+.water-vessel i:after{content:"";position:absolute;top:0;left:-20%;width:140%;height:5px;background:#ffffff70;border-radius:50%;animation:waterRipple 2.8s ease-in-out infinite}
+.progress,.water-progress{box-shadow:inset 0 1px 2px #183c2510}
+.progress i,.water-progress i{position:relative;overflow:hidden}
+.progress i:after,.water-progress i:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent,#ffffff70,transparent);transform:translateX(-120%);animation:progressShimmer 3.8s ease-in-out infinite}
+.card{transition:transform .25s var(--motion-ease),box-shadow .25s ease,border-color .25s ease}
+.card:focus-within{border-color:#b8cda7;box-shadow:0 10px 28px #24452a12}
+.page:not([hidden]) .card,.page:not([hidden]) .workout,.page:not([hidden]) .recipe-card{animation:contentRise .42s var(--motion-ease) both}
+.page:not([hidden]) .card:nth-child(2),.page:not([hidden]) .workout:nth-child(2){animation-delay:45ms}
+.page:not([hidden]) .card:nth-child(3),.page:not([hidden]) .workout:nth-child(3){animation-delay:85ms}
+.page:not([hidden]) .card:nth-child(4),.page:not([hidden]) .workout:nth-child(4){animation-delay:125ms}
+.toast{backdrop-filter:blur(12px);box-shadow:0 10px 30px #0b211b30}
+@keyframes heroCharacter{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(.35deg)}}
+@keyframes statusPulse{0%{box-shadow:0 0 0 0 #d7f58965}70%{box-shadow:0 0 0 7px #d7f58900}100%{box-shadow:0 0 0 0 #d7f58900}}
+@keyframes recipeShine{0%,62%{left:-35%}82%,100%{left:125%}}
+@keyframes waterRipple{0%,100%{transform:translateX(-4%) scaleX(.96)}50%{transform:translateX(4%) scaleX(1.04)}}
+@keyframes progressShimmer{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+@keyframes contentRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.hero canvas{animation:none}.recipe-art:after,.progress i:after,.water-progress i:after,.water-vessel i:after{animation:none}.page:not([hidden]) .card,.page:not([hidden]) .workout,.page:not([hidden]) .recipe-card{animation:none}}
 </style>
 </head>
 <body>
@@ -195,6 +235,31 @@ function draw(c,t){
  }else if(a==='angel'){
   ellipse(160,104,117,81,dark?'#ffffff10':'#94ad801b');let hip=[160,124],sh=[160,70],head=[160,43];leg(hip,[147,149],[146,174],[143,181],true);leg(hip,[173,149],[174,174],[177,181]);torso(hip,sh,head);let angle=1.1+2*p;for(let side of [-1,1]){let shoulder=[160+side*12,72],el=[160+side*(12+34*Math.sin(angle)),72-34*Math.cos(angle)],hand=[160+side*(12+67*Math.sin(angle)),72-67*Math.cos(angle)];arm(shoulder,el,hand)}
  }
+ // Camada de acabamento: luz ambiente, respiração visual, articulações e partículas sutis.
+ const pulse=.5+.5*Math.sin(phase*2.1);
+ const glow=g.createRadialGradient(160,95,12,160,95,132);
+ glow.addColorStop(0,dark?'#d7f58914':'#ffffff55');glow.addColorStop(1,'#ffffff00');
+ g.fillStyle=glow;g.fillRect(18,8,284,174);
+ // Pontos de luz flutuantes dão profundidade sem competir com a demonstração.
+ for(let i=0;i<7;i++){
+  const x=35+((i*47+t/(reduced?1:95))%250),y=28+(i*31%128)+Math.sin(phase+i)*4;
+  g.globalAlpha=.12+.12*pulse;circle([x,y],1.2+(i%3)*.45,dark?'#e8f6c9':'#64865a');
+ }
+ g.globalAlpha=1;
+ // Contorno de destaque e detalhes de articulação discretos.
+ const joints=a==='run'?[[154+45*run,142-16*Math.max(0,run)],[154-45*run,142+16*Math.min(0,run)],[171,58+4*opp]]:
+ a==='squat'?[[164+18*p,139+4*p],[153-10*p,46+46*p]]:
+ a==='lunge'?[[110+28*p,136+24*p],[191+11*p,132+4*p]]:
+ a==='push'?[[86,148+5*p],[190-8*p,88+25*p]]:
+ a==='row'?[[150,135],[180,66]]:
+ a==='bridge'?[[210,116-8*p],[146,153-44*p]]:
+ a==='calf'?[[145,135-13*p],[155,135-13*p]]:
+ a==='plank'?[[85,162],[208,97]]:[[147,149],[173,149]];
+ joints.forEach((pt,i)=>{circle(pt,4.2,dark?'#d7f589':'#f5f7e9');circle(pt,2,dark?'#416b4c':'#73966a')});
+ // Selo de movimento no canto: pulsação suave sincronizada com o ciclo.
+ g.globalAlpha=.75;g.strokeStyle=dark?'#d7f58970':'#52764a55';g.lineWidth=1.4;
+ g.beginPath();g.arc(286,27,8+pulse*2,0,Math.PI*2);g.stroke();
+ g.globalAlpha=.18+pulse*.12;g.fillStyle=dark?'#d7f589':'#52764a';g.beginPath();g.arc(286,27,3,0,Math.PI*2);g.fill();g.globalAlpha=1;
  g.restore();
 }
 let lastFrame=0;
