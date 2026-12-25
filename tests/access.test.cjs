@@ -4,7 +4,7 @@ const html=source('index.html');
 const core=source('ritmo-core.js'),auth=source('access.js');
 const delay=()=>new Promise(r=>setImmediate(r));
 function harness({legacy=null,config={},fake=null,realCore=false}={}){
- const nodes=new Map(),events={},local={},session={},saves=[],booted=[];
+ const nodes=new Map(),events={},local={},session={},saves=[],booted=[],intervals=new Map();let tickId=0,clock=Date.now();class TestDate extends Date{static now(){return clock}}
  if(legacy)local['ritmo-fit-v1']=JSON.stringify(legacy);
  class Node{
   constructor(id){this.id=id;this.value='';this.hidden=false;this.style={};this.dataset={};this.children=[];this.isConnected=true;this._text='';this._html='';this.classList={toggle(){},add(){},remove(){}}}
@@ -21,12 +21,12 @@ function harness({legacy=null,config={},fake=null,realCore=false}={}){
  const hero=new Node('hero'),canvas=new Node('heroCanvas');canvas.dataset.anim='run';canvas.closest=()=>hero;
  const document={getElementById:id=>nodes.get(id)||null,querySelector:q=>q==='.hero canvas'?canvas:null,querySelectorAll:q=>q==='.page'?['home','train','run','history','nutrition'].map(id=>nodes.get(id)):[],body:new Node('body'),head:new Node('head'),hidden:false,documentElement:{clientWidth:390,clientHeight:844},addEventListener:(k,fn)=>(events[k]??=[]).push(fn),activeElement:null};
  const store=o=>({getItem:k=>o[k]??null,setItem:(k,v)=>o[k]=String(v),removeItem:k=>delete o[k]});
- const context={document,location:{origin:'https://basbruno.github.io',pathname:'/ritmo-fitness/',hash:'',reload(){},replace(){}},localStorage:store(local),sessionStorage:store(session),URL,URLSearchParams,Blob,Date,atob,console,matchMedia:()=>({matches:false}),requestAnimationFrame:()=>1,cancelAnimationFrame(){},setInterval:()=>1,clearInterval(){},setTimeout:()=>1,clearTimeout(){},confirm:()=>true,devicePixelRatio:1,navigator:{},scrollTo(){},addEventListener(){},RITMO_CONFIG:config,supabase:fake?{createClient:()=>fake}:null};
+ const context={document,location:{origin:'https://basbruno.github.io',pathname:'/ritmo-fitness/',hash:'',reload(){},replace(){}},localStorage:store(local),sessionStorage:store(session),URL,URLSearchParams,Blob,Date:TestDate,atob,console,matchMedia:()=>({matches:false}),requestAnimationFrame:()=>1,cancelAnimationFrame(){},setInterval:fn=>{intervals.set(++tickId,fn);return tickId},clearInterval:id=>intervals.delete(id),setTimeout:()=>1,clearTimeout(){},confirm:()=>true,devicePixelRatio:1,navigator:{},scrollTo(){},addEventListener(){},RITMO_CONFIG:config,supabase:fake?{createClient:()=>fake}:null};
  context.window=context;vm.createContext(context);
- if(realCore){vm.runInContext(core,context);const original=context.bootRitmo;context.bootRitmo=c=>{booted.push(c);const old=c.save;c.save=state=>{saves.push(JSON.parse(JSON.stringify(state)));return old(state)};original(c)}}
+ if(realCore){const instrumented=core.replace(/\n};\s*$/, "\nwindow.__ritmoTest={exercises,plans,modality,strengthRecord,draw,showExercise,startPlan,openSessionExercise,finishSession,nav,coach:RitmoCoach,read:()=>state,setFilter:value=>{filter=value;renderLibrary()},setHistory:value=>{histFilter=value;renderHistory()}};\n};");vm.runInContext(instrumented,context);const original=context.bootRitmo;context.bootRitmo=c=>{booted.push(c);const old=c.save;c.save=state=>{saves.push(JSON.parse(JSON.stringify(state)));return old(state)};original(c)}}
  else context.bootRitmo=c=>{booted.push(c)};
  vm.runInContext(auth,context);
- return {context,nodes,local,session,saves,booted,get:id=>nodes.get(id),exec:s=>vm.runInContext(s,context)};
+ return {context,nodes,local,session,saves,booted,get:id=>nodes.get(id),exec:s=>vm.runInContext(s,context),advance:ms=>{clock+=ms;[...intervals.values()].forEach(fn=>fn())}};
 }
 const p={name:'Teste Local',age:31,height:175,weight:80,sex:'Masculino',waterGoal:2500};
 const legacy={records:[],profile:p,habits:{},food:[],water:[]};
@@ -36,6 +36,71 @@ const legacy={records:[],profile:p,habits:{},food:[],water:[]};
  assert.equal(local.booted.length,1);assert.equal(local.booted[0].mode,'local');
  assert.equal(local.get('accountStatus').textContent,'Local neste aparelho');
  assert.match(local.get('coachHome').innerHTML,/Coach Ritmo/);assert.match(local.get('profileLine').innerHTML,/Teste Local/);
+ // New workout categories have stable IDs, matching poses and compatible record formats.
+ const app=local.context.__ritmoTest;
+ assert.ok(app,'test instrumentation');
+ const ids=['march','deadbug','fullplank','kneetuck','catcow','childpose','hipflexor','butterfly','pelvictilt','diaphragm','pelvicfloor'];
+ assert.equal(app.exercises.length,23);
+ assert.equal(new Set(app.exercises.map(e=>e.id)).size,23);
+ for(const [id,category,count] of [['D','Workout',5],['E','Mobilidade',4],['F','Saúde pélvica',4]]){
+  assert.equal(app.plans[id].category,category);assert.equal(app.plans[id].ids.length,count);
+  assert.ok(app.plans[id].ids.every(id=>app.exercises.some(e=>e.id===id)));
+  assert.match(local.get('trainCards').innerHTML,new RegExp('data-plan="'+id+'"'));
+ }
+ assert.ok(!app.plans.F.ids.includes('pelvicfloor'));
+ for(const [category,count] of [['Workout',4],['Mobilidade',4],['Saúde pélvica',3]]){
+  app.setFilter(category);assert.equal((local.get('library').innerHTML.match(/data-ex=/g)||[]).length,count);
+  assert.equal(local.get('libraryNote').hidden,false);
+ }
+ function testCanvas(id,t){
+  const commands=[];const gradient={addColorStop(){}};
+  const numeric=(...values)=>{assert.ok(values.every(Number.isFinite),id+' invalid canvas coordinate')};
+  const g=new Proxy({},{
+   get(target,key){
+    if(key==='createLinearGradient')return (...args)=>{numeric(...args);return gradient};
+    if(key==='fillText')return (label,...args)=>{assert.equal(typeof label,'string');numeric(...args);commands.push([key,label,...args])};
+    if(typeof key==='string')return (...args)=>{numeric(...args);commands.push([key,...args])};
+   },set(){return true}
+  });
+  const canvas={width:0,height:0,dataset:{anim:id},classList:{contains:q=>q==='demo'},hasAttribute:()=>false,getContext:()=>g,getBoundingClientRect:()=>({width:350,height:250})};
+  app.draw(canvas,t);assert.ok(commands.length>100,id+' empty frame');
+  return JSON.stringify(commands);
+ }
+ for(const id of ids){
+  const ex=app.exercises.find(e=>e.id===id);assert.ok(ex&&ex.steps.length===3);
+  const frames=[0,350,850,1400,2500,4200,7200].map(t=>testCanvas(id,t));
+  if(!['fullplank','butterfly'].includes(id))assert.ok(new Set(frames).size>1,id+' should animate');
+  app.showExercise(id);assert.match(local.get('modalContent').innerHTML,new RegExp('data-anim="'+id+'"'));
+  app.startPlan('single:'+id);app.openSessionExercise(0);
+  assert.match(local.get('modalContent').innerHTML,new RegExp('data-anim="'+id+'"'));
+  assert.match(local.get('nextExercise').innerHTML,/Como foi o esforço/);
+  if(ex.unit.startsWith('seg'))assert.match(local.get('modalContent').innerHTML,/seriesClock/);
+  if(id==='pelvicfloor'){assert.match(local.get('modalContent').innerHTML,/max="4"/);assert.match(local.get('modalContent').innerHTML,/max="1"/)}
+  local.get('backSession').click();local.get('discardSession').click();
+ }
+ app.nav('train');app.startPlan('E');app.openSessionExercise(2);
+ assert.equal(local.get('seriesClock').textContent,'00:20');assert.match(local.get('modalContent').innerHTML,/Segundos por lado/);
+ local.get('seriesStart').click();assert.equal(local.get('seriesStart').textContent,'Pausar');
+ local.get('seriesStart').click();assert.equal(local.get('seriesStart').textContent,'Iniciar');
+ local.get('seriesReset').click();assert.equal(local.get('seriesClock').textContent,'00:20');local.get('seriesStart').click();local.advance(20000);assert.equal(local.get('seriesClock').textContent,'00:00');assert.match(local.get('seriesStatus').textContent,/Tempo concluído/);assert.equal(local.get('setSummary').textContent,'0 de 1 feitas');
+ const target=attributes=>({target:{closest:()=>({dataset:attributes})}});
+ local.get('setButtons').onclick(target({set:'0'}));
+ local.get('rpeButtons').onclick(target({rpe:'3'}));
+ local.get('backSession').click();app.finishSession();
+ const mobility=app.read().records.at(-1);
+ assert.equal(mobility.plan,'E');assert.equal(mobility.exercises[0].rpe,3);assert.equal(app.strengthRecord(mobility),false);
+ app.setHistory('Mobilidade');assert.match(local.get('records').innerHTML,/Mobilidade e recuperação/);
+ app.setHistory('Calistenia');assert.doesNotMatch(local.get('records').innerHTML,/Mobilidade e recuperação/);
+ app.nav('train');app.startPlan('F');app.openSessionExercise(0);
+ assert.equal(local.get('seriesClock').textContent,'01:00');
+ local.get('setButtons').onclick(target({set:'0'}));local.get('backSession').click();app.finishSession();
+ app.setHistory('Saúde pélvica');assert.match(local.get('records').innerHTML,/Bem-estar pélvico/);
+ assert.equal(JSON.parse(local.local['ritmo-fit-v1']).records.length,2);
+ app.nav('train');app.startPlan('D');assert.equal(app.read().draft.items.length,5);local.get('discardSession').click();
+ const past=[1,2,3].map(i=>({...mobility,date:'2026-12-'+(25-i)}));
+ const result=app.coach.build({records:past,date:'2026-12-25',check:{symptoms:'none',sleep:'good',minutes:20,variation:0},energy:'Bem',exercises:app.exercises});
+ assert.equal(result.kind,'train','mobility must not use up strength session allowance');
+ console.log('PASS: 23 exercises, new workout/health/mobility categories, 11 animation paths at multiple frames, details and sessions, timed series controls, history, and recovery logic.');
  local.get('accountButton').click();assert.match(local.get('accessRoot').innerHTML,/Login online ainda não ativado/);
  const fresh=harness();await delay();assert.match(fresh.get('accessRoot').innerHTML,/Seu perfil/);
  for(const [id,v] of Object.entries({accessName:'Ana',accessAge:'30',accessHeight:'172',accessWeight:'70',accessSex:'Feminino'}))fresh.get(id).value=v;
