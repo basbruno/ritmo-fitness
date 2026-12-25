@@ -1,0 +1,32 @@
+/* Account screens retain the original Ritmo visual language. */
+[hidden]{display:none!important}
+.access-wrap{width:min(100%,580px);padding:24px 20px 50px;margin:0 auto}
+.access-header{display:flex;align-items:center;justify-content:space-between;padding:0 0 24px;gap:12px}
+.access-header .brand{font-size:29px}
+#accessRoot{min-height:100vh;background:radial-gradient(ellipse at 10% 0%,#e6efd9,transparent 55%),#f5f5ef}
+#accessRoot.access-overlay{position:fixed;inset:0;z-index:1000;overflow:auto;overscroll-behavior:contain;min-height:0}
+.access-card{background:#fff;border:1px solid #e0e7d8;border-radius:24px;padding:24px;box-shadow:0 12px 36px #24492c12;display:grid;gap:15px}
+.access-card h1{font-size:clamp(27px,6vw,38px);letter-spacing:-1.4px}
+.access-sub{font-size:14px;color:#5a6f61;line-height:1.65;margin:-7px 0 5px}
+.access-form{gap:12px}.access-form label{font-size:13px;font-weight:700}.access-form input,.access-form select{min-height:46px}
+.access-card .btn{min-height:46px;text-align:center;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.access-links{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.access-links button{background:none;padding:3px 0;color:#245840;font-weight:750;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.access-divider{height:1px;background:#e0e7d9}
+.access-small{font-size:12px;color:#65746a;line-height:1.55}
+.access-message{padding:11px 12px;border-radius:12px;color:#34513f;background:#eef4e7;font-size:13px;line-height:1.45}
+.access-message[data-type=error]{background:#fceee7;color:#873d26;border:1px solid #e9c5b5}
+.access-message[data-type=success]{background:#e8f3dd;color:#23583b}
+.access-loader{width:35px;height:35px;border:3px solid #e8efdf;border-top-color:#22573e;border-radius:50%;animation:rt-loader .8s linear infinite;margin:20px auto}
+@keyframes rt-loader{to{transform:rotate(360deg)}}
+.access-state{display:grid;gap:5px;background:#f1f5ec;border:1px solid #e0e7d8;border-radius:15px;padding:13px;font-size:14px;overflow-wrap:anywhere}
+.access-state p{font-size:13px;color:#56705f}.access-state small{font-size:11px;color:#6c7e70}
+.access-qr{padding:12px;display:grid;place-items:center;background:#fff;border:1px solid #e0e7d8;border-radius:16px}
+.access-qr img{width:min(220px,100%);height:auto}.access-secret{font-size:13px;display:block;overflow-wrap:anywhere;padding:10px 0}
+.access-search{display:flex;gap:8px;align-items:center}.access-search input{min-width:0;flex:1}
+.access-admin-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.access-admin-grid>div{background:#eef4e6;border-radius:13px;padding:12px;display:grid;gap:4px}
+.access-admin-grid strong{font-size:24px;letter-spacing:-.8px}.access-admin-grid small{font-size:11px;line-height:1.3}
+.access-users{display:grid;gap:10px}.access-users article{border:1px solid #e0e7d8;border-radius:14px;padding:12px;display:grid;gap:8px;overflow-wrap:anywhere}
+.access-user-title{display:flex;align-items:center;justify-content:space-between;gap:10px}.access-user-title .tag{white-space:nowrap}.access-user-meta{font-size:11px;color:#65746a;display:flex;gap:9px;flex-wrap:wrap}
+.account-header{display:flex;align-items:flex-end;gap:4px;flex-direction:column}.account-header button{display:flex;gap:4px;align-items:center;background:#e7efde;border:1px solid #d6e1ce;border-radius:12px;padding:7px 10px;font-size:12px;font-weight:750}.account-header button:focus-visible{outline:3px solid #9ebc55}.account-header small{font-size:10px;line-height:1.2;max-width:150px;text-align:right}.account-header small[data-type=error]{color:#9c3d2a}.account-header small[data-type=success]{color:#357455}
+@media(prefers-reduced-motion:reduce){.access-loader{animation:none}}
