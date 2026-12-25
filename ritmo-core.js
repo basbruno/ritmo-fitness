@@ -40,8 +40,8 @@ const exercises=[
 ];
 const plans={A:{name:'Superiores',desc:'Peito, costas e braços',time:'20–25 min',image:'row',ids:['push','row','curl','angel','plank']},B:{name:'Pernas + core',desc:'Força e estabilidade',time:'20–25 min',image:'squat',ids:['squat','lunge','bridge','calf','plank']},C:{name:'Corpo completo',desc:'Treino combinado',time:'25–30 min',image:'lunge',ids:['push','row','squat','bridge','plank']},
  D:{name:'Workout funcional',desc:'Cardio de baixo impacto e força',time:'15–20 min',image:'deadbug',ids:['march','squat','push','deadbug','bridge'],category:'Workout'},
- E:{name:'Mobilidade e recuperação',desc:'Coluna, quadril e pernas',time:'8–12 min',image:'childpose',ids:['catcow','childpose','hipflexor','butterfly'],category:'Mobilidade'},
- F:{name:'Bem-estar pélvico',desc:'Mobilidade, respiração e controle',time:'8–12 min',image:'pelvictilt',ids:['diaphragm','pelvictilt','bridge','butterfly'],category:'Saúde pélvica',dose:{bridge:{sets:1,reps:8}}}};
+ E:{name:'Mobilidade e recuperação',desc:'Coluna, quadril e pernas',time:'5–8 min',image:'childpose',ids:['catcow','childpose','hipflexor','butterfly'],category:'Mobilidade'},
+ F:{name:'Bem-estar pélvico',desc:'Mobilidade, respiração e controle',time:'5–8 min',image:'pelvictilt',ids:['diaphragm','pelvictilt','bridge','butterfly'],category:'Saúde pélvica',dose:{bridge:{sets:1,reps:8}}}};
 function modality(r){
  if(r.type==='run')return 'Corrida';
  if(plans[r.plan]?.category)return plans[r.plan].category;
@@ -88,9 +88,9 @@ function mountSeriesTimer(x){
  stopSeriesTimer();let remaining=x.reps*1000,end=null;
  const clock=$('seriesClock'),start=$('seriesStart'),reset=$('seriesReset'),status=$('seriesStatus');
  if(!clock||!start||!reset||!status)return;
- function paint(){clock.textContent=fmtTime(Math.ceil(remaining/1000));start.textContent=end?'Pausar':remaining===0?'Reiniciar':'Iniciar'}
+ function paint(){clock.textContent=fmtTime(Math.ceil(remaining/1000));start.textContent=end?'Pausar':remaining===0?'Reiniciar':remaining<x.reps*1000?'Continuar':'Iniciar'}
  function tick(){remaining=Math.max(0,end-Date.now());if(remaining<=0){stopSeriesTimer();end=null;status.textContent='Tempo concluído. Descanse ou troque de lado, se indicado.'}paint()}
- start.onclick=()=>{if(end){tick();stopSeriesTimer();end=null;paint();return}if(!remaining)remaining=x.reps*1000;stopRest();const rest=$('restBtn');if(rest)rest.textContent='Descanso '+(x.restSeconds||90)+'s';end=Date.now()+remaining;status.textContent='Em execução. Respire normalmente; pare se houver desconforto.';paint();seriesInterval=setInterval(tick,200)};
+ start.onclick=()=>{if(end){tick();stopSeriesTimer();end=null;if(remaining>0)status.textContent='Pausado. Continue quando estiver confortável.';paint();return}if(!remaining)remaining=x.reps*1000;stopRest();const rest=$('restBtn');if(rest)rest.textContent='Descanso '+(x.restSeconds||90)+'s';end=Date.now()+remaining;status.textContent='Em execução. Respire normalmente; pare se houver desconforto.';paint();seriesInterval=setInterval(tick,200)};
  reset.onclick=()=>{stopSeriesTimer();end=null;remaining=x.reps*1000;status.textContent='Cronômetro reiniciado. As séries marcadas continuam salvas.';paint()};
  paint();
 }
@@ -193,7 +193,7 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
    rig(hip,sh,head,[ft(146),ft(156)],[{e:add(e,[-5,0]),h:add(h,[-5,0])},{e,h}]);backpack(h);
  }else if(a==='bridge'){
    let sh=[100,174],hip=add(sh,[Math.sqrt(46*46-(5+25*p)**2),-5-25*p]),head=[75,176];shadow(152,100);stroke([43,188],[276,188],'#9ba99f',4);
-   rig(hip,sh,head,[ft(201),ft(210)],[hand(141,182),hand(145,183)],{far:[-4,-3],dir:-1});
+   rig(hip,sh,head,[ft(201),ft(210)],[hand(141,182),hand(145,183)],{far:[-4,-3],dir:1});
  }else if(a==='calf'){
    let rise=12*p,hip=[151,104-rise],sh=[152,58-rise],head=[155,33-rise];shadow(155,32);
    rig(hip,sh,head,[ft(148,181-rise,162,183),ft(158,181-rise,172,183)],[hand(151,102-rise),hand(160,102-rise)]);
@@ -238,7 +238,7 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
    const fixedLeg={...ft(...fixedF,190,123),k:fixedK},movingLeg={...ft(...mf,mf[0]+9,mf[1]-6),k:mk};
    const fixedHand={e:[105,150],h:[105,127]},ea=add(sh,[-Math.sin(ext*1.5)*24,-Math.cos(ext*1.5)*24]),ha=add(ea,[-Math.sin(ext*1.5)*23,-Math.cos(ext*1.5)*23]);
    const movingHand={e:ea,h:ha};shadow(158,112);stroke([36,188],[284,188],'#9ba99f',4);
-   rig(hip,sh,head,near?[fixedLeg,movingLeg]:[movingLeg,fixedLeg],near?[movingHand,fixedHand]:[fixedHand,movingHand],{far:[-4,-3],dir:-1});
+   rig(hip,sh,head,near?[fixedLeg,movingLeg]:[movingLeg,fixedLeg],near?[movingHand,fixedHand]:[fixedHand,movingHand],{far:[-4,-3],dir:1});
  }else if(a==='kneetuck'){
    // Supported sitting: knees tuck in, then extend to a comfortable range.
    const hip=[130,174],sh=[108,134],head=[97,111],theta=-1.16+1.04*p,k=add(hip,[Math.cos(theta)*39,Math.sin(theta)*39]);
@@ -277,7 +277,7 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
    const breathCycle=(clock/8)%1,inhale=breathCycle<.5,breathe=(1-Math.cos(breathCycle*2*Math.PI))/2;
    const tilt=a==='pelvictilt'?p:0,sh=[104,174],hip=[150,169+4*tilt],head=[79,173];shadow(152,108);stroke([35,188],[285,188],'#9ba99f',4);
    const hands=a==='diaphragm'?[{e:[120,180],h:[116,158]},{e:[137,181],h:[137,157-2*breathe]}]:[hand(145,182),hand(146,183)];
-   rig(hip,sh,head,[ft(201),ft(211)],hands,{far:[-4,-3],dir:-1});
+   rig(hip,sh,head,[ft(201),ft(211)],hands,{far:[-4,-3],dir:1});
    if(a==='diaphragm'||a==='pelvicfloor'){
      const cycle=(clock/6)%1,contract=cycle<1/3;
      const radius=a==='diaphragm'?14+8*breathe:contract?15:21;

@@ -81,7 +81,7 @@ const legacy={records:[],profile:p,habits:{},food:[],water:[]};
  app.nav('train');app.startPlan('E');app.openSessionExercise(2);
  assert.equal(local.get('seriesClock').textContent,'00:20');assert.match(local.get('modalContent').innerHTML,/Segundos por lado/);
  local.get('seriesStart').click();assert.equal(local.get('seriesStart').textContent,'Pausar');
- local.get('seriesStart').click();assert.equal(local.get('seriesStart').textContent,'Iniciar');
+ local.advance(2000);local.get('seriesStart').click();assert.equal(local.get('seriesStart').textContent,'Continuar');assert.match(local.get('seriesStatus').textContent,/Pausado/);assert.equal(local.get('seriesClock').textContent,'00:18');
  local.get('seriesReset').click();assert.equal(local.get('seriesClock').textContent,'00:20');local.get('seriesStart').click();local.advance(20000);assert.equal(local.get('seriesClock').textContent,'00:00');assert.match(local.get('seriesStatus').textContent,/Tempo concluído/);assert.equal(local.get('setSummary').textContent,'0 de 1 feitas');
  const target=attributes=>({target:{closest:()=>({dataset:attributes})}});
  local.get('setButtons').onclick(target({set:'0'}));
