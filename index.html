@@ -114,7 +114,8 @@
 .split-table{margin-top:12px;display:grid;gap:6px}.split-row{display:grid;grid-template-columns:42px 1fr 65px;align-items:center;gap:9px;font-size:12px}.split-row .split-bar{height:8px;border-radius:8px;background:#e3ebdf;overflow:hidden}.split-bar i{display:block;background:#51816a;height:100%;border-radius:8px}.split-row b{text-align:right;font-variant-numeric:tabular-nums}
 .free-workout{display:grid;gap:12px}.free-picker{display:grid;gap:8px;margin:14px 0}.free-item{display:flex!important;flex-direction:row!important;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;border:1px solid var(--line)}.free-item input{width:20px;height:20px;flex:0 0 20px;accent-color:var(--green)}.free-item small{display:block;font-size:11px}.load-note{font-size:12px;color:var(--muted);line-height:1.55}
 @media(min-width:680px){.track-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}.free-workout{grid-template-columns:1fr auto;align-items:center}}
-.anim-options{display:flex;justify-content:center;gap:8px;margin:-4px 0 14px}.anim-options button{border:1px solid #d9e0ce;border-radius:12px;background:#f4f5ec;padding:9px 16px;font:inherit;font-weight:700;color:#314735;min-height:42px}.anim-options button[aria-pressed="true"]{background:#dce9c5;border-color:#8fae70;color:#284422}.demo{background:#f1ecdc}.exercise canvas{background:#f1ecdc}@media(prefers-reduced-motion:reduce){.anim-options{display:none}}</style>
+.anim-options{display:flex;justify-content:center;gap:8px;margin:-4px 0 14px}.anim-options button{border:1px solid #d9e0ce;border-radius:12px;background:#f4f5ec;padding:9px 16px;font:inherit;font-weight:700;color:#314735;min-height:42px}.anim-options button[aria-pressed="true"]{background:#dce9c5;border-color:#8fae70;color:#284422}.demo{background:#f1ecdc}.exercise canvas{background:#f1ecdc}@media(prefers-reduced-motion:reduce){.anim-options{display:none}} .comic-cover{width:100%;border-radius:16px;aspect-ratio:1;object-fit:cover}.comic-thumb{width:82px;height:72px;object-fit:cover;border-radius:12px}.comic{display:block;width:100%;max-height:48vh;object-fit:contain;background:#f6f1eb;border-radius:18px;margin:12px auto}.dose{width:82px;flex-shrink:0;border-radius:12px;padding:13px 3px;background:#eff3e6;display:grid;text-align:center;color:#234532}.dose small{font-size:11px}.workout{border-top:4px solid #87ac60}.optional-diagram{margin:14px 0;color:#42624a}.optional-diagram summary{cursor:pointer;font-size:13px;font-weight:600;padding:8px 0}.exercise-media .anim-options{display:flex}.exercise .info{min-width:0;overflow-wrap:anywhere}
+</style>
 <link rel="stylesheet" href="access.css">
 </head>
 <body>
@@ -124,7 +125,7 @@
 <div class="notice" id="storageWarning" hidden>Não foi possível acessar o armazenamento deste navegador. Exporte os dados antes de fechar a página.</div>
 <main>
 <section class="page" id="home">
-<div class="hero"><div><div class="eyebrow">Seu treino de hoje</div><h1 id="heroTitle">Comece no seu ritmo.</h1><p id="heroDesc"></p><button class="btn light" style="margin-top:18px" id="heroBtn">Começar →</button></div><canvas data-anim="run" data-dark aria-label="Ilustração animada de corrida"></canvas></div>
+<div class="hero"><div><div class="eyebrow">Seu treino de hoje</div><h1 id="heroTitle">Comece no seu ritmo.</h1><p id="heroDesc"></p><button class="btn light" style="margin-top:18px" id="heroBtn">Começar →</button></div><img class="comic-cover" src="flexao.jpg" alt=""></div>
 <div class="card section smart-coach" id="coachHome"></div><div class="section row"><h2>Esta semana</h2><small id="weekLabel"></small></div><div class="week" id="week"></div>
 <div class="section stats" id="stats"></div>
 <div class="card section track-totals home-activity" id="homeActivity"></div>

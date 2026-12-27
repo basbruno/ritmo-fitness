@@ -1,3 +1,7 @@
+# Ritmo 1.1.1
+
+A tela inicial usa a ilustração original. Flexão no chão e flexão lenta compartilham um MP4 local em estilo HQ com velocidades iniciais diferentes. Os outros 48 exercícios mantêm as instruções e permitem abrir o esquema antigo sob demanda. Nenhum fornecedor externo de vídeo foi ativado.
+
 # Ritmo Shinobi · 1.1.0
 - 50 exercícios animados: 29 existentes e 21 novos, com IDs estáveis para preservar registros e rascunhos.
 - Identidade visual original: traço HQ, coque, uniforme de treino escuro, faixas de punho e tapete verde. As demonstrações são ilustrações Canvas articuladas, geradas pelo código; não usam personagens, imagens ou outros recursos de jogos.

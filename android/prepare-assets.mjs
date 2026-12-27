@@ -6,7 +6,7 @@ mkdirSync(out,{recursive:true});
 const read=name=>readFileSync(join(root,name),'utf8');
 const write=(name,content)=>writeFileSync(join(out,name),content);
 const replace=(s,from,to)=>{if(!s.includes(from))throw new Error('Ritmo web mudou; revise a integração: '+from.slice(0,80));return s.replace(from,to)};
-for(const f of ['activity.js','access.css','auth-config.js'])copyFileSync(join(root,f),join(out,f));
+for(const f of ['activity.js','access.css','auth-config.js','flexao.mp4','flexao.jpg'])copyFileSync(join(root,f),join(out,f));
 copyFileSync(join(here,'vendor/supabase.js'),join(out,'supabase.js'));
 copyFileSync(join(here,'native-panel.js'),join(out,'native-panel.js'));
 let html=read('index.html');
