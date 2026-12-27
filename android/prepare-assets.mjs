@@ -12,6 +12,7 @@ copyFileSync(join(here,'native-panel.js'),join(out,'native-panel.js'));
 let html=read('index.html');
 html=replace(html,"script-src 'self' https://cdn.jsdelivr.net","script-src 'self'");
 html=replace(html,'<script src="ritmo-core.js" defer></script>','<script src="native-panel.js" defer></script>\n<script src="ritmo-core.js" defer></script>');
+html=replace(html,'</style>','#run [hidden]{display:none!important}</style>');
 write('index.html',html);
 let auth=read('access.js');
 // The authorized email callback remains the already configured public HTTPS website.

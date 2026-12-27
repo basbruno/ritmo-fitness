@@ -20,7 +20,7 @@ public final class MainActivity extends Activity {
     private static final String HOME=ORIGIN+"/assets/index.html";
     private static final int PERMS=71, PICK=72, SAVE=73;
     private WebView web;
-    private boolean visible;
+    private boolean visible, permissionResult;
     private String pendingOwner,pendingKind,pendingExport;
     private ValueCallback<Uri[]> fileCallback;
     @Override public void onCreate(Bundle saved){
@@ -63,7 +63,7 @@ public final class MainActivity extends Activity {
     }
     private static boolean internal(Uri u){return "https".equals(u.getScheme())&&"appassets.androidplatform.net".equals(u.getHost())&&(u.getPort()==-1||u.getPort()==443)&&"/assets/index.html".equals(u.getPath());}
     private boolean ready(){return visible&&web!=null&&web.getUrl()!=null&&internal(Uri.parse(web.getUrl()));}
-    @Override protected void onResume(){super.onResume();visible=true;web.onResume();}
+    @Override protected void onResume(){super.onResume();visible=true;web.onResume();if(permissionResult){permissionResult=false;web.post(()->launch());}}
     @Override protected void onPause(){visible=false;web.onPause();super.onPause();}
     @Override protected void onSaveInstanceState(Bundle b){web.saveState(b);super.onSaveInstanceState(b);}
     @Override public void onBackPressed(){if(web.canGoBack())web.goBack();else moveTaskToBack(true);}
@@ -105,7 +105,7 @@ public final class MainActivity extends Activity {
     }
     @Override public void onRequestPermissionsResult(int code,String[] p,int[] g){
         super.onRequestPermissionsResult(code,p,g);
-        if(code==PERMS){web.post(()->{if(ready())launch();else pendingOwner=null;});}
+        if(code==PERMS){permissionResult=true;web.post(()->{if(ready()&&permissionResult){permissionResult=false;launch();}});}
     }
     @Override protected void onActivityResult(int req,int result,Intent data){
         super.onActivityResult(req,result,data);
