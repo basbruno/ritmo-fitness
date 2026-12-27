@@ -1,3 +1,7 @@
+# Ritmo 1.3.0
+
+Na ficha e no treino, os 50 exercícios oferecem uma demonstração feminina em 2D e o vídeo original. A escolha fica salva no dispositivo. A animação pode ser pausada e reproduzida a 0,5× ou 1×. Com movimento reduzido, a reprodução começa pausada. Nas posturas fixas, apenas o indicador de respiração se move.
+
 # Ritmo 1.2.0
 
 Os 50 exercícios têm demonstrações locais em vídeo na ficha e durante o treino. São 49 clipes com aparência 3D gerados por IA, com uma sequência compartilhada entre as flexões comum e lenta. O agachamento com pausa tem uma parada no ponto baixo. Os vídeos são ilustrativos e podem apresentar pequenas variações anatômicas. A postura do assoalho pélvico é acompanhada de orientação textual.

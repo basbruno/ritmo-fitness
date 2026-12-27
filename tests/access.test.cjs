@@ -78,6 +78,8 @@ const legacy={records:[],profile:p,habits:{},food:[],water:[]};
   app.showExercise(id);assert.match(local.get('modalContent').innerHTML,new RegExp('data-exercise-media="'+id+'"'));
   const clip={push:'incline',floorpush:'push',slowpush:'push'}[id]||id;
   const media=local.get('modalContent').innerHTML;
+  assert.match(media,/<canvas [^>]*aria-label="Demonstração feminina/);
+  for(const control of ['data-view="woman"','data-view="video"','data-toggle-demo','data-speed=".5"','data-speed="1"'])assert.ok(media.includes(control),id+' '+control);
   assert.ok(media.includes('src="demos/'+clip+'.mp4"')&&media.includes('poster="demos/'+clip+'.jpg"'),id);
   for(const ext of ['mp4','jpg']){
    const bytes=fs.readFileSync(path.join(__dirname,'..','demos',clip+'.'+ext));
@@ -88,6 +90,7 @@ const legacy={records:[],profile:p,habits:{},food:[],water:[]};
   assert.doesNotMatch(local.get('library').innerHTML,/<canvas/);
   app.startPlan('single:'+id);app.openSessionExercise(0);
   assert.match(local.get('modalContent').innerHTML,new RegExp('data-exercise-media="'+id+'"'));
+  assert.match(local.get('modalContent').innerHTML,/data-view="woman"/);
   if(clip)assert.ok(local.get('modalContent').innerHTML.includes('src="demos/'+clip+'.mp4"'));
   assert.match(local.get('nextExercise').innerHTML,/Como foi o esforço/);
   if(ex.unit.startsWith('seg'))assert.match(local.get('modalContent').innerHTML,/seriesClock/);
