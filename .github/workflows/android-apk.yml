@@ -31,6 +31,9 @@ jobs:
         with:
           gradle-version: '8.10.2'
       - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+          log-accepted-android-sdk-licenses: false
       - name: Android SDK
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
       - name: Bundle Supabase SDK
