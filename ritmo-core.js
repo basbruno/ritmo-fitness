@@ -42,8 +42,28 @@ const exercises=[
 {id:'pausesquat',name:'Agachamento com pausa',cat:'Pernas',muscle:'Quadríceps · glúteos · controle',sets:2,reps:6,unit:'reps',anim:'pausesquat',desc:'Uma pausa confortável aumenta o controle do agachamento, sem necessidade de carga.',steps:['Mantenha os pés firmes e os joelhos acompanhando a direção dos pés.','Desça até uma amplitude confortável e pause por um a dois segundos.','Suba sem impulso; mantenha a respiração normal.'],easy:'Reduza a amplitude ou use uma cadeira firme.'},
 {id:'baghinge',name:'Terra romeno com mochila',cat:'Pernas',muscle:'Posterior da coxa · glúteos',sets:2,reps:8,unit:'reps',anim:'baghinge',load:true,desc:'Use uma mochila firme, fechada e leve, segurando pelas alças com ambas as mãos.',steps:['Fique em pé, joelhos levemente flexionados, mochila junto às coxas.','Leve o quadril para trás e incline o tronco com coluna neutra.','Retorne contraindo glúteos, sem arredondar ou arquear a lombar.'],easy:'Aprenda o movimento sem peso ou com a mochila vazia.'},
 {id:'bagrow',name:'Remada unilateral com mochila',cat:'Superiores',muscle:'Costas · bíceps · controle',sets:2,reps:8,unit:'reps por lado',anim:'bagrow',load:true,desc:'Use mochila bem fechada com carga leve e apoio da mão livre na coxa ou bancada fixa.',steps:['Afaste suavemente os pés e incline o tronco pelo quadril.','Puxe a mochila em direção à cintura sem girar o tronco.','Baixe devagar, mantenha o pescoço neutro e repita do outro lado.'],easy:'Use pouca carga ou faça a remada com as duas mãos.'},
-{id:'bagsquat',name:'Agachamento abraçando mochila',cat:'Pernas',muscle:'Quadríceps · glúteos',sets:2,reps:10,unit:'reps',anim:'bagsquat',load:true,desc:'Mochila leve, zíper fechado e peso bem distribuído. Segure junto ao peito.',steps:['Mantenha pés firmes e mochila perto do corpo.','Desça levando o quadril para trás, sem forçar a amplitude.','Suba com controle e sem prender a respiração.'],easy:'Faça sem mochila ou com mochila vazia.'}
-
+{id:'bagsquat',name:'Agachamento abraçando mochila',cat:'Pernas',muscle:'Quadríceps · glúteos',sets:2,reps:10,unit:'reps',anim:'bagsquat',load:true,desc:'Mochila leve, zíper fechado e peso bem distribuído. Segure junto ao peito.',steps:['Mantenha pés firmes e mochila perto do corpo.','Desça levando o quadril para trás, sem forçar a amplitude.','Suba com controle e sem prender a respiração.'],easy:'Faça sem mochila ou com mochila vazia.'},
+{"id":"kneepush","name":"Flexão com joelhos","cat":"Superiores","muscle":"Peitoral · tríceps","sets":2,"reps":8,"unit":"reps","anim":"kneepush","level":"Iniciante","equipment":"Tapete","desc":"Apoie mãos e joelhos em um tapete firme.","steps":["Mãos pouco além da largura dos ombros.","Alinhe ombros, quadril e joelhos e dobre os cotovelos em diagonal.","Empurre de volta mantendo a linha do tronco."],"easy":"Faça a flexão inclinada em bancada fixa."},
+{"id":"pressbag","name":"Desenvolvimento com mochila","cat":"Superiores","muscle":"Ombros · tríceps","sets":2,"reps":8,"unit":"reps","anim":"pressbag","level":"Intermediário","equipment":"Mochila","desc":"Use uma mochila leve, fechada e segura, que possa segurar pelas duas alças.","steps":["Segure a mochila à altura do peito.","Eleve acima da cabeça sem arquear as costas, dentro de amplitude confortável.","Retorne lentamente ao peito."],"easy":"Pratique sem carga ou use garrafas leves.","load":true},
+{"id":"latraise","name":"Elevação lateral","cat":"Superiores","muscle":"Deltoides","sets":2,"reps":10,"unit":"reps","anim":"latraise","level":"Iniciante","equipment":"Garrafas","desc":"Use duas garrafas leves, ou faça sem carga.","steps":["Fique ereto, braços ao lado e cotovelos ligeiramente flexionados.","Eleve os braços para os lados até a altura confortável dos ombros.","Baixe devagar, sem impulso."],"easy":"Diminua a amplitude e retire a carga.","load":true},
+{"id":"frontraise","name":"Elevação frontal","cat":"Superiores","muscle":"Ombros","sets":2,"reps":10,"unit":"reps","anim":"frontraise","level":"Iniciante","equipment":"Garrafas","desc":"Use garrafas leves e seguras, ou nenhuma carga.","steps":["Mantenha pés firmes e braços à frente das coxas.","Eleve os braços até a altura confortável dos ombros.","Desça sem balançar o tronco."],"easy":"Alterne os braços sem carga.","load":true},
+{"id":"tricep","name":"Extensão de tríceps acima da cabeça","cat":"Superiores","muscle":"Tríceps","sets":2,"reps":8,"unit":"reps","anim":"tricep","level":"Intermediário","equipment":"Garrafa","desc":"Segure uma garrafa leve e fechada com ambas as mãos.","steps":["Erga os braços, mantendo a posição confortável dos ombros.","Dobre os cotovelos lentamente e leve a garrafa atrás da cabeça.","Estenda os cotovelos sem arquear a lombar."],"easy":"Faça sem carga ou retorne à flexão na parede.","load":true},
+{"id":"reversefly","name":"Crucifixo inverso em pé","cat":"Superiores","muscle":"Costas · deltoide posterior","sets":2,"reps":10,"unit":"reps","anim":"reversefly","level":"Iniciante","equipment":"Nenhum","desc":"Faça sem carga para aprender o movimento.","steps":["Incline o tronco pelo quadril, com joelhos soltos e coluna neutra.","Abra os braços lateralmente com cotovelos suaves.","Retorne com controle, sem elevar os ombros."],"easy":"Reduza a abertura dos braços."},
+{"id":"goodmorning","name":"Bom dia sem carga","cat":"Pernas","muscle":"Glúteos · posterior da coxa","sets":2,"reps":10,"unit":"reps","anim":"goodmorning","level":"Iniciante","equipment":"Nenhum","desc":"Aprenda a dobrar o quadril antes de adicionar carga.","steps":["Fique em pé com joelhos ligeiramente flexionados e mãos junto ao peito.","Leve o quadril para trás enquanto inclina o tronco em bloco.","Volte à posição inicial sem hiperestender a lombar."],"easy":"Faça com amplitude menor."},
+{"id":"reverselunge","name":"Afundo reverso alternado","cat":"Pernas","muscle":"Quadríceps · glúteos","sets":2,"reps":6,"unit":"reps por lado","anim":"reverselunge","level":"Intermediário","equipment":"Nenhum","desc":"Faça sobre piso firme e mantenha uma parede à mão para equilíbrio.","steps":["Dê um passo controlado para trás.","Dobre os dois joelhos mantendo o pé da frente apoiado.","Retorne ao centro e troque de lado."],"easy":"Use apoio e faça o afundo estático com pouca amplitude."},
+{"id":"sidelunge","name":"Afundo lateral","cat":"Pernas","muscle":"Adutores · glúteos · quadríceps","sets":2,"reps":6,"unit":"reps por lado","anim":"sidelunge","level":"Intermediário","equipment":"Nenhum","desc":"Use piso plano e espaço lateral suficiente.","steps":["Dê um passo lateral e leve o quadril para trás sobre a perna que dobra.","Mantenha o outro pé apoiado e o joelho alinhado com o pé.","Empurre o chão para voltar e alterne."],"easy":"Dê um passo menor e use apoio se necessário."},
+{"id":"wallsit","name":"Cadeira na parede","cat":"Pernas","muscle":"Quadríceps · glúteos","sets":2,"reps":15,"unit":"seg","anim":"wallsit","level":"Iniciante","equipment":"Parede","desc":"Use uma parede livre, firme e piso não escorregadio.","steps":["Encoste as costas na parede e afaste os pés.","Deslize até uma flexão confortável dos joelhos.","Respire normalmente durante a sustentação e suba com controle."],"easy":"Fique mais alto na parede e sustente menos tempo."},
+{"id":"seatedcalf","name":"Panturrilha sentada","cat":"Pernas","muscle":"Panturrilhas","sets":2,"reps":12,"unit":"reps","anim":"seatedcalf","level":"Iniciante","equipment":"Cadeira","desc":"Sente numa cadeira firme, sem rodas.","steps":["Coloque ambos os pés no chão, joelhos confortavelmente flexionados.","Eleve os calcanhares mantendo os dedos apoiados.","Baixe lentamente e repita."],"easy":"Faça uma perna de cada vez, sem carga."},
+{"id":"bridgemarch","name":"Ponte com marcha","cat":"Pernas","muscle":"Glúteos · estabilidade","sets":2,"reps":6,"unit":"reps por lado","anim":"bridgemarch","level":"Intermediário","equipment":"Tapete","desc":"Domine primeiro a elevação pélvica bilateral.","steps":["Eleve o quadril com os dois pés apoiados.","Levante um pé alguns centímetros, mantendo a pelve nivelada.","Retorne e troque de lado sem balançar."],"easy":"Faça a ponte comum, sem tirar os pés do chão."},
+{"id":"hipabduct","name":"Abdução de quadril deitada","cat":"Pernas","muscle":"Glúteo médio","sets":2,"reps":10,"unit":"reps por lado","anim":"hipabduct","level":"Iniciante","equipment":"Tapete","desc":"Deite de lado com o quadril alinhado.","steps":["Apoie a cabeça, mantenha a perna inferior confortável.","Eleve a perna de cima estendida sem rodar a pelve.","Baixe lentamente e repita do outro lado."],"easy":"Eleve menos a perna."},
+{"id":"clamshell","name":"Concha deitada","cat":"Pernas","muscle":"Glúteos · rotadores do quadril","sets":2,"reps":10,"unit":"reps por lado","anim":"clamshell","level":"Iniciante","equipment":"Tapete","desc":"Deite de lado com joelhos e quadris levemente flexionados.","steps":["Mantenha os pés juntos e a pelve estável.","Abra o joelho de cima sem girar o tronco para trás.","Feche lentamente e repita do outro lado."],"easy":"Faça um arco menor, sem elástico."},
+{"id":"sideplank","name":"Prancha lateral com joelhos","cat":"Core","muscle":"Oblíquos · estabilidade","sets":2,"reps":15,"unit":"seg por lado","anim":"sideplank","level":"Intermediário","equipment":"Tapete","desc":"Deite de lado com joelhos dobrados e antebraço apoiado.","steps":["Posicione o cotovelo abaixo do ombro.","Eleve o quadril até alinhar ombro, quadril e joelhos.","Respire enquanto sustenta; troque de lado."],"easy":"Sustente menos tempo ou faça prancha com joelhos."},
+{"id":"heeltap","name":"Toque nos calcanhares","cat":"Core","muscle":"Oblíquos · abdômen","sets":2,"reps":8,"unit":"reps por lado","anim":"heeltap","level":"Iniciante","equipment":"Tapete","desc":"Deite de costas com joelhos dobrados e pés apoiados.","steps":["Eleve ligeiramente os ombros, mantendo o pescoço relaxado.","Aproxime a mão de um calcanhar com pequena inclinação lateral.","Volte ao centro e alterne sem puxar o pescoço."],"easy":"Reduza a amplitude ou mantenha a cabeça apoiada."},
+{"id":"crunch","name":"Abdominal curto","cat":"Core","muscle":"Abdômen","sets":2,"reps":8,"unit":"reps","anim":"crunch","level":"Iniciante","equipment":"Tapete","desc":"Deite de costas com joelhos dobrados.","steps":["Mantenha braços cruzados sobre o peito.","Expire e eleve apenas cabeça e ombros, sem puxar o pescoço.","Retorne devagar com os pés apoiados."],"easy":"Faça uma elevação menor ou apenas expire contraindo suavemente o abdômen."},
+{"id":"crossknee","name":"Joelho ao cotovelo em pé","cat":"Workout","muscle":"Core · coordenação","sets":2,"reps":8,"unit":"reps por lado","anim":"crossknee","level":"Iniciante","equipment":"Nenhum","desc":"Movimento de baixo impacto, sem saltar.","steps":["Eleve um joelho em direção ao cotovelo oposto, sem forçar a rotação.","Retorne o pé ao chão mantendo o equilíbrio.","Alterne os lados mantendo ritmo confortável."],"easy":"Eleve pouco o joelho, sem encostar no cotovelo."},
+{"id":"stepjack","name":"Polichinelo sem salto","cat":"Workout","muscle":"Cardio leve · coordenação","sets":2,"reps":30,"unit":"seg","anim":"stepjack","level":"Iniciante","equipment":"Nenhum","desc":"Faça em piso firme e com espaço para abrir os braços.","steps":["Dê um passo lateral enquanto eleva os braços.","Volte ao centro e baixe os braços.","Alterne o lado, mantendo sempre um pé em contato com o chão."],"easy":"Abra os braços só até a altura confortável."},
+{"id":"openbook","name":"Rotação torácica livro aberto","cat":"Mobilidade","muscle":"Coluna torácica · ombros","sets":1,"reps":6,"unit":"reps por lado","anim":"openbook","level":"Iniciante","equipment":"Tapete","desc":"Deite de lado com os joelhos flexionados e juntos.","steps":["Estenda os braços à frente, mãos juntas.","Abra o braço superior e acompanhe com o olhar de forma confortável.","Retorne sem deixar os joelhos se separarem; troque de lado."],"easy":"Abra menos e use uma almofada sob os joelhos."},
+{"id":"anklemobility","name":"Mobilidade de tornozelo na parede","cat":"Mobilidade","muscle":"Tornozelo · panturrilha","sets":1,"reps":8,"unit":"reps por lado","anim":"anklemobility","level":"Iniciante","equipment":"Parede","desc":"Posicione um pé perto da parede e use-a como apoio.","steps":["Mantenha o calcanhar de frente apoiado e leve o joelho em direção à parede.","Deixe o joelho acompanhar a direção do pé, sem forçar dor.","Retorne e repita com o outro pé."],"easy":"Aproxime o pé da parede e faça um movimento menor."}
 ];
 const plans={A:{name:'Superiores',desc:'Peito, costas e braços',time:'20–25 min',image:'row',ids:['push','row','curl','angel','plank']},B:{name:'Pernas + core',desc:'Força e estabilidade',time:'20–25 min',image:'squat',ids:['squat','lunge','bridge','calf','plank']},C:{name:'Corpo completo',desc:'Treino combinado',time:'25–30 min',image:'lunge',ids:['push','row','squat','bridge','plank']},
  D:{name:'Workout funcional',desc:'Cardio de baixo impacto e força',time:'15–20 min',image:'deadbug',ids:['march','squat','push','deadbug','bridge'],category:'Workout'},
@@ -52,8 +72,8 @@ const plans={A:{name:'Superiores',desc:'Peito, costas e braços',time:'20–25 m
  G:{name:'Força bruta',desc:'Corpo inteiro · controle e pausas maiores',time:'20–30 min',image:'pausesquat',category:'Força',ids:['pausesquat','push','bagrow','baghinge','fullplank'],dose:{pausesquat:{sets:2,reps:6},push:{sets:2,reps:6},bagrow:{sets:2,reps:6},baghinge:{sets:2,reps:6},fullplank:{sets:2,reps:15}}},
  H:{name:'Hipertrofia livre',desc:'Estímulo muscular com peso corporal ou mochila',time:'25–35 min',image:'bagsquat',category:'Hipertrofia',ids:['bagsquat','push','bagrow','bridge','curl','calf'],dose:{bagsquat:{sets:2,reps:10},push:{sets:2,reps:8},bagrow:{sets:2,reps:10},bridge:{sets:2,reps:12},curl:{sets:2,reps:10},calf:{sets:2,reps:12}}}};
 const freeModes={'free:strength':'Força','free:hypertrophy':'Hipertrofia'};
-const strengthEligible=['wallpush','push','floorpush','slowpush','row','bagrow','curl','angel','squat','pausesquat','bagsquat','chairsquat','lunge','bridge','baghinge','calf','plank','fullplank','birddog','deadbug'];
-const loadIds=new Set(['row','curl','baghinge','bagrow','bagsquat']);
+const strengthEligible=['kneepush', 'pressbag', 'latraise', 'frontraise', 'tricep', 'reversefly', 'goodmorning', 'reverselunge', 'sidelunge', 'wallsit', 'seatedcalf', 'bridgemarch', 'hipabduct', 'clamshell', 'sideplank', 'heeltap', 'crunch','wallpush','push','floorpush','slowpush','row','bagrow','curl','angel','squat','pausesquat','bagsquat','chairsquat','lunge','bridge','baghinge','calf','plank','fullplank','birddog','deadbug'];
+const loadIds=new Set(['row','curl','baghinge','bagrow','bagsquat','pressbag','latraise','frontraise','tricep']);
 function planCategory(id){return Object.hasOwn(freeModes,id)?freeModes[id]:Object.hasOwn(plans,id)?plans[id].category:undefined}
 function workoutItems(ids,category,dose={}){
  return ids.map(id=>{
@@ -87,8 +107,17 @@ function statHTML(rs){let s=sum(rs);return [['Treinos',s.n],['Km percorridos',s.
 function cardPlan(id){let p=plans[id];return '<button class="card workout" data-plan="'+id+'"><canvas data-anim="'+p.image+'" aria-label="Demonstração de '+p.name+'"></canvas><div><h3>'+p.name+'</h3><small>'+p.desc+'</small><small>'+p.time+' · '+p.ids.length+' exercícios</small></div></button>'}
 const runCard='<button class="card workout" data-nav="run"><canvas data-anim="run"></canvas><div><h3>Corrida</h3><small>Tempo e distância</small></div></button>';
 function renderHome(){currentActivityTotals();let w=days(monday()),wkeys=w.map(dateKey),rs=state.records.filter(r=>wkeys.includes(r.date));$('week').innerHTML=w.map(d=>{let k=dateKey(d);let has=rs.some(r=>r.date===k);let plan=schedule[d.getDay()];return '<button class="day '+(has?'done ':'')+(k===today?'today':'')+'" data-day="'+k+'"><b>'+['D','S','T','Q','Q','S','S'][d.getDay()]+'</b><span>'+ (has?'✓':d.getDate())+'</span><small>'+(plan==='run'?'Run':plan==='rest'?'Pausa':plan)+'</small></button>'}).join('');$('weekLabel').textContent=w[0].getDate()+'–'+w[6].getDate()+' '+w[6].toLocaleDateString('pt-BR',{month:'short'});$('stats').innerHTML=statHTML(rs);let plan=schedule[new Date().getDay()];$('heroTitle').textContent=state.draft?'Continue seu treino.':plan==='rest'?'Hoje é dia de recuperar.':plan==='run'?'Atividade aeróbica':plans[plan].name;$('heroDesc').textContent=state.draft?'Sua sessão está salva para continuar.':plan==='rest'?'Descanse ou faça uma caminhada confortável.':plan==='run'?'Registre uma atividade liberada e confortável.':plans[plan].desc+' · '+plans[plan].time;$('heroBtn').textContent=state.draft?'Continuar treino →':plan==='rest'?'Ver treinos →':'Começar →';$('heroBtn').onclick=()=>state.draft?openSession():plan==='run'?nav('run'):plan==='rest'?nav('train'):startPlan(plan);let h=state.habits[today]||{};$('habitCount').textContent=habits.filter(x=>h[x[0]]).length+'/4';$('habits').innerHTML=habits.map(x=>'<label class="habit"><span><b>'+x[1]+'</b><small>'+x[2]+'</small></span><input type="checkbox" data-habit="'+x[0]+'" '+(h[x[0]]?'checked':'')+'></label>').join('')}
-let filter='Todos',histFilter='Todos',histDate='';
-function renderLibrary(){let cats=['Todos','Força','Hipertrofia','Superiores','Pernas','Core','Workout','Mobilidade','Saúde pélvica'];$('filters').innerHTML=cats.map(c=>'<button data-filter="'+c+'" class="'+(c===filter?'active':'')+'">'+c+'</button>').join('');$('libraryNote').hidden=!categoryInfo[filter];$('libraryNote').textContent=categoryInfo[filter]||'';$('library').innerHTML=exercises.filter(e=>filter==='Todos'||e.cat===filter||(['Força','Hipertrofia'].includes(filter)&&strengthEligible.includes(e.id))).map(e=>'<button class="card exercise" data-ex="'+e.id+'"><canvas data-anim="'+e.anim+'"></canvas><div class="info"><h3>'+e.name+'</h3><small>'+e.muscle+'</small><br><span class="tag" style="margin-top:5px">Iniciante</span></div><b>›</b></button>').join('')}
+let filter='Todos',histFilter='Todos',histDate='',exerciseQuery='';
+const normalizeExercise=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+$('exerciseSearch').addEventListener('input',e=>{exerciseQuery=e.target.value;renderLibrary()});
+function renderLibrary(){
+ const cats=['Todos','Força','Hipertrofia','Superiores','Pernas','Core','Workout','Mobilidade','Saúde pélvica'];
+ $('filters').innerHTML=cats.map(c=>'<button data-filter="'+c+'" class="'+(c===filter?'active':'')+'">'+c+'</button>').join('');
+ $('libraryNote').hidden=!categoryInfo[filter];$('libraryNote').textContent=categoryInfo[filter]||'';
+ const list=exercises.filter(e=>(filter==='Todos'||e.cat===filter||(['Força','Hipertrofia'].includes(filter)&&strengthEligible.includes(e.id)))&&normalizeExercise([e.name,e.muscle,e.cat,e.equipment||''].join(' ')).includes(normalizeExercise(exerciseQuery.trim())));
+ $('libraryCount').textContent=list.length+' de '+exercises.length+' exercícios';
+ $('library').innerHTML=list.map(e=>'<button class="card exercise" data-ex="'+e.id+'"><canvas data-anim="'+e.anim+'"></canvas><div class="info"><h3>'+e.name+'</h3><small>'+e.muscle+'</small><br><span class="tag" style="margin-top:5px">'+(e.level||'Iniciante')+'</span>'+(e.equipment&&e.equipment!=='Nenhum'?' <small>'+e.equipment+'</small>':'')+'</div><b>›</b></button>').join('')||'<p class="routine-note">Nenhum exercício encontrado. Tente outro termo.</p>';
+}
 function renderHistory(){ currentActivityTotals();$('allStats').innerHTML=statHTML(state.records);let start=new Date();start.setDate(start.getDate()-6);let dd=days(start),counts=dd.map(d=>state.records.filter(r=>r.date===dateKey(d)).length),max=Math.max(1,...counts);$('chart').innerHTML=dd.map((d,i)=>'<div class="barcol"><strong>'+counts[i]+'</strong><div class="bar" style="height:'+Math.max(3,counts[i]/max*73)+'px"></div><small>'+d.getDate()+'/'+(d.getMonth()+1)+'</small></div>').join('');$('historyFilters').innerHTML=['Todos','Calistenia','Força','Hipertrofia','Corrida','Workout','Mobilidade','Saúde pélvica'].map(x=>'<button data-hfilter="'+x+'" class="'+(histFilter===x?'active':'')+'">'+x+'</button>').join('');let rs=state.records.filter(r=>(!histDate||r.date===histDate)&&(histFilter==='Todos'||modality(r)===histFilter)).sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created);$('records').innerHTML=rs.length?rs.map(r=>'<div class="card record"><div class="recicon">'+(r.type==='run'?'↗':'✦')+'</div><button style="border:0;background:none;text-align:left;padding:0" class="description" data-record="'+esc(r.id)+'"><b>'+esc(r.name)+'</b><small>'+parseDate(r.date).toLocaleDateString('pt-BR')+' · '+(r.type==='run'?Number(r.km).toLocaleString('pt-BR')+' km · '+fmtTime(r.seconds)+(Activity.count(r.steps)?' · '+r.steps.toLocaleString('pt-BR')+' passos':''):r.exercises.reduce((s,e)=>s+e.done,0)+' séries realizadas')+'</small></button><button class="del" data-delete="'+esc(r.id)+'" aria-label="Excluir registro">✕</button></div>').join(''):'<div class="card empty">Nenhum treino registrado ainda.</div>'}
 $('historyDate').onchange=e=>{histDate=e.target.value;renderHistory();renderDailySummary()};function renderDailySummary(){let el=$('dailySummary');el.hidden=!histDate;if(!histDate)return;const h=state.habits[histDate]||{};el.innerHTML='<h3>'+parseDate(histDate).toLocaleDateString('pt-BR')+'</h3><p style="margin:9px 0">'+foodStats(histDate).count+' alimentos · '+volume(sumWater(histDate))+' em líquidos</p><p style="margin:9px 0">'+decimal(Activity.totals(state.records,state.daySteps,[histDate]).km)+' km registrados · '+(Activity.totals(state.records,state.daySteps,[histDate]).known?Activity.totals(state.records,state.daySteps,[histDate]).steps.toLocaleString('pt-BR')+' passos':'passos não informados')+'</p><div class="stack">'+habits.map(x=>'<label class="habit"><span>'+x[1]+'</span><input type="checkbox" data-historic-habit="'+x[0]+'" '+(h[x[0]]?'checked':'')+'></label>').join('')+'</div><button class="btn ghost full" style="margin-top:12px" id="openDailyFood">Abrir diário deste dia</button>';$('openDailyFood').onclick=()=>{diaryDate=histDate;nav('nutrition')}}
 document.addEventListener('change',e=>{if(e.target.dataset.historicHabit&&histDate){state.habits[histDate]={...(state.habits[histDate]||{}),[e.target.dataset.historicHabit]:e.target.checked};save();renderHome()}});
@@ -96,8 +125,8 @@ function nav(page){if(page!=='run'&&runActive())pauseRun('Pausado ao mudar de te
 function modal(tag,html){stopSeriesTimer();$('modalContent').onchange=null;$('modalTag').textContent=tag;$('modalContent').innerHTML=html;$('modal').hidden=false;document.body.style.overflow='hidden';$('closeModal').focus()}
 function close(){ $('modal').hidden=true;document.body.style.overflow='';stopRest();stopSeriesTimer()}
 $('closeModal').onclick=close;$('modal').onclick=e=>{if(e.target===$('modal'))close()};document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-function demo(e){return '<canvas class="demo" data-anim="'+e.anim+'" aria-label="Animação de '+e.name+'"></canvas>'}
-function explain(e){return '<p>'+e.desc+'</p><ol class="steps">'+e.steps.map(s=>'<li>'+s+'</li>').join('')+'</ol><div class="notice"><b>Adaptação:</b> '+e.easy+'</div>'}
+function demo(e){return '<canvas class="demo" data-anim="'+e.anim+'" aria-label="Animação de '+e.name+'"></canvas><div class="anim-options" aria-label="Velocidade da demonstração"><button type="button" data-animation-rate="0.5" aria-pressed="false">0,5×</button><button type="button" data-animation-rate="1" aria-pressed="true">1×</button><button type="button" data-animation-rate="0" aria-pressed="false">Pausar</button></div>'}
+function explain(e){return (e.equipment?'<p><span class="tag">'+e.equipment+'</span> <span class="tag">'+e.level+'</span></p>':'')+'<p>'+e.desc+'</p><ol class="steps">'+e.steps.map(s=>'<li>'+s+'</li>').join('')+'</ol><div class="notice"><b>Adaptação:</b> '+e.easy+'</div>'}
 function showExercise(id){let e=exercises.find(x=>x.id===id);modal(e.cat,'<h2>'+e.name+'</h2>'+demo(e)+explain(e)+'<button class="btn full" style="margin-top:14px" data-single="'+id+'">Registrar este exercício</button>')}
 let trainingDate=today;$('trainDate').value=today;$('trainDate').onchange=e=>{if(e.target.value){trainingDate=e.target.value;renderDraftList()}};function renderDraftList(){const list=Object.values(state.drafts).filter(d=>d&&d.date===trainingDate);$('draftList').innerHTML=list.map(d=>'<button class="btn ghost full" data-resume="'+esc(d.date+'|'+d.plan)+'">Continuar '+esc(d.name)+' · '+d.items.reduce((n,x)=>n+x.done,0)+' séries</button>').join('')}
 function startPlan(id){let chosen=$('train').hidden?today:trainingDate;let existing=state.drafts[chosen+'|'+id];if(existing){state.draft=existing;save();return openSession()}if(coachSettings(chosen).symptoms==='yes'){say('Não inicie exercício com sintomas informados. Procure avaliação e recupere-se.');return}if(id==='single:pelvicfloor'&&!confirm('Contrações pélvicas são opcionais. Um profissional indicou este exercício para você? Se houver dor ou tensão pélvica, faça apenas relaxamento e procure avaliação.'))return;let p=id.startsWith('single:')?{name:exercises.find(x=>x.id===id.slice(7)).name,ids:[id.slice(7)]}:plans[id];state.draft={plan:id,name:p.name,date:chosen,started:Date.now(),items:workoutItems(p.ids,p.category,p.dose||{})};save();openSession();renderHome();renderDraftList()}
@@ -121,7 +150,7 @@ function openSession(){stopSeriesTimer();let d=state.draft;if(!d)return;let comp
 function openSessionExercise(i){stopRest();stopSeriesTimer();let x=state.draft.items[i],e=exercises.find(y=>y.id===x.id);if(e.id==='pelvicfloor'){x.sets=1;x.reps=Math.max(1,Math.min(4,Math.round(x.reps)||1));x.done=Math.min(x.done,1)}modal('Exercício '+(i+1)+' de '+state.draft.items.length,'<div class="row"><h2>'+e.name+'</h2><button class="iconbtn" id="backSession">←</button></div>'+demo(e)+explain(e)+'<div class="inputrow" style="margin:14px 0"><label>Séries planejadas<input id="setQty" type="number" min="1" max="'+(e.id==='pelvicfloor'?1:10)+'" value="'+x.sets+'"></label><label>'+(isTimed(e)?(e.unit.includes('lado')?'Segundos por lado':'Segundos por série'):(e.unit.includes('lado')?'Repetições por lado':'Repetições por série'))+'<input id="repQty" type="number" min="1" max="'+(e.id==='pelvicfloor'?4:300)+'" value="'+x.reps+'"></label></div>'+(loadIds.has(e.id)?loadMarkup(e,x):'')+(isTimed(e)?seriesTimerMarkup(e,x):'')+(e.unit.includes('lado')?'<p class="muted series-note">Uma série inclui os dois lados.</p>':'')+'<h3>Marque as séries feitas</h3><div class="sets" style="margin:10px 0" id="setButtons"></div><div class="row"><small id="setSummary"></small><button class="btn ghost pause" id="restBtn">Descanso 60s</button></div><button class="btn full" style="margin-top:15px" id="nextExercise">'+(i===state.draft.items.length-1?'Voltar ao resumo':'Próximo exercício →')+'</button>');function sets(){ $('setButtons').innerHTML=Array.from({length:x.sets},(_,j)=>'<button class="'+(j<x.done?'on':'')+'" data-set="'+j+'" aria-label="Série '+(j+1)+'" aria-pressed="'+(j<x.done)+'">'+(j<x.done?'✓':j+1)+'</button>').join('');$('setSummary').textContent=x.done+' de '+x.sets+' feitas';save() }sets();$('setButtons').onclick=ev=>{let b=ev.target.closest('[data-set]');if(b){let n=Number(b.dataset.set)+1;x.done=x.done===n?n-1:n;sets()}};$('setQty').onchange=ev=>{x.sets=Math.max(1,Math.min(e.id==='pelvicfloor'?1:10,Math.round(Number(ev.target.value)||1)));x.done=Math.min(x.done,x.sets);ev.target.value=x.sets;sets()};$('repQty').onchange=ev=>{x.reps=Math.max(1,Math.min(e.id==='pelvicfloor'?4:300,Math.round(Number(ev.target.value)||1)));ev.target.value=x.reps;save();if(isTimed(e))mountSeriesTimer(x)};if(isTimed(e))mountSeriesTimer(x);if(loadIds.has(e.id))$('loadKg').onchange=ev=>{const raw=ev.target.value;const n=Number(raw);x.loadKg=raw!==''&&Number.isFinite(n)&&n>=0&&n<=100?Math.round(n*10)/10:null;ev.target.value=x.loadKg??'';save()};$('backSession').onclick=()=>{stopRest();openSession()};$('nextExercise').onclick=()=>{stopRest();i===state.draft.items.length-1?openSession():openSessionExercise(i+1)};$('restBtn').onclick=()=>startRest()}
 function loadMarkup(e,x){
  const last=RitmoCoach.samples(state.records,state.draft.date,e.id).find(r=>Number.isFinite(r.loadKg)&&r.loadKg>=0);
- return '<label style="margin:12px 0">Carga total da mochila (kg) · opcional<input id="loadKg" type="number" min="0" max="100" step=".1" placeholder="Sem informação" value="'+(Number.isFinite(x.loadKg)&&x.loadKg>=0?x.loadKg:'')+'"></label><p class="load-note">'+(last?'Último registro com carga: '+last.loadKg.toLocaleString('pt-BR')+' kg · '+last.reps+' '+e.unit+'; use apenas como referência. ':'')+'Registre a carga usada, não uma meta. Comece leve; não aumente peso se a técnica ou a recuperação não estiverem boas.</p>';
+ return '<label style="margin:12px 0">'+( ['latraise','frontraise','tricep'].includes(e.id)?'Carga total usada':'Carga total da mochila')+' (kg) · opcional<input id="loadKg" type="number" min="0" max="100" step=".1" placeholder="Sem informação" value="'+(Number.isFinite(x.loadKg)&&x.loadKg>=0?x.loadKg:'')+'"></label><p class="load-note">'+(last?'Último registro com carga: '+last.loadKg.toLocaleString('pt-BR')+' kg · '+last.reps+' '+e.unit+'; use apenas como referência. ':'')+'Registre a carga usada, não uma meta. Comece leve; não aumente peso se a técnica ou a recuperação não estiverem boas.</p>';
 }
 function isTimed(e){return e.unit.startsWith('seg')}
 let seriesInterval=null;
@@ -374,13 +403,15 @@ $('todayLabel').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'shor
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // As telas de detalhes e de treino recriam seus canvases a cada navegação.
  // Consulte os elementos atuais, em vez de manter referências a elementos removidos.
+ const demoClocks=new WeakMap();
+ document.addEventListener('click',event=>{const btn=event.target.closest('[data-animation-rate]');if(!btn)return;const bar=btn.parentElement,canvas=bar.previousElementSibling;if(!canvas||!canvas.matches('canvas.demo'))return;const data=demoClocks.get(canvas)||{time:0,last:null,rate:1};data.rate=Number(btn.dataset.animationRate);demoClocks.set(canvas,data);bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));});
  function drawVisible(t){
   const modalOpen=!$('modal').hidden;
   const root=modalOpen?$('modal'):document;
   const vw=document.documentElement.clientWidth,vh=document.documentElement.clientHeight;
   root.querySelectorAll('canvas[data-anim]').forEach(c=>{
    const rect=c.getBoundingClientRect();
-   if(rect.width>0&&rect.height>0&&rect.bottom>0&&rect.right>0&&rect.top<vh&&rect.left<vw)draw(c,t,rect);
+   if(rect.width>0&&rect.height>0&&rect.bottom>0&&rect.right>0&&rect.top<vh&&rect.left<vw){let time=t;if(c.classList.contains('demo')){const d=demoClocks.get(c)||{time:0,last:null,rate:1};if(d.last!==null)d.time+=Math.min(100,Math.max(0,t-d.last))*d.rate;d.last=t;demoClocks.set(c,d);time=d.time}draw(c,time,rect)}
   });
  }
  function draw(c,t,rect=c.getBoundingClientRect()){
@@ -389,26 +420,73 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
  const g=c.getContext('2d');if(!g)return;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
  const dark=c.hasAttribute('data-dark'),a=c.dataset.anim;
- const scale=Math.min(w/320,h/210);g.save();g.translate((w-320*scale)/2,(h-210*scale)/2);g.scale(scale,scale);
- const skin=['#f1bd91','#b77955'],skinFar=['#d6a17a','#986144'],shirt=dark?['#d8f694','#659459']:['#568e79','#235242'],pants=['#364a50','#17282f'],farPants=['#5e7073','#35444b'],shoe=['#ffffff','#b6c3bb'],farShoe=['#b8c7c0','#81958c'];
- const bg=g.createLinearGradient(0,0,0,210);bg.addColorStop(0,dark?'#23503d':'#f5f8ef');bg.addColorStop(1,dark?'#12392a':'#e4ebdf');g.fillStyle=bg;g.fillRect(0,0,320,210);
+ g.fillStyle=dark?'#d0d8bd':'#f1ecdc';g.fillRect(0,0,w,h);const scale=Math.min(w/320,h/210);g.save();g.translate((w-320*scale)/2,(h-210*scale)/2);g.scale(scale,scale);
+ // Ritmo Shinobi: original ink-and-cel-shaded training character.
+ const ink='#252925',skin=['#e2c4a5','#9c725b'],skinFar=['#bc9c80','#76594a'],shirt=['#454744','#242927'],pants=['#444744','#212624'],farPants=['#555650','#313633'],shoe=skin,farShoe=skinFar;
+ const bg=g.createLinearGradient(0,0,320,210);bg.addColorStop(0,dark?'#e3e5d6':'#faf5e9');bg.addColorStop(1,dark?'#bbccae':'#e5dfcb');g.fillStyle=bg;g.fillRect(0,0,320,210);
+ // Paper grain, subtle ink hatching, and a consistent training mat.
+ for(let i=0;i<23;i++){let x=(i*71+17)%320,y=(i*37+11)%180;g.fillStyle='#6f74570e';g.fillRect(x,y,2+(i%3),1)}
+ g.fillStyle='#d0d4b4';g.fillRect(16,188,288,6);g.fillStyle='#607b48';g.fillRect(16,186,288,4);g.fillStyle='#a0ad71';g.fillRect(16,186,288,1);
  const ground=188,clock=reduced?0.18:t/1000;
  const p=(1-Math.cos(clock*2*Math.PI/3.4))/2;
  const V=(x,y)=>[x,y],add=(a,b)=>[a[0]+b[0],a[1]+b[1]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],mul=(a,s)=>[a[0]*s,a[1]*s],len=a=>Math.hypot(...a),unit=a=>mul(a,1/(len(a)||1)),perp=a=>[-a[1],a[0]],mix=(a,b,p)=>add(a,mul(sub(b,a),p)),angle=(a,n,r)=>add(a,[Math.sin(n)*r,Math.cos(n)*r]);
  function oval(x,y,rx,ry,fill){g.fillStyle=fill;g.beginPath();g.ellipse(x,y,rx,ry,0,0,Math.PI*2);g.fill()}
  function stroke(a,b,col,width){g.beginPath();g.moveTo(...a);g.lineTo(...b);g.strokeStyle=col;g.lineWidth=width;g.lineCap='round';g.stroke()}
  function shape(points,fill){g.fillStyle=fill;g.beginPath();g.moveTo(...points[0]);points.slice(1).forEach(q=>g.lineTo(...q));g.closePath();g.fill()}
- function segment(a,b,r1,r2,colors){const n=perp(unit(sub(b,a))),x=add(a,mul(n,r1)),y=add(a,mul(n,-r1)),z=add(b,mul(n,-r2)),q=add(b,mul(n,r2));const grad=g.createLinearGradient(...x,...y);grad.addColorStop(0,colors[0]);grad.addColorStop(1,colors[1]);g.fillStyle=grad;g.beginPath();g.moveTo(...x);g.lineTo(...q);g.quadraticCurveTo(...add(b,mul(unit(sub(b,a)),r2*.75)),...z);g.lineTo(...y);g.quadraticCurveTo(...sub(a,mul(unit(sub(b,a)),r1*.75)),...x);g.fill()}
- // Two-bone inverse kinematics: upper and lower limbs retain fixed lengths.
+ function segment(a,b,r1,r2,colors){
+  const v=unit(sub(b,a)),n=perp(v),x=add(a,mul(n,r1)),y=add(a,mul(n,-r1)),z=add(b,mul(n,-r2)),q=add(b,mul(n,r2));
+  g.fillStyle=colors[0];g.strokeStyle=ink;g.lineWidth=1.15;g.lineJoin='round';g.beginPath();g.moveTo(...x);g.quadraticCurveTo(...add(mix(a,b,.42),mul(n,(r1+r2)*.54)),...q);g.quadraticCurveTo(...add(b,mul(v,r2*.72)),...z);g.quadraticCurveTo(...add(mix(a,b,.53),mul(n,-(r1+r2)*.52)),...y);g.quadraticCurveTo(...sub(a,mul(v,r1*.55)),...x);g.closePath();g.fill();g.stroke();
+  // Hard-edged shadow on one side, with a small reflected highlight.
+  g.fillStyle=colors[1];g.beginPath();g.moveTo(...mix(a,x,.47));g.quadraticCurveTo(...add(mix(a,b,.45),mul(n,r1*.68)),...mix(b,q,.25));g.quadraticCurveTo(...add(b,mul(v,r2*.55)),...z);g.quadraticCurveTo(...mix(a,b,.45),...mix(a,y,.07));g.closePath();g.fill();
+  stroke(add(mix(a,b,.17),mul(n,-r1*.58)),add(mix(a,b,.62),mul(n,-r2*.5)),colors===shirt||colors===pants||colors===farPants?'#787b7055':'#f8dfc77a',1);
+ }
  function joint(a,b,l1,l2,side){let d=sub(b,a),real=len(d),n=unit(d),r=Math.max(Math.abs(l1-l2)+.01,Math.min(l1+l2-.01,real)),x=(r*r+l1*l1-l2*l2)/(2*r),y=Math.sqrt(Math.max(0,l1*l1-x*x));return add(add(a,mul(n,x)),mul(perp(n),side*y))}
- function foot(ank,toe,far){const n=unit(sub(toe,ank)),up=perp(n);let back=sub(ank,mul(n,5));segment(back,toe,5,4,far?farShoe:shoe);stroke(add(back,mul(up,4)),add(toe,mul(up,3)),far?'#83958a':'#576963',1.5)}
- function leg(h,k,f,toe,far=false){segment(h,k,10,6.5,far?farPants:pants);segment(k,f,6.5,3.7,far?skinFar:skin);segment(k,mix(k,f,.2),6.9,6,far?farPants:pants);foot(f,toe,far)}
- function arm(s,e,h,far=false){const sc=far?skinFar:skin;segment(s,e,6.6,4.4,sc);segment(s,mix(s,e,.31),7.2,5.8,shirt);segment(e,h,4.5,3,sc);oval(h[0],h[1],4.2,3.5,sc[0])}
- function torso(hip,sh,head,dir=1){const n=unit(sub(sh,hip)),side=perp(n);const neck=add(sh,mul(n,8));segment(hip,sh,13,17,shirt);segment(sub(hip,mul(n,6)),add(hip,mul(n,7)),13,13,pants);stroke(add(mix(hip,sh,.2),mul(side,-7)),add(mix(hip,sh,.72),mul(side,-8)),dark?'#f1ffbc78':'#b5d3b455',1.3);profileHead(hip,sh,head,dir)}
- function profileHead(hip,sh,head,dir=1){const n=unit(sub(sh,hip)),neck=add(sh,mul(n,8));segment(neck,head,5.5,6.2,skin);g.save();g.translate(...head);g.rotate(Math.atan2(n[0],-n[1]));g.scale(dir,1);const hg=g.createLinearGradient(-10,-8,10,9);hg.addColorStop(0,'#f2c49d');hg.addColorStop(1,'#b77a57');oval(0,0,10,12,hg);shape([[6,-3],[12,1],[8,3],[7,6],[2,10]],'#d99d77');g.fillStyle='#302f29';g.beginPath();g.ellipse(-2,-5,10,8,-.2,Math.PI*.83,Math.PI*2.14);g.lineTo(5,-7);g.lineTo(1,-2);g.lineTo(-6,3);g.fill();oval(-4,1,2.5,3,'#c8916d');oval(6,-1,1,1,'#392c25');stroke([6,5],[8,5],'#85533f',.8);g.restore()}
+ function foot(ank,toe,far){const n=unit(sub(toe,ank)),up=perp(n),sc=far?skinFar:skin,back=sub(ank,mul(n,4));segment(back,toe,4.8,3.1,sc);stroke(add(toe,mul(up,-1.6)),sub(toe,mul(n,4)),'#755747',.8);stroke(add(ank,mul(up,2)),add(toe,mul(up,2)),'#71604a',.7)}
+ function leg(h,k,f,toe,far=false){const cloth=far?farPants:pants,sc=far?skinFar:skin;segment(h,k,12.2,7.4,cloth);segment(k,f,6,3.8,sc);segment(k,mix(k,f,.27),7.4,5.8,cloth);const n=perp(unit(sub(k,h)));stroke(add(mix(h,k,.15),mul(n,-6)),add(mix(h,k,.72),mul(n,-3)),'#8c8a777a',1.1);stroke(add(mix(k,f,.18),mul(n,-2)),add(mix(k,f,.65),mul(n,-1)),'#916f58',.7);foot(f,toe,far)}
+ function arm(s,e,h,far=false){
+  const sc=far?skinFar:skin;segment(s,e,8.4,4.7,sc);segment(s,mix(s,e,.21),9,7.4,shirt);segment(e,h,4.8,3,sc);
+  const n=perp(unit(sub(h,e)));stroke(add(mix(s,e,.27),mul(perp(unit(sub(e,s))),-3)),add(mix(s,e,.71),mul(perp(unit(sub(e,s))),-1.8)),'#99745c',.9);
+  // Charcoal cloth wraps on wrists: thin overlapping ink lines.
+  segment(mix(e,h,.63),mix(e,h,.94),3.9,3.3,['#777569','#484a43']);for(let i=0;i<3;i++){let q=mix(e,h,.67+i*.1);stroke(add(q,mul(n,-3.7)),add(q,mul(n,3.7)),'#303831',.8)}
+  oval(h[0],h[1],4.2,3.4,ink);oval(h[0]-.3,h[1]-.4,3.5,2.7,sc[0]);stroke([h[0]-1,h[1]+1.5],[h[0]+2,h[1]+1.5],'#86614d',.65);
+ }
+ function clothes(hip,sh,front=false){
+  const n=unit(sub(sh,hip)),side=perp(n),point=(q,x)=>add(mix(hip,sh,q),mul(side,x));
+  segment(hip,sh,front?15:13,front?20:18,shirt);
+  segment(sub(hip,mul(n,6)),add(hip,mul(n,7)),front?15:13,front?15:13,pants);
+  // Crossed gi lapels, sash and a few inked folds, rather than a plain stick figure.
+  if(front){shape([point(.98,-10),point(.98,10),point(.59,1)],skin[0]);stroke(point(.98,-10),point(.47,5),'#131a17',3);stroke(point(.98,10),point(.55,-1),'#767a6d',2)}
+  else{stroke(point(.95,-7),point(.48,5),'#717569',2);stroke(point(.92,-9),point(.46,3),'#1d2420',1)}
+  segment(point(.12,-13),point(.12,13),3,3,['#777463','#363e34']);
+  shape([point(.12,-1),point(.12,4),point(-.17,8),point(-.08,2)],'#99927a');
+  stroke(point(.58,-9),point(.36,-7),'#929083',.9);stroke(point(.31,9),point(.2,4),'#929083',.9);
+  stroke(point(.82,10),point(.67,8),'#181f1c',1);stroke(point(.26,-8),point(.17,-3),'#181f1c',1);
+ }
+ function torso(hip,sh,head,dir=1){clothes(hip,sh);profileHead(hip,sh,head,dir)}
+ function face(head,rotation=0,dir=1,front=false){
+  g.save();g.translate(...head);g.rotate(rotation);g.scale(dir,1);
+  // Original, compact topknot and swept dark hair; no game likeness or assets.
+  oval(-6,-13,6,5,ink);oval(-6,-13,4.9,3.8,'#41433b');stroke([-9,-14],[-4,-15],'#989181',.8);
+  oval(0,0,10.4,12.4,ink);oval(.3,.7,9.2,11,skin[0]);
+  if(!front){shape([[5,-5],[12,0],[8,2],[8,6],[4,10],[-1,11],[4,5]],skin[1]);shape([[8,-4],[12,0],[8,2]],skin[0])}
+  else{shape([[7,-3],[9,2],[6,9],[0,11],[3,4]],skin[1]);stroke([-1,1],[0,4],'#956d56',.75)}
+  shape([[-10,-3],[-10,-8],[-5,-12],[1,-12],[8,-9],[10,-5],[5,-7],[2,-3],[-2,-5],[-6,1],[-9,3]],ink);
+  stroke([-8,-7],[-3,-10],'#807d6c',1);stroke([-3,-8],[3,-9],'#555b50',1);stroke([3,-7],[6,-8],'#555b50',.8);
+  if(front){stroke([-6,-1],[-2,-.5],ink,1.35);stroke([2,-.5],[6,-1],ink,1.35);oval(-3,1,.8,1,ink);oval(4,1,.8,1,ink);stroke([-2,7],[3,7],'#684a3c',.8)}
+  else{oval(-6,1,2.1,2.5,'#b98c6e');stroke([-7,0],[-6,2],'#795941',.7);stroke([3,-1],[8,-2],ink,1.25);oval(6,.6,.9,.8,ink);stroke([5,6],[8,5.7],'#684a3c',.9)}
+  g.restore();
+ }
+ function profileHead(hip,sh,head,dir=1){const n=unit(sub(sh,hip));segment(add(sh,mul(n,5)),head,5.8,6.1,skin);face(head,Math.atan2(n[0],-n[1]),dir)}
+ function frontTorso(hip,sh,head){clothes(hip,sh,true);segment(add(sh,[0,-4]),head,6,6,skin);face(head,0,1,true)}
+ function bottle(h){g.save();g.translate(h[0],h[1]);g.fillStyle='#8ca6a0';g.strokeStyle=ink;g.lineWidth=1;g.beginPath();safeRoundRect(-4,-8,8,18,2);g.fill();g.stroke();g.fillStyle='#4c6057';g.fillRect(-3,-10,6,3);g.fillStyle='#d5e0ca';g.fillRect(-3,-1,6,5);g.restore()}
+ function frontRig(hip,sh,head,legs,arms){
+  [-1,1].forEach((side,i)=>{const x=legs[i],h=add(hip,[side*9,0]);leg(h,x.k||joint(h,x.f,39,39,side),x.f,x.toe,side<0)});
+  frontTorso(hip,sh,head);
+  [-1,1].forEach((side,i)=>{const x=arms[i],h=add(sh,[side*15,1]);arm(h,x.e||joint(h,x.h,24,23,-side),x.h,side<0)});
+ }
  function safeRoundRect(x,y,w,h,r){if(typeof g.roundRect==='function')g.roundRect(x,y,w,h,r);else {g.moveTo(x+r,y);g.lineTo(x+w-r,y);g.quadraticCurveTo(x+w,y,x+w,y+r);g.lineTo(x+w,y+h-r);g.quadraticCurveTo(x+w,y+h,x+w-r,y+h);g.lineTo(x+r,y+h);g.quadraticCurveTo(x,y+h,x,y+h-r);g.lineTo(x,y+r);g.quadraticCurveTo(x,y,x+r,y);g.closePath()}}
  function backpack(h){const x=h[0],y=h[1]+8;g.fillStyle='#a86b43';g.beginPath();safeRoundRect(x-12,y-5,24,22,5);g.fill();g.strokeStyle='#634b37';g.lineWidth=2;g.beginPath();safeRoundRect(x-5,y-11,10,8,3);g.stroke();stroke([x-7,y+7],[x+7,y+7],'#d19a68',2)}
- function shadow(x,rx){oval(x,ground+2,rx,5,dark?'#061c1648':'#38534023')}
+ function shadow(x,rx){oval(x,ground+2,rx,4,'#333d2826')}
  function rig(hip,sh,head,feet,hands,options={}){
  const far=options.far||[-5,0],a1=feet[0],a2=feet[1],h1=hands[0],h2=hands[1],hfar=add(hip,far),sfar=add(sh,far);
  leg(hfar,a1.k||joint(hfar,a1.f,39,39,a1.side??-1),a1.f,a1.toe,true);arm(sfar,h1.e||joint(sfar,h1.h,24,23,h1.side??1),h1.h,true);
@@ -431,22 +509,22 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
    if(a==='bagsquat'){
     const h=add(sh,[20,18]);rig(hip,sh,head,[ft(148),ft(158)],[hand(h[0]-4,h[1]-4),{e:add(sh,[14,29]),h}],{far:[-5,0]});backpack(h);
    }else{let h=angle(sh,1.4,43);rig(hip,sh,head,[ft(148),ft(158)],[hand(h[0]-5,h[1]-3),hand(...h)],{far:[-5,0]})}
-   if(a==='pausesquat'&&c.classList.contains('demo')&&!reduced){g.font='600 12px system-ui';g.textAlign='center';g.fillStyle=dark?'#f1ffbc':'#245a47';g.fillText(cycle<1.8?'Desça com controle':cycle<3.2?'Pausa confortável':cycle<4.8?'Suba com controle':'Respire',237,24)}
+   if(a==='pausesquat'&&c.classList.contains('demo')&&!reduced){g.font='600 12px system-ui';g.textAlign='center';g.fillStyle='#344c30';g.fillText(cycle<1.8?'Desça com controle':cycle<3.2?'Pausa confortável':cycle<4.8?'Suba com controle':'Respire',237,24)}
  }else if(a==='lunge'){
    let hip=[156-5*p,109+28*p],sh=add(hip,[4,-46]),head=add(sh,[4,-25]);shadow(156,76);
    let rear=ft(105,175,119,183,1),front=ft(195,181,211,183,-1);rig(hip,sh,head,[rear,front],[hand(sh[0]-4,sh[1]+42),hand(sh[0]+6,sh[1]+43)]);
  }else if(a==='push'){
    // A stable bench and fixed hand contact. Body lowers around planted feet.
-   g.fillStyle=dark?'#73927c':'#98aa93';g.fillRect(213,117,65,7);g.fillRect(222,124,6,64);g.fillRect(267,124,6,64);shadow(153,106);
-   const ankle=[71,176],theta=-.52+.22*p,hip=add(ankle,[Math.cos(theta)*76,Math.sin(theta)*76]),sh=add(hip,[Math.cos(theta)*46,Math.sin(theta)*46]),head=add(sh,[Math.cos(theta)*25,Math.sin(theta)*25-4]),k=mix(hip,ankle,.51);
-   rig(hip,sh,head,[{...ft(67,176,54,184),k:add(k,[-4,0])},{...ft(71,176,58,184),k}],[hand(216,117,1),hand(220,117,1)],{far:[-4,0]});
+   g.fillStyle=dark?'#73927c':'#98aa93';g.fillRect(187,120,86,7);g.fillRect(194,127,6,61);g.fillRect(262,127,6,61);shadow(153,106);
+   const ankle=[71,176],theta=-.77+.24*p,hip=add(ankle,[Math.cos(theta)*76,Math.sin(theta)*76]),sh=add(hip,[Math.cos(theta)*46,Math.sin(theta)*46]),head=add(sh,[Math.cos(theta)*25,Math.sin(theta)*25-4]),k=mix(hip,ankle,.51);
+   rig(hip,sh,head,[{...ft(67,176,54,184),k:add(k,[-4,0])},{...ft(71,176,58,184),k}],[hand(187,120,1),hand(192,120,1)],{far:[-4,0]});
  }else if(a==='floorpush'||a==='slowpush'){
    const cycle=clock%5.4,smooth=t=>.5-.5*Math.cos(Math.PI*Math.max(0,Math.min(1,t)));
    const q=a==='slowpush'?(cycle<3?smooth(cycle/3):cycle<4.4?1-smooth((cycle-3)/1.4):0):p;
    const ankle=[65,177],theta=-.34+.22*q,hip=add(ankle,[Math.cos(theta)*76,Math.sin(theta)*76]),sh=add(hip,[Math.cos(theta)*46,Math.sin(theta)*46]),head=add(sh,[Math.cos(theta)*25,Math.sin(theta)*25-3]),k=mix(hip,ankle,.51);
-   shadow(153,105);stroke([33,188],[285,188],'#9ba99f',4);
+   shadow(153,105);stroke([33,188],[285,188],'#819563',4);
    rig(hip,sh,head,[{...ft(60,177,50,184),k:add(k,[-5,-2])},{...ft(65,177,55,184),k}],[hand(185,181,1),hand(190,182,1)],{far:[-5,-2]});
-   if(a==='slowpush'&&c.classList.contains('demo')&&!reduced){g.font='600 13px system-ui';g.textAlign='center';g.fillStyle=dark?'#f1ffbc':'#245a47';g.fillText(cycle<3?'Descida lenta · 3 s':cycle<4.4?'Suba com controle':'Respire',160,35)}
+   if(a==='slowpush'&&c.classList.contains('demo')&&!reduced){g.font='600 13px system-ui';g.textAlign='center';g.fillStyle='#344c30';g.fillText(cycle<3?'Descida lenta · 3 s':cycle<4.4?'Suba com controle':'Respire',160,35)}
  }else if(a==='baghinge'){
    // The feet stay planted and the trunk rotates at the hips, not through the lumbar spine.
    const theta=.08+1.02*p,hip=[151-23*p,106+5*p],sh=add(hip,[Math.sin(theta)*46,-Math.cos(theta)*46]),head=add(sh,[Math.sin(theta)*25,-Math.cos(theta)*25]);
@@ -463,13 +541,13 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
    let hip=[150,104],sh=[152,58],head=[155,33],e=angle(sh,.05,24),h=angle(e,.12+2.6*p,23);shadow(157,31);
    rig(hip,sh,head,[ft(146),ft(156)],[{e:add(e,[-5,0]),h:add(h,[-5,0])},{e,h}]);backpack(h);
  }else if(a==='bridge'){
-   let sh=[100,174],hip=add(sh,[Math.sqrt(46*46-(5+25*p)**2),-5-25*p]),head=[75,176];shadow(152,100);stroke([43,188],[276,188],'#9ba99f',4);
-   rig(hip,sh,head,[ft(201),ft(210)],[hand(141,182),hand(145,183)],{far:[-4,-3],dir:1});
+   let sh=[100,174],hip=add(sh,[Math.sqrt(46*46-(5+25*p)**2),-5-25*p]),head=[75,176];shadow(152,100);stroke([43,188],[276,188],'#819563',4);
+   rig(hip,sh,head,[ft(177),ft(187)],[hand(141,182),hand(145,183)],{far:[-4,-3],dir:1});
  }else if(a==='calf'){
    let rise=12*p,hip=[151,104-rise],sh=[152,58-rise],head=[155,33-rise];shadow(155,32);
    rig(hip,sh,head,[ft(148,181-rise,162,183),ft(158,181-rise,172,183)],[hand(151,102-rise),hand(160,102-rise)]);
  }else if(a==='plank'){
-   let hip=[140,166],sh=[185,157],head=[208,151],k=[104,181],f=[67,181];shadow(151,90);stroke([55,188],[259,188],'#9ba99f',4);
+   let hip=[140,166],sh=[185,157],head=[208,151],k=[104,181],f=[67,181];shadow(151,90);stroke([55,188],[259,188],'#819563',4);
    rig(hip,sh,head,[{...ft(72,181,62,183),k:[100,181]},{...ft(...f,62,183),k}],[{e:[184,180],h:[211,182]},{e:[188,181],h:[215,182]}]);
  }else if(a==='wallpush'){
    g.fillStyle=dark?'#76977e':'#b5c6ad';g.fillRect(249,25,9,163);shadow(207,49);
@@ -480,7 +558,7 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
    let hip=[153-35*p,105+25*p],sh=add(hip,[8+24*p,-Math.sqrt(46*46-(8+24*p)**2)]),head=add(sh,[7+6*p,-25]);shadow(150,69);
    let h=angle(sh,1.4,43);rig(hip,sh,head,[ft(148),ft(158)],[hand(h[0]-5,h[1]-3),hand(...h)],{far:[-5,0]});
  }else if(a==='birddog'){
-   const cycle=(clock/4.4)%1,ext=Math.sin(Math.PI*((cycle*2)%1))**2,near=cycle<.5,hip=[122,143],sh=[168,140],head=[192,136];shadow(145,105);stroke([33,188],[284,188],'#9ba99f',4);
+   const cycle=(clock/4.4)%1,ext=Math.sin(Math.PI*((cycle*2)%1))**2,near=cycle<.5,hip=[122,143],sh=[168,140],head=[192,136];shadow(145,105);stroke([33,188],[284,188],'#819563',4);
    const kp=[112,181],fp=[78,181],ks=mix(kp,[84,144],ext),fs=mix(fp,[45,144],ext),sp=[168,180],eh=mix([168,160],[194,140],ext),hh=mix(sp,[216,139],ext);
    const fixedLeg={f:fp,toe:[65,183],k:kp},movingLeg={f:fs,toe:[fs[0]-12,fs[1]+2],k:ks};
    const fixedHand={e:[168,160],h:sp},movingHand={e:eh,h:hh};
@@ -498,7 +576,7 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  }else if(a==='fullplank'){
    // Isometric hold, neutral line; feet and forearms remain in contact.
    const hip=[139,153],sh=[184,144],head=[209,139],k=[102,166];
-   shadow(151,103);stroke([36,188],[282,188],'#9ba99f',4);
+   shadow(151,103);stroke([36,188],[282,188],'#819563',4);
    rig(hip,sh,head,[{...ft(64,180,75,185),k:[100,166]},{...ft(69,180,80,185),k}],[{e:[182,180],h:[209,182]},{e:[187,180],h:[214,182]}],{far:[-4,-2]});
  }else if(a==='deadbug'){
    // Supine position: move the opposite arm and leg, keeping the trunk still.
@@ -508,65 +586,151 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
    const mf=add(mk,[Math.cos(ext*.12)*39,Math.sin(ext*.12)*39]);
    const fixedLeg={...ft(...fixedF,190,123),k:fixedK},movingLeg={...ft(...mf,mf[0]+9,mf[1]-6),k:mk};
    const fixedHand={e:[105,150],h:[105,127]},ea=add(sh,[-Math.sin(ext*1.5)*24,-Math.cos(ext*1.5)*24]),ha=add(ea,[-Math.sin(ext*1.5)*23,-Math.cos(ext*1.5)*23]);
-   const movingHand={e:ea,h:ha};shadow(158,112);stroke([36,188],[284,188],'#9ba99f',4);
+   const movingHand={e:ea,h:ha};shadow(158,112);stroke([36,188],[284,188],'#819563',4);
    rig(hip,sh,head,near?[fixedLeg,movingLeg]:[movingLeg,fixedLeg],near?[movingHand,fixedHand]:[fixedHand,movingHand],{far:[-4,-3],dir:1});
  }else if(a==='kneetuck'){
    // Supported sitting: knees tuck in, then extend to a comfortable range.
    const hip=[130,174],sh=[108,134],head=[97,111],theta=-1.16+1.04*p,k=add(hip,[Math.cos(theta)*39,Math.sin(theta)*39]);
    const fa=1.05-1.15*p,f=add(k,[Math.cos(fa)*39,Math.sin(fa)*39]);
-   shadow(146,108);stroke([40,188],[280,188],'#9ba99f',4);
+   shadow(146,108);stroke([40,188],[280,188],'#819563',4);
    rig(hip,sh,head,[{...ft(f[0]-4,f[1]-3,f[0]+9,f[1]-2),k:add(k,[-4,-3])},{...ft(...f,f[0]+13,f[1]+2),k}],[hand(77,181,1),hand(83,183,1)],{far:[-4,-2]});
  }else if(a==='catcow'){
    const hip=[126,143-4*p],sh=[170,140-9*p],head=[192,129+22*p];
    const farHip=add(hip,[-5,-3]),farSh=add(sh,[-5,-3]);
-   shadow(146,90);stroke([41,188],[279,188],'#9ba99f',4);
+   shadow(146,90);stroke([41,188],[279,188],'#819563',4);
    leg(farHip,[121,178],[85,179],[73,182],true);arm(farSh,[165,160],[165,181],true);
    leg(hip,[126,181],[88,181],[76,184]);
    // The torso is a curved silhouette rather than a rigid bar.
-   const topY=141-44*p,bottomY=topY+26;g.fillStyle=shirt[0];g.beginPath();g.moveTo(hip[0]-9,hip[1]-13);g.quadraticCurveTo(148,topY,sh[0]+5,sh[1]-15);g.lineTo(sh[0]+8,sh[1]+15);g.quadraticCurveTo(148,bottomY,hip[0]-7,hip[1]+13);g.closePath();g.fill();
+   const topY=141-44*p,bottomY=topY+26;g.fillStyle=shirt[0];g.beginPath();g.moveTo(hip[0]-9,hip[1]-13);g.quadraticCurveTo(148,topY,sh[0]+5,sh[1]-15);g.lineTo(sh[0]+8,sh[1]+15);g.quadraticCurveTo(148,bottomY,hip[0]-7,hip[1]+13);g.closePath();g.fill();g.strokeStyle=ink;g.lineWidth=1.2;g.stroke();stroke([hip[0]+4,hip[1]-5],[sh[0]-7,sh[1]-3],'#73776c',1);
    segment([hip[0]-7,hip[1]],[hip[0]+7,hip[1]],13,13,pants);
    profileHead(hip,sh,head);arm(sh,[171,161],[172,182]);
  }else if(a==='childpose'){
    // Start in four-point support; hips travel back while hands stay planted.
    const reach=(1-Math.cos(clock*2*Math.PI/6))/2,hip=[132-21*reach,143+16*reach],sh=[178-24*reach,141+28*reach],head=[201-24*reach,138+38*reach];
-   shadow(145,93);stroke([38,188],[282,188],'#9ba99f',4);
+   shadow(145,93);stroke([38,188],[282,188],'#819563',4);
    rig(hip,sh,head,[{...ft(90,181,78,184),k:[128,179]},{...ft(95,181,83,184),k:[133,181]}],[hand(184,181),hand(190,182)],{far:[-4,-2]});
  }else if(a==='hipflexor'){
    // The rear knee and front foot are fixed, with a small forward shift of the pelvis.
    const hip=[135+13*p,143],sh=[hip[0]+1,hip[1]-46],head=[sh[0]+3,sh[1]-25];
-   shadow(148,90);stroke([45,188],[274,188],'#9ba99f',4);
+   shadow(148,90);stroke([45,188],[274,188],'#819563',4);
    rig(hip,sh,head,[{...ft(80,181,66,184),k:[117,181]},ft(192,181,206,183,-1)],[hand(hip[0]+15,hip[1]-2),hand(hip[0]+23,hip[1]+6)],{far:[-4,-2]});
  }else if(a==='butterfly'){
    // Front view: soles together; hold the stretch without bouncing the knees.
    const hip=[160,151],sh=[160,105],head=[160,80],left=[115,163],right=[205,163],fl=[151,181],fr=[169,181];
-   shadow(160,75);stroke([37,188],[283,188],'#9ba99f',4);
+   shadow(160,75);stroke([37,188],[283,188],'#819563',4);
    leg([150,151],left,fl,[159,182],true);leg([170,151],right,fr,[161,182]);
-   segment(hip,sh,13,17,shirt);segment([160,99],[160,88],6,6,skin);oval(160,80,10,12,skin[0]);oval(160,73,10,6,'#302f29');oval(156,80,1,1,'#392c25');oval(164,80,1,1,'#392c25');stroke([157,86],[163,86],'#85533f',.8);
+   frontTorso(hip,sh,head);
    arm([145,106],[130,140],[151,174],true);arm([175,106],[190,140],[169,174]);
  }else if(['pelvictilt','diaphragm','pelvicfloor'].includes(a)){
    // The pelvic floor is internal: show a clothed supine posture and timing cue, not a fictitious visible contraction.
    const breathCycle=(clock/8)%1,inhale=breathCycle<.5,breathe=(1-Math.cos(breathCycle*2*Math.PI))/2;
-   const tilt=a==='pelvictilt'?p:0,sh=[104,174],hip=[150,169+4*tilt],head=[79,173];shadow(152,108);stroke([35,188],[285,188],'#9ba99f',4);
+   const tilt=a==='pelvictilt'?p:0,sh=[104,174],hip=[150,169+4*tilt],head=[79,173];shadow(152,108);stroke([35,188],[285,188],'#819563',4);
    const hands=a==='diaphragm'?[{e:[120,180],h:[116,158]},{e:[137,181],h:[137,157-2*breathe]}]:[hand(145,182),hand(146,183)];
    rig(hip,sh,head,[ft(201),ft(211)],hands,{far:[-4,-3],dir:1});
    if(a==='diaphragm'||a==='pelvicfloor'){
      const cycle=(clock/6)%1,contract=cycle<1/3;
      const radius=a==='diaphragm'?14+8*breathe:contract?15:21;
      const center=a==='diaphragm'?[131,145]:[156,147];
-     g.beginPath();g.arc(center[0],center[1],radius,0,Math.PI*2);g.strokeStyle=dark?'#d8f69499':'#518c7699';g.lineWidth=2;g.stroke();
+     g.beginPath();g.arc(center[0],center[1],radius,0,Math.PI*2);g.strokeStyle='#688a5299';g.lineWidth=2;g.stroke();
      if(c.classList.contains('demo')&&!reduced){
-       g.font='600 13px system-ui,sans-serif';g.textAlign='center';g.fillStyle=dark?'#f1ffbc':'#245a47';
+       g.font='600 13px system-ui,sans-serif';g.textAlign='center';g.fillStyle='#344c30';
        g.fillText(a==='diaphragm'?(inhale?'Inspire suavemente':'Expire e relaxe'):(contract?'Contração suave (se indicada)':'Relaxe completamente'),160,34);
        g.font='11px system-ui,sans-serif';g.fillText(a==='diaphragm'?'Sem prender o ar':'Solte o ar, sem forçar',160,50);
      }
    }
+ }else if(a==='kneepush'){
+   const knee=[102,180],theta=-.48+.32*p,hip=add(knee,[39*Math.cos(theta),39*Math.sin(theta)]),sh=add(hip,[46*Math.cos(theta),46*Math.sin(theta)]),head=add(sh,[25*Math.cos(theta),25*Math.sin(theta)-3]);
+   shadow(151,98);rig(hip,sh,head,[{...ft(63,180,51,183),k:[98,180]},{...ft(64,181,52,184),k:knee}],[hand(184,180,1),hand(190,181,1)],{far:[-4,-2]});
+ }else if(['pressbag','latraise','tricep'].includes(a)){
+   const hip=[160,105],sh=[160,59],head=[160,34],feet=[{...ft(145,181,137,183),k:[148,143]},{...ft(175,181,183,183),k:[172,143]}];
+   let hands=[];
+   if(a==='latraise'){
+     for(const side of [-1,1]){const s=add(sh,[15*side,1]),r=.12+1.42*p,e=add(s,[side*Math.sin(r)*24,Math.cos(r)*24]),h=add(e,[side*Math.sin(r)*23,Math.cos(r)*23]);hands.push({e,h})}
+   }else if(a==='pressbag'){
+     const y=89-76*p;hands=[hand(147,y,-1),hand(173,y,1)];
+   }else{
+     hands=[{e:[146,35],h:[157,10+43*p]},{e:[174,35],h:[163,10+43*p]}];
+   }
+   shadow(160,48);frontRig(hip,sh,head,feet,hands);
+   if(a==='pressbag'){backpack([160,80-76*p])}else if(a==='latraise'){hands.forEach(h=>bottle(h.h))}else bottle([160,8+43*p]);
+ }else if(a==='frontraise'){
+   const hip=[150,105],sh=[152,59],head=[156,34],e=angle(sh,1.48*p,24),h=angle(e,1.48*p,23);
+   shadow(155,38);rig(hip,sh,head,[ft(146),ft(158)],[{e:add(e,[-5,-2]),h:add(h,[-5,-2])},{e,h}]);bottle(h);
+ }else if(a==='reversefly'){
+   // Three-quarter view, with shoulders opening symmetrically about a fixed hinge.
+   const hip=[160,109],sh=[160,78],head=[160,53],feet=[{...ft(139,181,130,183),k:[141,145]},{...ft(181,181,190,183),k:[179,145]}];
+   const hands=[-1,1].map(side=>{let s=add(sh,[side*15,1]),r=.14+1.37*p,e=add(s,[side*Math.sin(r)*24,Math.cos(r)*24]),h=add(e,[side*Math.sin(r)*23,Math.cos(r)*23]);return {e,h}});
+   shadow(160,54);frontRig(hip,sh,head,feet,hands);
+ }else if(a==='goodmorning'){
+   const theta=.08+.98*p,hip=[153-24*p,105+5*p],sh=add(hip,[46*Math.sin(theta),-46*Math.cos(theta)]),head=add(sh,[25*Math.sin(theta),-25*Math.cos(theta)]);
+   const handPos=add(sh,[12,18]);shadow(150,54);rig(hip,sh,head,[ft(146),ft(158)],[hand(handPos[0]-4,handPos[1]-4),hand(...handPos)]);
+ }else if(a==='reverselunge'){
+   const cycle=(clock/5)%1,side=cycle<.5,q=Math.sin(Math.PI*((cycle*2)%1))**2,hip=[158-8*q,105+27*q],sh=add(hip,[3,-46]),head=add(sh,[4,-25]);
+   const rear=ft(154-53*q,181-6*q,168-53*q,183,1),front=ft(166,181,180,183,-1);
+   shadow(152,66);rig(hip,sh,head,side?[rear,front]:[front,rear],[hand(sh[0]-6,sh[1]+42),hand(sh[0]+8,sh[1]+43)]);
+ }else if(a==='sidelunge'){
+   const cycle=(clock/5.6)%1,side=cycle<.5?-1:1,q=Math.sin(Math.PI*((cycle*2)%1))**2,hip=[160+side*36*q,105+26*q],sh=add(hip,[-side*5*q,-46]),head=add(sh,[0,-25]);
+   const feet=[ft(145-(side<0?38*q:0),181,137-(side<0?38*q:0),183,-1),ft(175+(side>0?38*q:0),181,183+(side>0?38*q:0),183,1)];
+   const knees=[{...feet[0],k:[(hip[0]-9+feet[0].f[0])/2,143+(side<0?11*q:0)]},{...feet[1],k:[(hip[0]+9+feet[1].f[0])/2,143+(side>0?11*q:0)]}];
+   shadow(160,76);frontRig(hip,sh,head,knees,[hand(sh[0]-4,sh[1]+20),hand(sh[0]+4,sh[1]+20)]);
+ }else if(a==='wallsit'){
+   g.fillStyle='#a8ad99';g.fillRect(101,23,9,165);stroke([108,24],[108,188],ink,1);
+   const hip=[124,139],sh=[124,93],head=[126,68],k=[162,139];shadow(146,65);
+   rig(hip,sh,head,[{...ft(160),k:[158,139]},{...ft(165),k}],[hand(155,133),hand(160,134)]);
+ }else if(a==='seatedcalf'){
+   g.fillStyle='#a2ab94';g.fillRect(103,128,61,7);g.fillRect(103,72,7,58);g.fillRect(107,135,6,53);g.fillRect(154,135,6,53);
+   const hip=[128,121],sh=[128,75],head=[132,50],rise=10*p,k=[166,133];shadow(146,65);
+   rig(hip,sh,head,[{...ft(168,181-rise,182,183),k:[162,132]},{...ft(173,181-rise,187,183),k}],[hand(158,124),hand(164,125)]);
+ }else if(a==='bridgemarch'){
+   const cycle=(clock/4.5)%1,q=Math.sin(Math.PI*((cycle*2)%1))**2,sh=[100,174],hip=[137,146],head=[75,176];
+   const planted=ft(189,181,203,183),k=add(hip,[30-16*q,-25-10*q]),f=add(k,[23+6*q,31-13*q]),raised={...ft(...f,f[0]+12,f[1]+3),k};
+   shadow(145,100);rig(hip,sh,head,cycle<.5?[raised,planted]:[planted,raised],[hand(141,182),hand(145,183)],{far:[-4,-3]});
+ }else if(a==='hipabduct'||a==='clamshell'){
+   const hip=[155,167],sh=[109,166],head=[84,165],bend=a==='clamshell',angleLift=-.03-.62*p;
+   const lowerK=bend?[185,153]:[193,169],lowerF=bend?[209,181]:[232,171];
+   const upperK=bend?[181,153-31*p]:add(hip,[39*Math.cos(angleLift),39*Math.sin(angleLift)]),upperF=bend?lowerF:add(upperK,[39*Math.cos(angleLift),39*Math.sin(angleLift)]);
+   const lower={...ft(...lowerF,lowerF[0]+12,lowerF[1]+2),k:lowerK},upper={...ft(...upperF,upperF[0]+12,upperF[1]+2),k:upperK};
+   shadow(155,108);rig(hip,sh,head,[lower,upper],[{e:[85,181],h:[76,169]},{e:[128,181],h:[150,181]}],{far:[-3,4]});
+ }else if(a==='sideplank'){
+   const hip=[144,150],sh=[110,119],head=[91,102],k=[172,177],f=[220,181];shadow(154,97);
+   rig(hip,sh,head,[{...ft(216,181,229,183),k:[177,181]},{...ft(...f,232,183),k}],[{e:[110,181],h:[137,182]},{e:[124,143],h:[145,132]}],{far:[-3,-2]});
+ }else if(a==='heeltap'){
+   // Overhead view: feet fixed, shoulders travel laterally toward the heels.
+   const direction=Math.sin(clock*2*Math.PI/3.8),hip=[160,112],sh=[160+direction*12,67],head=[sh[0],43];
+   g.fillStyle='#c8d1ae';g.beginPath();safeRoundRect(103,15,114,172,10);g.fill();
+   leg([151,112],[141,135],[141,171],[141,181],true);leg([169,112],[179,135],[179,171],[179,181]);frontTorso(hip,sh,head);
+   for(const side of [-1,1]){const s=add(sh,[side*15,0]),reach=side*direction;arm(s,[s[0]+side*6,98+reach*4],[s[0]+side*8,120+reach*13],side<0)}
+ }else if(a==='crunch'){
+   const hip=[155,171],theta=.06+.44*p,sh=add(hip,[-46*Math.cos(theta),-46*Math.sin(theta)]),head=add(sh,[-25*Math.cos(theta),-25*Math.sin(theta)]);
+   shadow(150,107);rig(hip,sh,head,[ft(199),ft(210)],[{e:add(sh,[-4,18]),h:add(sh,[13,5])},{e:add(sh,[2,19]),h:add(sh,[18,7])}],{far:[-4,-3]});
+ }else if(a==='crossknee'||a==='stepjack'){
+   const cycle=(clock/3)%1,side=cycle<.5?-1:1,q=Math.sin(Math.PI*((cycle*2)%1))**2,hip=[160,105],sh=[160,59],head=[160,34];
+   let feet,arms;
+   if(a==='stepjack'){
+     feet=[{...ft(146-(side<0?40*q:0),181,137-(side<0?40*q:0),183),k:[149-(side<0?20*q:0),143]},{...ft(174+(side>0?40*q:0),181,183+(side>0?40*q:0),183),k:[171+(side>0?20*q:0),143]}];
+     arms=[-1,1].map(s=>{let h=add(sh,[s*15,1]),r=.12+2.7*q,e=add(h,[s*Math.sin(r)*24,Math.cos(r)*24]);return {e,h:add(e,[s*Math.sin(r)*23,Math.cos(r)*23])}})
+   }else{
+     feet=[-1,1].map(s=>s===side?{...ft(160+s*13-s*9*q,181-30*q,160+s*16,183-30*q),k:[160+s*13-s*20*q,143-45*q]}:{...ft(160+s*14),k:[160+s*10,143]});
+     arms=[-1,1].map(s=>s===-side?{e:[160+s*22*(1-q),83+11*q],h:[160+s*25*(1-q),50+17*q]}:hand(160+s*26,103));
+   }
+   shadow(160,66);frontRig(hip,sh,head,feet,arms);
+ }else if(a==='openbook'){
+   // Overhead view of the side-lying torso; knees stay stacked.
+   const hip=[160,116],sh=[160,70],head=[160,45],r=.18+2.85*p;
+   g.fillStyle='#c8d1ae';g.beginPath();safeRoundRect(90,15,140,175,11);g.fill();
+   leg([158,118],[199,128],[197,164],[209,169],true);leg([162,115],[201,125],[200,160],[212,165]);
+   frontTorso(hip,sh,head);arm([148,72],[172,72],[194,72],true);arm([169,72],[169+Math.cos(r)*24,72-Math.sin(r)*24],[169+Math.cos(r)*47,72-Math.sin(r)*47]);
+ }else if(a==='anklemobility'){
+   g.fillStyle='#a8ad99';g.fillRect(247,24,9,164);stroke([247,24],[247,188],ink,1);
+   const hip=[159+16*p,106+4*p],sh=add(hip,[13,-44]),head=add(sh,[6,-24]);
+   shadow(172,68);rig(hip,sh,head,[ft(131,181,145,183,1),{...ft(209,181,226,183),k:[193+24*p,143]}],[hand(241,78,1),hand(245,82,1)]);
  }else if(a==='angel'){
    // Overhead view of the prone movement, arms sweep symmetrically.
    g.fillStyle=dark?'#50725b':'#d0dfcc';g.beginPath();safeRoundRect(84,17,152,174,15);g.fill();let hip=[160,119],sh=[160,73],head=[160,47];let r=.35+2.35*p;
-   leg([154,119],[150,156],[148,181],[147,186],true);leg([166,119],[170,156],[172,181],[173,186]);torso(hip,sh,head);
+   leg([154,119],[150,156],[148,181],[147,186],true);leg([166,119],[170,156],[172,181],[173,186]);clothes(hip,sh,true);oval(160,47,10,12,ink);oval(160,43,6,6,'#42473f');oval(160,35,5,4,ink);stroke([156,45],[164,47],'#73796d',1);
    for(const side of [-1,1]){let s=[160+side*12,75],e=[s[0]+side*Math.sin(r)*24,s[1]+Math.cos(r)*24],h=[e[0]+side*Math.sin(r)*23,e[1]+Math.cos(r)*23];arm(s,e,h,side<0)}
  }
- if(a!=='angel')stroke([22,ground],[298,ground],dark?'#86ab8d80':'#a4b6a0',1.3);
+ if(a!=='angel')stroke([22,ground],[298,ground],'#52694888',1.3);
  g.restore();
 }
 let lastFrame=-Infinity,animationFrame=null;

@@ -39,16 +39,21 @@ const legacy={records:[],profile:p,habits:{},food:[],water:[]};
  // New workout categories have stable IDs, matching poses and compatible record formats.
  const app=local.context.__ritmoTest;
  assert.ok(app,'test instrumentation');
- const ids=['march','deadbug','fullplank','kneetuck','catcow','childpose','hipflexor','butterfly','pelvictilt','diaphragm','pelvicfloor','floorpush','slowpush','pausesquat','baghinge','bagrow','bagsquat'];
- assert.equal(app.exercises.length,29);
- assert.equal(new Set(app.exercises.map(e=>e.id)).size,29);
+ const ids=app.exercises.map(e=>e.id);
+ assert.equal(app.exercises.length,50);
+ assert.equal(new Set(ids).size,50);
+ assert.equal(new Set(app.exercises.map(e=>e.anim)).size,50);
+ assert.equal(local.get('libraryCount').textContent,'50 de 50 exercícios');
+ local.get('exerciseSearch').handlers.input({target:{value:'rotacao toracica'}});
+ assert.equal((local.get('library').innerHTML.match(/data-ex=/g)||[]).length,1);
+ local.get('exerciseSearch').handlers.input({target:{value:''}});
  for(const [id,category,count] of [['D','Workout',5],['E','Mobilidade',4],['F','Saúde pélvica',4],['G','Força',5],['H','Hipertrofia',6]]){
   assert.equal(app.plans[id].category,category);assert.equal(app.plans[id].ids.length,count);
   assert.ok(app.plans[id].ids.every(id=>app.exercises.some(e=>e.id===id)));
   assert.match(local.get('trainCards').innerHTML,new RegExp('data-plan="'+id+'"'));
  }
  assert.ok(!app.plans.F.ids.includes('pelvicfloor'));
- for(const [category,count] of [['Workout',4],['Mobilidade',4],['Saúde pélvica',3]]){
+ for(const [category,count] of [['Workout',6],['Mobilidade',6],['Saúde pélvica',3]]){
   app.setFilter(category);assert.equal((local.get('library').innerHTML.match(/data-ex=/g)||[]).length,count);
   assert.equal(local.get('libraryNote').hidden,false);
  }
@@ -69,7 +74,7 @@ const legacy={records:[],profile:p,habits:{},food:[],water:[]};
  for(const id of ids){
   const ex=app.exercises.find(e=>e.id===id);assert.ok(ex&&ex.steps.length===3);
   const frames=[0,350,850,1400,2500,4200,7200].map(t=>testCanvas(id,t));
-  if(!['fullplank','butterfly'].includes(id))assert.ok(new Set(frames).size>1,id+' should animate');
+  if(!['fullplank','butterfly','plank','wallsit','sideplank'].includes(id))assert.ok(new Set(frames).size>1,id+' should animate');
   app.showExercise(id);assert.match(local.get('modalContent').innerHTML,new RegExp('data-anim="'+id+'"'));
   app.startPlan('single:'+id);app.openSessionExercise(0);
   assert.match(local.get('modalContent').innerHTML,new RegExp('data-anim="'+id+'"'));
@@ -100,7 +105,7 @@ const legacy={records:[],profile:p,habits:{},food:[],water:[]};
  const past=[1,2,3].map(i=>({...mobility,date:'2026-12-'+(25-i)}));
  const result=app.coach.build({records:past,date:'2026-12-25',check:{symptoms:'none',sleep:'good',minutes:20,variation:0},energy:'Bem',exercises:app.exercises});
  assert.equal(result.kind,'train','mobility must not use up strength session allowance');
- console.log('PASS: 29 exercises, workout/health/mobility/strength/hypertrophy categories, 17 animation paths at multiple frames, details and sessions, timed series controls, history, and recovery logic.');
+ console.log('PASS: 50 exercises, workout/health/mobility/strength/hypertrophy categories, 50 animation paths at multiple frames, details and sessions, timed series controls, history, and recovery logic.');
  // Strength and free workout dose, optional load and history.
  app.nav('train');app.startPlan('G');assert.equal(app.read().draft.items[0].reps,6);assert.equal(app.read().draft.items[0].restSeconds,120);
  app.openSessionExercise(2);assert.match(local.get('modalContent').innerHTML,/Carga total da mochila/);

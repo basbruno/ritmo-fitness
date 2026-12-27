@@ -1,0 +1,9 @@
+# Ritmo Shinobi · 1.1.0
+- 50 exercícios animados: 29 existentes e 21 novos, com IDs estáveis para preservar registros e rascunhos.
+- Identidade visual original: traço HQ, coque, uniforme de treino escuro, faixas de punho e tapete verde. As demonstrações são ilustrações Canvas articuladas, geradas pelo código; não usam personagens, imagens ou outros recursos de jogos.
+- Os desenhos são demonstrações esquemáticas; a técnica deve ser conferida pelas instruções textuais e adaptada à capacidade individual. Não são vídeos de profissionais.
+- Pesquisa por nome, grupo muscular e equipamento (sem acentos); categorias de treino livre e carga opcional ampliadas.
+- Controle de velocidade e pausa nas demonstrações em detalhes e durante a execução. Mantém a configuração de movimento reduzido do aparelho.
+- Registros de treino, alimentação, perfil, corrida, passos, autenticação e sincronização preservam o formato anterior.
+- Testes: node tests/activity.test.cjs e node tests/access.test.cjs. O segundo verifica 50 IDs únicos, 50 demonstrações em vários instantes, detalhes, sessões e busca.
+- Android 1.1.0, versionCode 2. O APK de depuração é assinado pela chave do ambiente de build; se a assinatura do APK anterior for diferente, faça backup dos registros e sincronize antes de desinstalar.
