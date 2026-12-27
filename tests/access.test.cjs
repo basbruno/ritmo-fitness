@@ -1,32 +1,32 @@
 const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict'),path=require('node:path');
 const source=name=>fs.readFileSync(path.join(__dirname,'..',name),'utf8');
 const html=source('index.html');
-const core=source('ritmo-core.js'),auth=source('access.js');
+const core=source('ritmo-core.js'),auth=source('access.js'),activity=source('activity.js');
 const delay=()=>new Promise(r=>setImmediate(r));
 function harness({legacy=null,config={},fake=null,realCore=false}={}){
- const nodes=new Map(),events={},local={},session={},saves=[],booted=[],intervals=new Map();let tickId=0,clock=Date.now();class TestDate extends Date{static now(){return clock}}
+ const nodes=new Map(),events={},local={},session={},saves=[],booted=[],intervals=new Map();let tickId=0,clock=Date.now(),gpsCallback=null,gpsFailure=null;const windowEvents={};class TestDate extends Date{static now(){return clock}}
  if(legacy)local['ritmo-fit-v1']=JSON.stringify(legacy);
  class Node{
-  constructor(id){this.id=id;this.value='';this.hidden=false;this.style={};this.dataset={};this.children=[];this.isConnected=true;this._text='';this._html='';this.classList={toggle(){},add(){},remove(){}}}
+  constructor(id){this.id=id;this.value='';this.hidden=false;this.style={};this.dataset={};this.children=[];this.isConnected=true;this._text='';this._html='';this.handlers={};this.classList={toggle(){},add(){},remove(){}}}
   set innerHTML(s){this._html=s;parse(s);if(this.id==='mealList')this.children=Array.from({length:6},()=>new Node('mealCard'))}
   get innerHTML(){return this._html}
   set textContent(s){this._text=s}get textContent(){return this._text}
   insertAdjacentHTML(p,s){this._html+=s;parse(s)}
   querySelectorAll(q){if(q==='[data-rpe]')return Array.from({length:10},(_,i)=>({dataset:{rpe:String(i+1)},setAttribute(){}}));if(q==='[data-rest-seconds]')return [60,90,120].map(n=>({dataset:{restSeconds:String(n)},setAttribute(){}}));return []}
   querySelector(q){if(q==='button[type=submit]')return new Node('submit');return null}
-  addEventListener(){}setAttribute(){}focus(){}scrollIntoView(){}closest(){return null}click(){return this.onclick?.()}
+  addEventListener(name,fn){this.handlers[name]=fn}setAttribute(){}focus(){}scrollIntoView(){}closest(){return null}click(){return this.onclick?.()}
  }
  function parse(s){for(const m of String(s).matchAll(/<([a-zA-Z0-9]+)\b([^>]*\bid="([^"]+)"[^>]*)>/g)){const [,tag,attrs,id]=m;let n=nodes.get(id)||new Node(id);let v=attrs.match(/\bvalue="([^"]*)"/);if(v)n.value=v[1];if(/\bhidden\b/.test(attrs))n.hidden=true;nodes.set(id,n)}}
  parse(html);
  const hero=new Node('hero'),canvas=new Node('heroCanvas');canvas.dataset.anim='run';canvas.closest=()=>hero;
  const document={getElementById:id=>nodes.get(id)||null,querySelector:q=>q==='.hero canvas'?canvas:null,querySelectorAll:q=>q==='.page'?['home','train','run','history','nutrition'].map(id=>nodes.get(id)):[],body:new Node('body'),head:new Node('head'),hidden:false,documentElement:{clientWidth:390,clientHeight:844},addEventListener:(k,fn)=>(events[k]??=[]).push(fn),activeElement:null};
  const store=o=>({getItem:k=>o[k]??null,setItem:(k,v)=>o[k]=String(v),removeItem:k=>delete o[k]});
- const context={document,location:{origin:'https://basbruno.github.io',pathname:'/ritmo-fitness/',hash:'',reload(){},replace(){}},localStorage:store(local),sessionStorage:store(session),URL,URLSearchParams,Blob,Date:TestDate,atob,console,matchMedia:()=>({matches:false}),requestAnimationFrame:()=>1,cancelAnimationFrame(){},setInterval:fn=>{intervals.set(++tickId,fn);return tickId},clearInterval:id=>intervals.delete(id),setTimeout:()=>1,clearTimeout(){},confirm:()=>true,devicePixelRatio:1,navigator:{},scrollTo(){},addEventListener(){},RITMO_CONFIG:config,supabase:fake?{createClient:()=>fake}:null};
- context.window=context;vm.createContext(context);
- if(realCore){const instrumented=core.replace(/\n};\s*$/, "\nwindow.__ritmoTest={exercises,plans,modality,strengthRecord,draw,showExercise,startPlan,openSessionExercise,finishSession,nav,coach:RitmoCoach,read:()=>state,setFilter:value=>{filter=value;renderLibrary()},setHistory:value=>{histFilter=value;renderHistory()}};\n};");vm.runInContext(instrumented,context);const original=context.bootRitmo;context.bootRitmo=c=>{booted.push(c);const old=c.save;c.save=state=>{saves.push(JSON.parse(JSON.stringify(state)));return old(state)};original(c)}}
+ const context={document,location:{origin:'https://basbruno.github.io',pathname:'/ritmo-fitness/',hash:'',reload(){},replace(){}},localStorage:store(local),sessionStorage:store(session),URL,URLSearchParams,Blob,Date:TestDate,atob,console,matchMedia:()=>({matches:false}),requestAnimationFrame:()=>1,cancelAnimationFrame(){},setInterval:fn=>{intervals.set(++tickId,fn);return tickId},clearInterval:id=>intervals.delete(id),setTimeout:()=>1,clearTimeout(){},confirm:()=>true,devicePixelRatio:1,navigator:{geolocation:{watchPosition:(ok,fail)=>{gpsCallback=ok;gpsFailure=fail;return 0},clearWatch:()=>{gpsCallback=null;gpsFailure=null}}},DeviceMotionEvent:function(){},scrollTo(){},addEventListener:(name,fn)=>(windowEvents[name]??=[]).push(fn),removeEventListener:(name,fn)=>{windowEvents[name]=(windowEvents[name]||[]).filter(f=>f!==fn)},RITMO_CONFIG:config,supabase:fake?{createClient:()=>fake}:null};
+ context.window=context;vm.createContext(context);vm.runInContext(activity,context);
+ if(realCore){const instrumented=core.replace(/\n};\s*$/, "\nwindow.__ritmoTest={exercises,plans,modality,strengthRecord,draw,showExercise,startPlan,openSessionExercise,finishSession,nav,showRecord,createFreeWorkout,loadRun,runActive,coach:RitmoCoach,read:()=>state,setFilter:value=>{filter=value;renderLibrary()},setHistory:value=>{histFilter=value;renderHistory()}};\n};");vm.runInContext(instrumented,context);const original=context.bootRitmo;context.bootRitmo=c=>{booted.push(c);const old=c.save;c.save=state=>{saves.push(JSON.parse(JSON.stringify(state)));return old(state)};original(c)}}
  else context.bootRitmo=c=>{booted.push(c)};
  vm.runInContext(auth,context);
- return {context,nodes,local,session,saves,booted,get:id=>nodes.get(id),exec:s=>vm.runInContext(s,context),advance:ms=>{clock+=ms;[...intervals.values()].forEach(fn=>fn())}};
+ return {context,nodes,local,session,saves,booted,get:id=>nodes.get(id),exec:s=>vm.runInContext(s,context),advance:ms=>{clock+=ms;[...intervals.values()].forEach(fn=>fn())},gps:(lat,lon,accuracy=4)=>gpsCallback?.({coords:{latitude:lat,longitude:lon,accuracy},timestamp:clock}),gpsError:code=>gpsFailure?.({code}),gpsOn:()=>!!gpsCallback,motion:(z)=>{for(const fn of windowEvents.devicemotion||[])fn({accelerationIncludingGravity:{x:0,y:0,z}})},motionOn:()=>!!windowEvents.devicemotion?.length,documentEvent:name=>(events[name]||[]).forEach(fn=>fn({target:{closest:()=>null}}))};
 }
 const p={name:'Teste Local',age:31,height:175,weight:80,sex:'Masculino',waterGoal:2500};
 const legacy={records:[],profile:p,habits:{},food:[],water:[]};
@@ -39,10 +39,10 @@ const legacy={records:[],profile:p,habits:{},food:[],water:[]};
  // New workout categories have stable IDs, matching poses and compatible record formats.
  const app=local.context.__ritmoTest;
  assert.ok(app,'test instrumentation');
- const ids=['march','deadbug','fullplank','kneetuck','catcow','childpose','hipflexor','butterfly','pelvictilt','diaphragm','pelvicfloor'];
- assert.equal(app.exercises.length,23);
- assert.equal(new Set(app.exercises.map(e=>e.id)).size,23);
- for(const [id,category,count] of [['D','Workout',5],['E','Mobilidade',4],['F','Saúde pélvica',4]]){
+ const ids=['march','deadbug','fullplank','kneetuck','catcow','childpose','hipflexor','butterfly','pelvictilt','diaphragm','pelvicfloor','floorpush','slowpush','pausesquat','baghinge','bagrow','bagsquat'];
+ assert.equal(app.exercises.length,29);
+ assert.equal(new Set(app.exercises.map(e=>e.id)).size,29);
+ for(const [id,category,count] of [['D','Workout',5],['E','Mobilidade',4],['F','Saúde pélvica',4],['G','Força',5],['H','Hipertrofia',6]]){
   assert.equal(app.plans[id].category,category);assert.equal(app.plans[id].ids.length,count);
   assert.ok(app.plans[id].ids.every(id=>app.exercises.some(e=>e.id===id)));
   assert.match(local.get('trainCards').innerHTML,new RegExp('data-plan="'+id+'"'));
@@ -100,7 +100,38 @@ const legacy={records:[],profile:p,habits:{},food:[],water:[]};
  const past=[1,2,3].map(i=>({...mobility,date:'2026-12-'+(25-i)}));
  const result=app.coach.build({records:past,date:'2026-12-25',check:{symptoms:'none',sleep:'good',minutes:20,variation:0},energy:'Bem',exercises:app.exercises});
  assert.equal(result.kind,'train','mobility must not use up strength session allowance');
- console.log('PASS: 23 exercises, new workout/health/mobility categories, 11 animation paths at multiple frames, details and sessions, timed series controls, history, and recovery logic.');
+ console.log('PASS: 29 exercises, workout/health/mobility/strength/hypertrophy categories, 17 animation paths at multiple frames, details and sessions, timed series controls, history, and recovery logic.');
+ // Strength and free workout dose, optional load and history.
+ app.nav('train');app.startPlan('G');assert.equal(app.read().draft.items[0].reps,6);assert.equal(app.read().draft.items[0].restSeconds,120);
+ app.openSessionExercise(2);assert.match(local.get('modalContent').innerHTML,/Carga total da mochila/);
+ local.get('loadKg').onchange({target:{value:'4.5'}});assert.equal(app.read().draft.items[2].loadKg,4.5);
+ local.get('setButtons').onclick(target({set:'0'}));local.get('backSession').click();app.finishSession();
+ app.setHistory('Força');assert.match(local.get('records').innerHTML,/Força bruta/);
+ const strength=app.read().records.at(-1);assert.equal(strength.exercises[0].loadKg,4.5);app.showRecord(strength.id);assert.match(local.get('modalContent').innerHTML,/4.5 kg/);
+ app.nav('train');app.startPlan('H');assert.equal(app.read().draft.items[0].reps,10);assert.equal(app.read().draft.items[0].restSeconds,90);local.get('discardSession').click();
+ app.nav('train');assert.equal(app.createFreeWorkout('free:hypertrophy',['squat','row'],local.get('trainDate').value),true);assert.equal(app.read().draft.items.length,2);assert.equal(app.modality({type:'strength',plan:'free:hypertrophy'}),'Hipertrofia');local.get('discardSession').click();
+ assert.equal(app.createFreeWorkout('free:strength',['pelvicfloor'],local.get('trainDate').value),false);
+ // Permission-gated live GPS and motion, no route coordinates in the persisted record.
+ app.nav('run');assert.equal(local.gpsOn(),false);assert.equal(local.motionOn(),false);
+ local.get('gpsEnabled').onchange({target:{checked:true}});local.get('motionEnabled').onchange({target:{checked:true}});
+ assert.equal(local.gpsOn(),false);assert.equal(local.motionOn(),false);
+ local.get('startRun').click();assert.ok(app.runActive());assert.ok(local.gpsOn());assert.ok(local.motionOn());
+ local.gps(0,0);local.advance(4000);local.gps(0,.00012);
+ for(let i=0;i<80;i++){local.advance(50);local.motion(9.81+3*Math.sin(i*50*2*Math.PI/500))}
+ assert.ok(app.read().run.gpsMeters>12&&app.read().run.gpsMeters<15);assert.ok(app.read().run.steps>3);
+ local.get('startRun').click();assert.equal(app.runActive(),false);assert.equal(local.gpsOn(),false);assert.equal(local.motionOn(),false);
+ const savedMeters=app.read().run.gpsMeters;local.get('startRun').click();local.gps(0,.05);assert.equal(app.read().run.gpsMeters,savedMeters);
+ local.context.document.hidden=true;local.documentEvent('visibilitychange');local.context.document.hidden=false;
+ assert.equal(app.runActive(),false);assert.equal(local.gpsOn(),false);
+ local.get('runForm').onsubmit({preventDefault(){}});const activityRecord=app.read().records.at(-1);
+ assert.equal(activityRecord.type,'run');assert.equal(activityRecord.distanceSource,'gps');assert.equal(activityRecord.stepsSource,'sensor');assert.ok(activityRecord.km>0&&activityRecord.steps>3);assert.equal(activityRecord.route,undefined);
+ assert.equal(activityRecord.coords,undefined);assert.equal(local.gpsOn(),false);assert.equal(local.motionOn(),false);
+ app.nav('run');local.get('extraSteps').value='1200';local.get('extraStepsForm').onsubmit({preventDefault(){}});assert.equal(app.read().daySteps[local.get('runDate').value],1200);
+ assert.match(local.get('homeActivity').innerHTML,/Passos registrados/);
+ // Manual fallback, including a time + steps record with no distance and no false pace.
+ app.nav('run');local.get('runMins').value='5';local.get('runMins').handlers.input();local.get('runSteps').value='500';local.get('runSteps').handlers.input();local.get('runForm').onsubmit({preventDefault(){}});
+ const manual=app.read().records.at(-1);assert.equal(manual.km,0);assert.equal(manual.steps,500);assert.equal(manual.stepsSource,'manual');app.showRecord(manual.id);assert.match(local.get('modalContent').innerHTML,/Não informados|500 · manuais/);assert.doesNotMatch(local.get('modalContent').innerHTML,/Infinity|NaN/);
+ console.log('PASS: distinct strength/hypertrophy doses, free session, optional weight, sensor permission gate, GPS and step counting, pause on visibility loss, privacy, additional steps, and manual fallback.');
  local.get('accountButton').click();assert.match(local.get('accessRoot').innerHTML,/Login online ainda não ativado/);
  const fresh=harness();await delay();assert.match(fresh.get('accessRoot').innerHTML,/Seu perfil/);
  for(const [id,v] of Object.entries({accessName:'Ana',accessAge:'30',accessHeight:'172',accessWeight:'70',accessSex:'Feminino'}))fresh.get(id).value=v;

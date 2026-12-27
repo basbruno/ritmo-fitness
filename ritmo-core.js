@@ -36,21 +36,44 @@ const exercises=[
 {id:'pelvictilt',name:'Inclinação pélvica deitada',cat:'Saúde pélvica',muscle:'Pelve · controle lombo-pélvico',sets:1,reps:8,unit:'reps',anim:'pelvictilt',desc:'Movimento pequeno para perceber a posição da pelve, diferente de elevar o quadril.',steps:['Deite de costas com joelhos flexionados e pés apoiados.','Expire e incline a pelve suavemente até reduzir o espaço sob a lombar.','Inspire, relaxe e retorne à posição neutra. Não levante o quadril.'],easy:'Reduza o movimento ou apenas observe a respiração.'},
 {id:'diaphragm',name:'Respiração diafragmática',cat:'Saúde pélvica',muscle:'Respiração · relaxamento',sets:1,reps:60,unit:'seg',anim:'diaphragm',desc:'Deite ou sente confortavelmente. A respiração lenta ajuda a relaxar e perceber a região pélvica.',steps:['Apoie uma mão no abdômen e outra no peito.','Inspire pelo nariz sem esforço, sentindo o abdômen expandir e o assoalho pélvico relaxar.','Expire naturalmente, sem prender o ar nem contrair com força.'],easy:'Respire no seu próprio ritmo. Pare se sentir tontura.'},
 {id:'pelvicfloor',name:'Consciência do assoalho pélvico',cat:'Saúde pélvica',muscle:'Coordenação · relaxamento',sets:1,reps:4,unit:'reps',anim:'pelvicfloor',desc:'Exercício opcional, não faz parte automática da rotina. Faça contrações somente se um profissional de saúde indicar que são apropriadas para você.',steps:['Deite com joelhos flexionados e encontre uma posição confortável.','Ao expirar, se indicado, contraia suavemente a região como se quisesse segurar gases por 2 segundos, sem apertar glúteos ou prender o ar.','Relaxe completamente por pelo menos 4 segundos entre repetições. Não pratique interrompendo o jato de urina.'],easy:'Se houver dor pélvica, dificuldade para urinar ou sensação de tensão, evite contrações e procure avaliação. Faça apenas respiração confortável.'}
+,
+{id:'floorpush',name:'Flexão no chão',cat:'Superiores',muscle:'Peitoral · tríceps · core',sets:2,reps:6,unit:'reps',anim:'floorpush',desc:'Para quem já faz a flexão inclinada com boa técnica. Use um tapete firme.',steps:['Apoie mãos abaixo ou pouco além dos ombros, pés juntos ou afastados.','Desça com cotovelos em diagonal, corpo alinhado e abdômen firme.','Empurre sem deixar o quadril cair. Pare antes de perder a técnica.'],easy:'Use uma bancada fixa ou apoie os joelhos.'},
+{id:'slowpush',name:'Flexão com descida lenta',cat:'Superiores',muscle:'Peitoral · tríceps · estabilidade',sets:2,reps:6,unit:'reps',anim:'slowpush',desc:'Versão controlada da flexão para aumentar a dificuldade sem peso externo.',steps:['Comece na posição de flexão, na parede, bancada ou chão conforme sua capacidade.','Desça em cerca de três segundos; mantenha o tronco alinhado.','Suba com controle e sem prender a respiração.'],easy:'Faça a versão inclinada em uma superfície fixa.'},
+{id:'pausesquat',name:'Agachamento com pausa',cat:'Pernas',muscle:'Quadríceps · glúteos · controle',sets:2,reps:6,unit:'reps',anim:'pausesquat',desc:'Uma pausa confortável aumenta o controle do agachamento, sem necessidade de carga.',steps:['Mantenha os pés firmes e os joelhos acompanhando a direção dos pés.','Desça até uma amplitude confortável e pause por um a dois segundos.','Suba sem impulso; mantenha a respiração normal.'],easy:'Reduza a amplitude ou use uma cadeira firme.'},
+{id:'baghinge',name:'Terra romeno com mochila',cat:'Pernas',muscle:'Posterior da coxa · glúteos',sets:2,reps:8,unit:'reps',anim:'baghinge',load:true,desc:'Use uma mochila firme, fechada e leve, segurando pelas alças com ambas as mãos.',steps:['Fique em pé, joelhos levemente flexionados, mochila junto às coxas.','Leve o quadril para trás e incline o tronco com coluna neutra.','Retorne contraindo glúteos, sem arredondar ou arquear a lombar.'],easy:'Aprenda o movimento sem peso ou com a mochila vazia.'},
+{id:'bagrow',name:'Remada unilateral com mochila',cat:'Superiores',muscle:'Costas · bíceps · controle',sets:2,reps:8,unit:'reps por lado',anim:'bagrow',load:true,desc:'Use mochila bem fechada com carga leve e apoio da mão livre na coxa ou bancada fixa.',steps:['Afaste suavemente os pés e incline o tronco pelo quadril.','Puxe a mochila em direção à cintura sem girar o tronco.','Baixe devagar, mantenha o pescoço neutro e repita do outro lado.'],easy:'Use pouca carga ou faça a remada com as duas mãos.'},
+{id:'bagsquat',name:'Agachamento abraçando mochila',cat:'Pernas',muscle:'Quadríceps · glúteos',sets:2,reps:10,unit:'reps',anim:'bagsquat',load:true,desc:'Mochila leve, zíper fechado e peso bem distribuído. Segure junto ao peito.',steps:['Mantenha pés firmes e mochila perto do corpo.','Desça levando o quadril para trás, sem forçar a amplitude.','Suba com controle e sem prender a respiração.'],easy:'Faça sem mochila ou com mochila vazia.'}
 
 ];
 const plans={A:{name:'Superiores',desc:'Peito, costas e braços',time:'20–25 min',image:'row',ids:['push','row','curl','angel','plank']},B:{name:'Pernas + core',desc:'Força e estabilidade',time:'20–25 min',image:'squat',ids:['squat','lunge','bridge','calf','plank']},C:{name:'Corpo completo',desc:'Treino combinado',time:'25–30 min',image:'lunge',ids:['push','row','squat','bridge','plank']},
  D:{name:'Workout funcional',desc:'Cardio de baixo impacto e força',time:'15–20 min',image:'deadbug',ids:['march','squat','push','deadbug','bridge'],category:'Workout'},
  E:{name:'Mobilidade e recuperação',desc:'Coluna, quadril e pernas',time:'5–8 min',image:'childpose',ids:['catcow','childpose','hipflexor','butterfly'],category:'Mobilidade'},
- F:{name:'Bem-estar pélvico',desc:'Mobilidade, respiração e controle',time:'5–8 min',image:'pelvictilt',ids:['diaphragm','pelvictilt','bridge','butterfly'],category:'Saúde pélvica',dose:{bridge:{sets:1,reps:8}}}};
+ F:{name:'Bem-estar pélvico',desc:'Mobilidade, respiração e controle',time:'5–8 min',image:'pelvictilt',ids:['diaphragm','pelvictilt','bridge','butterfly'],category:'Saúde pélvica',dose:{bridge:{sets:1,reps:8}}},
+ G:{name:'Força bruta',desc:'Corpo inteiro · controle e pausas maiores',time:'20–30 min',image:'pausesquat',category:'Força',ids:['pausesquat','push','bagrow','baghinge','fullplank'],dose:{pausesquat:{sets:2,reps:6},push:{sets:2,reps:6},bagrow:{sets:2,reps:6},baghinge:{sets:2,reps:6},fullplank:{sets:2,reps:15}}},
+ H:{name:'Hipertrofia livre',desc:'Estímulo muscular com peso corporal ou mochila',time:'25–35 min',image:'bagsquat',category:'Hipertrofia',ids:['bagsquat','push','bagrow','bridge','curl','calf'],dose:{bagsquat:{sets:2,reps:10},push:{sets:2,reps:8},bagrow:{sets:2,reps:10},bridge:{sets:2,reps:12},curl:{sets:2,reps:10},calf:{sets:2,reps:12}}}};
+const freeModes={'free:strength':'Força','free:hypertrophy':'Hipertrofia'};
+const strengthEligible=['wallpush','push','floorpush','slowpush','row','bagrow','curl','angel','squat','pausesquat','bagsquat','chairsquat','lunge','bridge','baghinge','calf','plank','fullplank','birddog','deadbug'];
+const loadIds=new Set(['row','curl','baghinge','bagrow','bagsquat']);
+function planCategory(id){return Object.hasOwn(freeModes,id)?freeModes[id]:Object.hasOwn(plans,id)?plans[id].category:undefined}
+function workoutItems(ids,category,dose={}){
+ return ids.map(id=>{
+  const e=exercises.find(x=>x.id===id),strength=category==='Força',hyper=category==='Hipertrofia';
+  const target=strength&&!isTimed(e)?Math.min(8,e.reps):hyper&&!isTimed(e)?Math.min(12,Math.max(6,e.reps)):e.reps;
+  return {id,sets:dose[id]?.sets??((strength||hyper)?2:e.sets),reps:dose[id]?.reps??target,done:0,...(strength||hyper?{restSeconds:strength?120:90}:{}),...(loadIds.has(id)?{loadKg:null}:{})}
+ });
+}
+
 function modality(r){
  if(r.type==='run')return 'Corrida';
- if(plans[r.plan]?.category)return plans[r.plan].category;
+ if(planCategory(r.plan))return planCategory(r.plan);
  if(typeof r.plan==='string'&&r.plan.startsWith('single:')){const cat=exercises.find(e=>e.id===r.plan.slice(7))?.cat;if(['Workout','Mobilidade','Saúde pélvica'].includes(cat))return cat}
  return 'Calistenia';
 }
 const strengthRecord=r=>r.type==='strength'&&!['Mobilidade','Saúde pélvica'].includes(modality(r));
 const categoryInfo={
  'Workout':'Condicionamento, força e estabilidade sem academia. Escolha uma variação confortável.',
+ 'Força':'Força bruta, com técnica e controle: escolha uma variação que permita completar as repetições sem esforço máximo. Comece com duas séries e 120 s de descanso. Sem teste de carga máxima; priorize movimentos confortáveis.',
+ 'Hipertrofia':'Hipertrofia livre: peso corporal ou mochila leve, duas séries por exercício para começar e cerca de 90 s de descanso. Evolua gradualmente conforme técnica, recuperação e esforço. Não é necessário treinar até a falha.',
  'Mobilidade':'Movimentos lentos e sem dor. Não force amplitude; use apoio quando precisar.',
  'Saúde pélvica':'Exercício físico pode apoiar circulação, bem-estar e função sexual; não garante aumento de libido, fertilidade ou desempenho. A rotina inclui relaxamento e controle. Contração do assoalho pélvico é opcional e requer orientação, especialmente se houver dor ou tensão.'
 };
@@ -60,26 +83,46 @@ const schedule=['rest','A','run','B','rest','C','run'];
 function monday(d=new Date()){let m=new Date(d);m.setHours(12,0,0,0);m.setDate(m.getDate()-((m.getDay()+6)%7));return m}
 function days(start,n=7){return Array.from({length:n},(_,i)=>{let d=new Date(start);d.setDate(d.getDate()+i);return d})}
 function sum(rs){return {n:rs.length,km:rs.filter(r=>r.type==='run').reduce((s,r)=>s+Number(r.km||0),0),sets:rs.filter(r=>r.type==='strength').reduce((s,r)=>s+r.exercises.reduce((z,e)=>z+e.done,0),0)}}
-function statHTML(rs){let s=sum(rs);return [['Treinos',s.n],['Km corridos',s.km.toLocaleString('pt-BR',{maximumFractionDigits:2})],['Séries',s.sets]].map(x=>'<div class="card stat"><small>'+x[0]+'</small><strong>'+x[1]+'</strong></div>').join('')}
+function statHTML(rs){let s=sum(rs);return [['Treinos',s.n],['Km percorridos',s.km.toLocaleString('pt-BR',{maximumFractionDigits:2})],['Séries',s.sets]].map(x=>'<div class="card stat"><small>'+x[0]+'</small><strong>'+x[1]+'</strong></div>').join('')}
 function cardPlan(id){let p=plans[id];return '<button class="card workout" data-plan="'+id+'"><canvas data-anim="'+p.image+'" aria-label="Demonstração de '+p.name+'"></canvas><div><h3>'+p.name+'</h3><small>'+p.desc+'</small><small>'+p.time+' · '+p.ids.length+' exercícios</small></div></button>'}
 const runCard='<button class="card workout" data-nav="run"><canvas data-anim="run"></canvas><div><h3>Corrida</h3><small>Tempo e distância</small></div></button>';
-function renderHome(){let w=days(monday()),wkeys=w.map(dateKey),rs=state.records.filter(r=>wkeys.includes(r.date));$('week').innerHTML=w.map(d=>{let k=dateKey(d);let has=rs.some(r=>r.date===k);let plan=schedule[d.getDay()];return '<button class="day '+(has?'done ':'')+(k===today?'today':'')+'" data-day="'+k+'"><b>'+['D','S','T','Q','Q','S','S'][d.getDay()]+'</b><span>'+ (has?'✓':d.getDate())+'</span><small>'+(plan==='run'?'Run':plan==='rest'?'Pausa':plan)+'</small></button>'}).join('');$('weekLabel').textContent=w[0].getDate()+'–'+w[6].getDate()+' '+w[6].toLocaleDateString('pt-BR',{month:'short'});$('stats').innerHTML=statHTML(rs);let plan=schedule[new Date().getDay()];$('heroTitle').textContent=state.draft?'Continue seu treino.':plan==='rest'?'Hoje é dia de recuperar.':plan==='run'?'Atividade aeróbica':plans[plan].name;$('heroDesc').textContent=state.draft?'Sua sessão está salva para continuar.':plan==='rest'?'Descanse ou faça uma caminhada confortável.':plan==='run'?'Registre uma atividade liberada e confortável.':plans[plan].desc+' · '+plans[plan].time;$('heroBtn').textContent=state.draft?'Continuar treino →':plan==='rest'?'Ver treinos →':'Começar →';$('heroBtn').onclick=()=>state.draft?openSession():plan==='run'?nav('run'):plan==='rest'?nav('train'):startPlan(plan);let h=state.habits[today]||{};$('habitCount').textContent=habits.filter(x=>h[x[0]]).length+'/4';$('habits').innerHTML=habits.map(x=>'<label class="habit"><span><b>'+x[1]+'</b><small>'+x[2]+'</small></span><input type="checkbox" data-habit="'+x[0]+'" '+(h[x[0]]?'checked':'')+'></label>').join('')}
+function renderHome(){currentActivityTotals();let w=days(monday()),wkeys=w.map(dateKey),rs=state.records.filter(r=>wkeys.includes(r.date));$('week').innerHTML=w.map(d=>{let k=dateKey(d);let has=rs.some(r=>r.date===k);let plan=schedule[d.getDay()];return '<button class="day '+(has?'done ':'')+(k===today?'today':'')+'" data-day="'+k+'"><b>'+['D','S','T','Q','Q','S','S'][d.getDay()]+'</b><span>'+ (has?'✓':d.getDate())+'</span><small>'+(plan==='run'?'Run':plan==='rest'?'Pausa':plan)+'</small></button>'}).join('');$('weekLabel').textContent=w[0].getDate()+'–'+w[6].getDate()+' '+w[6].toLocaleDateString('pt-BR',{month:'short'});$('stats').innerHTML=statHTML(rs);let plan=schedule[new Date().getDay()];$('heroTitle').textContent=state.draft?'Continue seu treino.':plan==='rest'?'Hoje é dia de recuperar.':plan==='run'?'Atividade aeróbica':plans[plan].name;$('heroDesc').textContent=state.draft?'Sua sessão está salva para continuar.':plan==='rest'?'Descanse ou faça uma caminhada confortável.':plan==='run'?'Registre uma atividade liberada e confortável.':plans[plan].desc+' · '+plans[plan].time;$('heroBtn').textContent=state.draft?'Continuar treino →':plan==='rest'?'Ver treinos →':'Começar →';$('heroBtn').onclick=()=>state.draft?openSession():plan==='run'?nav('run'):plan==='rest'?nav('train'):startPlan(plan);let h=state.habits[today]||{};$('habitCount').textContent=habits.filter(x=>h[x[0]]).length+'/4';$('habits').innerHTML=habits.map(x=>'<label class="habit"><span><b>'+x[1]+'</b><small>'+x[2]+'</small></span><input type="checkbox" data-habit="'+x[0]+'" '+(h[x[0]]?'checked':'')+'></label>').join('')}
 let filter='Todos',histFilter='Todos',histDate='';
-function renderLibrary(){let cats=['Todos','Superiores','Pernas','Core','Workout','Mobilidade','Saúde pélvica'];$('filters').innerHTML=cats.map(c=>'<button data-filter="'+c+'" class="'+(c===filter?'active':'')+'">'+c+'</button>').join('');$('libraryNote').hidden=!categoryInfo[filter];$('libraryNote').textContent=categoryInfo[filter]||'';$('library').innerHTML=exercises.filter(e=>filter==='Todos'||e.cat===filter).map(e=>'<button class="card exercise" data-ex="'+e.id+'"><canvas data-anim="'+e.anim+'"></canvas><div class="info"><h3>'+e.name+'</h3><small>'+e.muscle+'</small><br><span class="tag" style="margin-top:5px">Iniciante</span></div><b>›</b></button>').join('')}
-function renderHistory(){ $('allStats').innerHTML=statHTML(state.records);let start=new Date();start.setDate(start.getDate()-6);let dd=days(start),counts=dd.map(d=>state.records.filter(r=>r.date===dateKey(d)).length),max=Math.max(1,...counts);$('chart').innerHTML=dd.map((d,i)=>'<div class="barcol"><strong>'+counts[i]+'</strong><div class="bar" style="height:'+Math.max(3,counts[i]/max*73)+'px"></div><small>'+d.getDate()+'/'+(d.getMonth()+1)+'</small></div>').join('');$('historyFilters').innerHTML=['Todos','Calistenia','Corrida','Workout','Mobilidade','Saúde pélvica'].map(x=>'<button data-hfilter="'+x+'" class="'+(histFilter===x?'active':'')+'">'+x+'</button>').join('');let rs=state.records.filter(r=>(!histDate||r.date===histDate)&&(histFilter==='Todos'||modality(r)===histFilter)).sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created);$('records').innerHTML=rs.length?rs.map(r=>'<div class="card record"><div class="recicon">'+(r.type==='run'?'↗':'✦')+'</div><button style="border:0;background:none;text-align:left;padding:0" class="description" data-record="'+esc(r.id)+'"><b>'+esc(r.name)+'</b><small>'+parseDate(r.date).toLocaleDateString('pt-BR')+' · '+(r.type==='run'?Number(r.km).toLocaleString('pt-BR')+' km · '+fmtTime(r.seconds):r.exercises.reduce((s,e)=>s+e.done,0)+' séries realizadas')+'</small></button><button class="del" data-delete="'+esc(r.id)+'" aria-label="Excluir registro">✕</button></div>').join(''):'<div class="card empty">Nenhum treino registrado ainda.</div>'}
-$('historyDate').onchange=e=>{histDate=e.target.value;renderHistory();renderDailySummary()};function renderDailySummary(){let el=$('dailySummary');el.hidden=!histDate;if(!histDate)return;const h=state.habits[histDate]||{};el.innerHTML='<h3>'+parseDate(histDate).toLocaleDateString('pt-BR')+'</h3><p style="margin:9px 0">'+foodStats(histDate).count+' alimentos · '+volume(sumWater(histDate))+' em líquidos</p><div class="stack">'+habits.map(x=>'<label class="habit"><span>'+x[1]+'</span><input type="checkbox" data-historic-habit="'+x[0]+'" '+(h[x[0]]?'checked':'')+'></label>').join('')+'</div><button class="btn ghost full" style="margin-top:12px" id="openDailyFood">Abrir diário deste dia</button>';$('openDailyFood').onclick=()=>{diaryDate=histDate;nav('nutrition')}}
+function renderLibrary(){let cats=['Todos','Força','Hipertrofia','Superiores','Pernas','Core','Workout','Mobilidade','Saúde pélvica'];$('filters').innerHTML=cats.map(c=>'<button data-filter="'+c+'" class="'+(c===filter?'active':'')+'">'+c+'</button>').join('');$('libraryNote').hidden=!categoryInfo[filter];$('libraryNote').textContent=categoryInfo[filter]||'';$('library').innerHTML=exercises.filter(e=>filter==='Todos'||e.cat===filter||(['Força','Hipertrofia'].includes(filter)&&strengthEligible.includes(e.id))).map(e=>'<button class="card exercise" data-ex="'+e.id+'"><canvas data-anim="'+e.anim+'"></canvas><div class="info"><h3>'+e.name+'</h3><small>'+e.muscle+'</small><br><span class="tag" style="margin-top:5px">Iniciante</span></div><b>›</b></button>').join('')}
+function renderHistory(){ currentActivityTotals();$('allStats').innerHTML=statHTML(state.records);let start=new Date();start.setDate(start.getDate()-6);let dd=days(start),counts=dd.map(d=>state.records.filter(r=>r.date===dateKey(d)).length),max=Math.max(1,...counts);$('chart').innerHTML=dd.map((d,i)=>'<div class="barcol"><strong>'+counts[i]+'</strong><div class="bar" style="height:'+Math.max(3,counts[i]/max*73)+'px"></div><small>'+d.getDate()+'/'+(d.getMonth()+1)+'</small></div>').join('');$('historyFilters').innerHTML=['Todos','Calistenia','Força','Hipertrofia','Corrida','Workout','Mobilidade','Saúde pélvica'].map(x=>'<button data-hfilter="'+x+'" class="'+(histFilter===x?'active':'')+'">'+x+'</button>').join('');let rs=state.records.filter(r=>(!histDate||r.date===histDate)&&(histFilter==='Todos'||modality(r)===histFilter)).sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created);$('records').innerHTML=rs.length?rs.map(r=>'<div class="card record"><div class="recicon">'+(r.type==='run'?'↗':'✦')+'</div><button style="border:0;background:none;text-align:left;padding:0" class="description" data-record="'+esc(r.id)+'"><b>'+esc(r.name)+'</b><small>'+parseDate(r.date).toLocaleDateString('pt-BR')+' · '+(r.type==='run'?Number(r.km).toLocaleString('pt-BR')+' km · '+fmtTime(r.seconds)+(Activity.count(r.steps)?' · '+r.steps.toLocaleString('pt-BR')+' passos':''):r.exercises.reduce((s,e)=>s+e.done,0)+' séries realizadas')+'</small></button><button class="del" data-delete="'+esc(r.id)+'" aria-label="Excluir registro">✕</button></div>').join(''):'<div class="card empty">Nenhum treino registrado ainda.</div>'}
+$('historyDate').onchange=e=>{histDate=e.target.value;renderHistory();renderDailySummary()};function renderDailySummary(){let el=$('dailySummary');el.hidden=!histDate;if(!histDate)return;const h=state.habits[histDate]||{};el.innerHTML='<h3>'+parseDate(histDate).toLocaleDateString('pt-BR')+'</h3><p style="margin:9px 0">'+foodStats(histDate).count+' alimentos · '+volume(sumWater(histDate))+' em líquidos</p><p style="margin:9px 0">'+decimal(Activity.totals(state.records,state.daySteps,[histDate]).km)+' km registrados · '+(Activity.totals(state.records,state.daySteps,[histDate]).known?Activity.totals(state.records,state.daySteps,[histDate]).steps.toLocaleString('pt-BR')+' passos':'passos não informados')+'</p><div class="stack">'+habits.map(x=>'<label class="habit"><span>'+x[1]+'</span><input type="checkbox" data-historic-habit="'+x[0]+'" '+(h[x[0]]?'checked':'')+'></label>').join('')+'</div><button class="btn ghost full" style="margin-top:12px" id="openDailyFood">Abrir diário deste dia</button>';$('openDailyFood').onclick=()=>{diaryDate=histDate;nav('nutrition')}}
 document.addEventListener('change',e=>{if(e.target.dataset.historicHabit&&histDate){state.habits[histDate]={...(state.habits[histDate]||{}),[e.target.dataset.historicHabit]:e.target.checked};save();renderHome()}});
-function nav(page){document.querySelectorAll('.page').forEach(x=>x.hidden=x.id!==page);document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.nav===page));window.scrollTo(0,0);if(page==='train')renderDraftList();if(page==='history'){renderHistory();renderDailySummary()}if(page==='home'){renderHome();renderNutritionHome()}if(page==='nutrition')renderNutrition()}
-function modal(tag,html){stopSeriesTimer();$('modalTag').textContent=tag;$('modalContent').innerHTML=html;$('modal').hidden=false;document.body.style.overflow='hidden';$('closeModal').focus()}
+function nav(page){if(page!=='run'&&runActive())pauseRun('Pausado ao mudar de tela.');document.querySelectorAll('.page').forEach(x=>x.hidden=x.id!==page);document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.nav===page));window.scrollTo(0,0);if(page==='train')renderDraftList();if(page==='history'){renderHistory();renderDailySummary()}if(page==='home'){renderHome();renderNutritionHome()}if(page==='nutrition')renderNutrition();if(page==='run')currentActivityTotals()}
+function modal(tag,html){stopSeriesTimer();$('modalContent').onchange=null;$('modalTag').textContent=tag;$('modalContent').innerHTML=html;$('modal').hidden=false;document.body.style.overflow='hidden';$('closeModal').focus()}
 function close(){ $('modal').hidden=true;document.body.style.overflow='';stopRest();stopSeriesTimer()}
 $('closeModal').onclick=close;$('modal').onclick=e=>{if(e.target===$('modal'))close()};document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 function demo(e){return '<canvas class="demo" data-anim="'+e.anim+'" aria-label="Animação de '+e.name+'"></canvas>'}
 function explain(e){return '<p>'+e.desc+'</p><ol class="steps">'+e.steps.map(s=>'<li>'+s+'</li>').join('')+'</ol><div class="notice"><b>Adaptação:</b> '+e.easy+'</div>'}
 function showExercise(id){let e=exercises.find(x=>x.id===id);modal(e.cat,'<h2>'+e.name+'</h2>'+demo(e)+explain(e)+'<button class="btn full" style="margin-top:14px" data-single="'+id+'">Registrar este exercício</button>')}
 let trainingDate=today;$('trainDate').value=today;$('trainDate').onchange=e=>{if(e.target.value){trainingDate=e.target.value;renderDraftList()}};function renderDraftList(){const list=Object.values(state.drafts).filter(d=>d&&d.date===trainingDate);$('draftList').innerHTML=list.map(d=>'<button class="btn ghost full" data-resume="'+esc(d.date+'|'+d.plan)+'">Continuar '+esc(d.name)+' · '+d.items.reduce((n,x)=>n+x.done,0)+' séries</button>').join('')}
-function startPlan(id){let chosen=$('train').hidden?today:trainingDate;let existing=state.drafts[chosen+'|'+id];if(existing){state.draft=existing;save();return openSession()}if(coachSettings(chosen).symptoms==='yes'){say('Não inicie exercício com sintomas informados. Procure avaliação e recupere-se.');return}if(id==='single:pelvicfloor'&&!confirm('Contrações pélvicas são opcionais. Um profissional indicou este exercício para você? Se houver dor ou tensão pélvica, faça apenas relaxamento e procure avaliação.'))return;let p=id.startsWith('single:')?{name:exercises.find(x=>x.id===id.slice(7)).name,ids:[id.slice(7)]}:plans[id];state.draft={plan:id,name:p.name,date:chosen,started:Date.now(),items:p.ids.map(id=>{let e=exercises.find(x=>x.id===id);return {id,sets:p.dose?.[id]?.sets??e.sets,reps:p.dose?.[id]?.reps??e.reps,done:0}})};save();openSession();renderHome();renderDraftList()}
-function openSession(){stopSeriesTimer();let d=state.draft;if(!d)return;let complete=d.items.reduce((s,x)=>s+x.done,0),total=d.items.reduce((s,x)=>s+x.sets,0);modal('Treino em andamento','<h2>'+esc(d.name)+'</h2>'+(categoryInfo[plans[d.plan]?.category]?'<p class="routine-note">'+esc(categoryInfo[plans[d.plan].category])+'</p>':'')+'<div class="row"><small>'+complete+' de '+total+' séries</small><b>'+Math.round(complete/total*100)+'%</b></div><div class="progress" style="margin:10px 0 15px"><i style="width:'+complete/total*100+'%"></i></div><div class="stack sessionlist">'+d.items.map((x,i)=>{let e=exercises.find(y=>y.id===x.id);return '<button class="exercise '+(x.done===x.sets?'done':'')+'" data-session="'+i+'"><canvas data-anim="'+e.anim+'"></canvas><div class="info"><b>'+e.name+'</b><small style="display:block">'+x.sets+' × '+x.reps+' '+e.unit+' · '+x.done+' concluídas'+(validRpe(x.rpe)?' · esforço '+x.rpe+'/10':'')+'</small></div><b>'+(x.done===x.sets?'✓':'›')+'</b></button>'}).join('')+'</div><label style="margin-top:14px">Data do treino<input type="date" id="sessionDate" value="'+d.date+'"></label><button class="btn full" id="finishSession" style="margin-top:15px" '+(complete?'':'disabled')+'>Salvar treino realizado</button><button class="btn ghost full" id="discardSession" style="margin-top:9px">Descartar sessão</button>');$('sessionDate').onchange=e=>{if(e.target.value){let old=d.date+'|'+d.plan,next=e.target.value+'|'+d.plan;if(next!==old&&state.drafts[next]){e.target.value=d.date;say('Já existe um rascunho deste treino nessa data.');return}delete state.drafts[old];d.date=e.target.value;save();renderDraftList()}};$('finishSession').onclick=finishSession;$('discardSession').onclick=()=>{if(confirm('Descartar este treino não salvo?')){delete state.drafts[d.date+'|'+d.plan];state.draft=null;save();close();renderHome();renderDraftList()}}}
-function openSessionExercise(i){stopRest();stopSeriesTimer();let x=state.draft.items[i],e=exercises.find(y=>y.id===x.id);if(e.id==='pelvicfloor'){x.sets=1;x.reps=Math.max(1,Math.min(4,Math.round(x.reps)||1));x.done=Math.min(x.done,1)}modal('Exercício '+(i+1)+' de '+state.draft.items.length,'<div class="row"><h2>'+e.name+'</h2><button class="iconbtn" id="backSession">←</button></div>'+demo(e)+explain(e)+'<div class="inputrow" style="margin:14px 0"><label>Séries planejadas<input id="setQty" type="number" min="1" max="'+(e.id==='pelvicfloor'?1:10)+'" value="'+x.sets+'"></label><label>'+(isTimed(e)?(e.unit.includes('lado')?'Segundos por lado':'Segundos por série'):(e.unit.includes('lado')?'Repetições por lado':'Repetições por série'))+'<input id="repQty" type="number" min="1" max="'+(e.id==='pelvicfloor'?4:300)+'" value="'+x.reps+'"></label></div>'+(isTimed(e)?seriesTimerMarkup(e,x):'')+(e.unit.includes('lado')?'<p class="muted series-note">Uma série inclui os dois lados.</p>':'')+'<h3>Marque as séries feitas</h3><div class="sets" style="margin:10px 0" id="setButtons"></div><div class="row"><small id="setSummary"></small><button class="btn ghost pause" id="restBtn">Descanso 60s</button></div><button class="btn full" style="margin-top:15px" id="nextExercise">'+(i===state.draft.items.length-1?'Voltar ao resumo':'Próximo exercício →')+'</button>');function sets(){ $('setButtons').innerHTML=Array.from({length:x.sets},(_,j)=>'<button class="'+(j<x.done?'on':'')+'" data-set="'+j+'" aria-label="Série '+(j+1)+'" aria-pressed="'+(j<x.done)+'">'+(j<x.done?'✓':j+1)+'</button>').join('');$('setSummary').textContent=x.done+' de '+x.sets+' feitas';save() }sets();$('setButtons').onclick=ev=>{let b=ev.target.closest('[data-set]');if(b){let n=Number(b.dataset.set)+1;x.done=x.done===n?n-1:n;sets()}};$('setQty').onchange=ev=>{x.sets=Math.max(1,Math.min(e.id==='pelvicfloor'?1:10,Math.round(Number(ev.target.value)||1)));x.done=Math.min(x.done,x.sets);ev.target.value=x.sets;sets()};$('repQty').onchange=ev=>{x.reps=Math.max(1,Math.min(e.id==='pelvicfloor'?4:300,Math.round(Number(ev.target.value)||1)));ev.target.value=x.reps;save();if(isTimed(e))mountSeriesTimer(x)};if(isTimed(e))mountSeriesTimer(x);$('backSession').onclick=()=>{stopRest();openSession()};$('nextExercise').onclick=()=>{stopRest();i===state.draft.items.length-1?openSession():openSessionExercise(i+1)};$('restBtn').onclick=()=>startRest()}
+function startPlan(id){let chosen=$('train').hidden?today:trainingDate;let existing=state.drafts[chosen+'|'+id];if(existing){state.draft=existing;save();return openSession()}if(coachSettings(chosen).symptoms==='yes'){say('Não inicie exercício com sintomas informados. Procure avaliação e recupere-se.');return}if(id==='single:pelvicfloor'&&!confirm('Contrações pélvicas são opcionais. Um profissional indicou este exercício para você? Se houver dor ou tensão pélvica, faça apenas relaxamento e procure avaliação.'))return;let p=id.startsWith('single:')?{name:exercises.find(x=>x.id===id.slice(7)).name,ids:[id.slice(7)]}:plans[id];state.draft={plan:id,name:p.name,date:chosen,started:Date.now(),items:workoutItems(p.ids,p.category,p.dose||{})};save();openSession();renderHome();renderDraftList()}
+function showFreeWorkout(){
+ const chosen=$('train').hidden?today:trainingDate;
+ modal('Treino livre','<h2>Monte sua sessão</h2><p>Escolha até seis exercícios adequados à sua familiaridade. Ajuste repetições, séries e carga em cada exercício.</p><label>Objetivo<select id="freeFocus"><option value="free:strength">Força bruta</option><option value="free:hypertrophy">Hipertrofia</option></select></label><div class="free-picker">'+exercises.filter(e=>strengthEligible.includes(e.id)).map(e=>'<label class="free-item"><input type="checkbox" data-free-id="'+e.id+'"><span><b>'+e.name+'</b><small>'+e.muscle+'</small></span></label>').join('')+'</div><p class="footertext" id="freeSelection" role="status">Nenhum exercício selecionado.</p><button class="btn full" id="freeBegin">Criar treino</button>');
+ const picked=()=>Array.from($('modalContent').querySelectorAll('[data-free-id]:checked')).map(n=>n.dataset.freeId);
+ $('modalContent').onchange=ev=>{if(ev.target.dataset.freeId){if(picked().length>6){ev.target.checked=false;say('Selecione até seis exercícios.')} $('freeSelection').textContent=picked().length+' de 6 exercícios selecionados.'}};
+ $('freeBegin').onclick=()=>{const ids=picked(),mode=$('freeFocus').value;if(!ids.length||ids.length>6){say('Selecione de um a seis exercícios.');return}createFreeWorkout(mode,ids,chosen)};
+}
+function createFreeWorkout(mode,ids,chosen){
+ if(!Object.hasOwn(freeModes,mode)||!Array.isArray(ids)||!ids.length||ids.length>6||new Set(ids).size!==ids.length||!ids.every(id=>strengthEligible.includes(id)))return false;
+ if(coachSettings(chosen).symptoms==='yes'){say('Não inicie exercício com sintomas informados.');return false}
+ const old=state.drafts[chosen+'|'+mode];
+ if(old){state.draft=old;save();openSession();say('Você já tem um treino livre deste objetivo nesta data.');return true}
+ state.draft={plan:mode,name:freeModes[mode]+' — treino livre',date:chosen,started:Date.now(),items:workoutItems(ids,freeModes[mode])};
+ save();openSession();renderHome();renderDraftList();return true;
+}
+$('freeWorkout').onclick=showFreeWorkout;
+function openSession(){stopSeriesTimer();let d=state.draft;if(!d)return;let complete=d.items.reduce((s,x)=>s+x.done,0),total=d.items.reduce((s,x)=>s+x.sets,0);modal('Treino em andamento','<h2>'+esc(d.name)+'</h2>'+(categoryInfo[planCategory(d.plan)]?'<p class="routine-note">'+esc(categoryInfo[planCategory(d.plan)])+'</p>':'')+'<div class="row"><small>'+complete+' de '+total+' séries</small><b>'+Math.round(complete/total*100)+'%</b></div><div class="progress" style="margin:10px 0 15px"><i style="width:'+complete/total*100+'%"></i></div><div class="stack sessionlist">'+d.items.map((x,i)=>{let e=exercises.find(y=>y.id===x.id);return '<button class="exercise '+(x.done===x.sets?'done':'')+'" data-session="'+i+'"><canvas data-anim="'+e.anim+'"></canvas><div class="info"><b>'+e.name+'</b><small style="display:block">'+x.sets+' × '+x.reps+' '+e.unit+' · '+x.done+' concluídas'+(Number.isFinite(x.loadKg)?' · '+x.loadKg+' kg':'')+(validRpe(x.rpe)?' · esforço '+x.rpe+'/10':'')+'</small></div><b>'+(x.done===x.sets?'✓':'›')+'</b></button>'}).join('')+'</div><label style="margin-top:14px">Data do treino<input type="date" id="sessionDate" value="'+d.date+'"></label><button class="btn full" id="finishSession" style="margin-top:15px" '+(complete?'':'disabled')+'>Salvar treino realizado</button><button class="btn ghost full" id="discardSession" style="margin-top:9px">Descartar sessão</button>');$('sessionDate').onchange=e=>{if(e.target.value){let old=d.date+'|'+d.plan,next=e.target.value+'|'+d.plan;if(next!==old&&state.drafts[next]){e.target.value=d.date;say('Já existe um rascunho deste treino nessa data.');return}delete state.drafts[old];d.date=e.target.value;save();renderDraftList()}};$('finishSession').onclick=finishSession;$('discardSession').onclick=()=>{if(confirm('Descartar este treino não salvo?')){delete state.drafts[d.date+'|'+d.plan];state.draft=null;save();close();renderHome();renderDraftList()}}}
+function openSessionExercise(i){stopRest();stopSeriesTimer();let x=state.draft.items[i],e=exercises.find(y=>y.id===x.id);if(e.id==='pelvicfloor'){x.sets=1;x.reps=Math.max(1,Math.min(4,Math.round(x.reps)||1));x.done=Math.min(x.done,1)}modal('Exercício '+(i+1)+' de '+state.draft.items.length,'<div class="row"><h2>'+e.name+'</h2><button class="iconbtn" id="backSession">←</button></div>'+demo(e)+explain(e)+'<div class="inputrow" style="margin:14px 0"><label>Séries planejadas<input id="setQty" type="number" min="1" max="'+(e.id==='pelvicfloor'?1:10)+'" value="'+x.sets+'"></label><label>'+(isTimed(e)?(e.unit.includes('lado')?'Segundos por lado':'Segundos por série'):(e.unit.includes('lado')?'Repetições por lado':'Repetições por série'))+'<input id="repQty" type="number" min="1" max="'+(e.id==='pelvicfloor'?4:300)+'" value="'+x.reps+'"></label></div>'+(loadIds.has(e.id)?loadMarkup(e,x):'')+(isTimed(e)?seriesTimerMarkup(e,x):'')+(e.unit.includes('lado')?'<p class="muted series-note">Uma série inclui os dois lados.</p>':'')+'<h3>Marque as séries feitas</h3><div class="sets" style="margin:10px 0" id="setButtons"></div><div class="row"><small id="setSummary"></small><button class="btn ghost pause" id="restBtn">Descanso 60s</button></div><button class="btn full" style="margin-top:15px" id="nextExercise">'+(i===state.draft.items.length-1?'Voltar ao resumo':'Próximo exercício →')+'</button>');function sets(){ $('setButtons').innerHTML=Array.from({length:x.sets},(_,j)=>'<button class="'+(j<x.done?'on':'')+'" data-set="'+j+'" aria-label="Série '+(j+1)+'" aria-pressed="'+(j<x.done)+'">'+(j<x.done?'✓':j+1)+'</button>').join('');$('setSummary').textContent=x.done+' de '+x.sets+' feitas';save() }sets();$('setButtons').onclick=ev=>{let b=ev.target.closest('[data-set]');if(b){let n=Number(b.dataset.set)+1;x.done=x.done===n?n-1:n;sets()}};$('setQty').onchange=ev=>{x.sets=Math.max(1,Math.min(e.id==='pelvicfloor'?1:10,Math.round(Number(ev.target.value)||1)));x.done=Math.min(x.done,x.sets);ev.target.value=x.sets;sets()};$('repQty').onchange=ev=>{x.reps=Math.max(1,Math.min(e.id==='pelvicfloor'?4:300,Math.round(Number(ev.target.value)||1)));ev.target.value=x.reps;save();if(isTimed(e))mountSeriesTimer(x)};if(isTimed(e))mountSeriesTimer(x);if(loadIds.has(e.id))$('loadKg').onchange=ev=>{const raw=ev.target.value;const n=Number(raw);x.loadKg=raw!==''&&Number.isFinite(n)&&n>=0&&n<=100?Math.round(n*10)/10:null;ev.target.value=x.loadKg??'';save()};$('backSession').onclick=()=>{stopRest();openSession()};$('nextExercise').onclick=()=>{stopRest();i===state.draft.items.length-1?openSession():openSessionExercise(i+1)};$('restBtn').onclick=()=>startRest()}
+function loadMarkup(e,x){
+ const last=RitmoCoach.samples(state.records,state.draft.date,e.id).find(r=>Number.isFinite(r.loadKg)&&r.loadKg>=0);
+ return '<label style="margin:12px 0">Carga total da mochila (kg) · opcional<input id="loadKg" type="number" min="0" max="100" step=".1" placeholder="Sem informação" value="'+(Number.isFinite(x.loadKg)&&x.loadKg>=0?x.loadKg:'')+'"></label><p class="load-note">'+(last?'Último registro com carga: '+last.loadKg.toLocaleString('pt-BR')+' kg · '+last.reps+' '+e.unit+'; use apenas como referência. ':'')+'Registre a carga usada, não uma meta. Comece leve; não aumente peso se a técnica ou a recuperação não estiverem boas.</p>';
+}
 function isTimed(e){return e.unit.startsWith('seg')}
 let seriesInterval=null;
 function stopSeriesTimer(){if(seriesInterval!==null)clearInterval(seriesInterval);seriesInterval=null}
@@ -98,28 +141,235 @@ let restTimer=null;function stopRest(){clearInterval(restTimer);restTimer=null}f
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,9)}
 function finishSession(){let d=state.draft;let items=d.items.filter(x=>x.done>0);if(!items.length)return;if(items.length!==d.items.length||items.some(x=>x.done<x.sets)){if(!confirm('Salvar apenas as séries realizadas?'))return}state.records.push({id:uid(),type:'strength',name:d.name,date:d.date,created:Date.now(),plan:d.plan,coach:d.coach===true,exercises:items});delete state.drafts[d.date+'|'+d.plan];state.draft=null;close();persist('Treino salvo!');renderDraftList();nav('history')}
 function fmtTime(s){s=Math.max(0,Math.round(s));let h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=s%60;return (h?h+':':'')+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0')}
-const legacyRun=!state.runDays;state.runDays=state.runDays&&typeof state.runDays==='object'?state.runDays:{};
-const blankRun=()=>({elapsed:0,start:null,mins:'',km:'',kind:'Corrida leve',effort:'Leve',rpe:null});
+const Activity=window.RitmoActivity;
+const legacyRun=!state.runDays;
+state.runDays=state.runDays&&typeof state.runDays==='object'?state.runDays:{};
+state.daySteps=Activity.cleanDaySteps(state.daySteps);
+const blankRun=()=>Activity.cleanRun();
 let runDay=today;
-if(legacyRun&&!state.runDays[runDay]&&state.run&&(state.run.elapsed||state.run.start))state.runDays[runDay]={...blankRun(),...state.run,mins:((state.run.elapsed+(state.run.start?Math.max(0,Date.now()-state.run.start):0))/60000).toFixed(2)};
-state.run=state.runDays[runDay]||blankRun();
-function elapsed(){return state.run.elapsed+(state.run.start?Math.max(0,Date.now()-state.run.start):0)}
-function captureRun(){Object.assign(state.run,{mins:$('runMins').value,km:$('runKm').value,kind:$('runKind').value,effort:$('runEffort').value,rpe:$('runRpe').value?Number($('runRpe').value):null});state.runDays[runDay]=state.run;return save()}
-function loadRun(date){runDay=date;state.run=state.runDays[date]||blankRun();$('runDate').value=date;$('runMins').value=state.run.mins??'';$('runKm').value=state.run.km??'';$('runKind').value=state.run.kind||'Corrida leve';$('runEffort').value=state.run.effort||'Leve';$('runRpe').value=validRpe(state.run.rpe)?String(state.run.rpe):'';runTick()}
+if(legacyRun&&!state.runDays[runDay]&&state.run&&(state.run.elapsed||state.run.start)){
+ const old=state.run;
+ state.runDays[runDay]=Activity.cleanRun({...old,elapsed:Number(old.elapsed)||0,mins:(Math.max(0,Number(old.elapsed)||0)/60000).toFixed(2)});
+}
+state.run=blankRun();
+let gpsTracker=new Activity.GpsTracker(),stepDetector=new Activity.StepDetector(),gpsWatch=null,motionHandler=null,wakeLock=null,runEpoch=0,lastCheckpoint=0,motionLast=0,motionFlag='off',sensorStarted=0,routePoints=[];
+function elapsed(){return Math.min(86400000,state.run.elapsed+(state.run.start!==null?Math.max(0,Date.now()-state.run.start):0))}
+function runActive(){return state.run.start!==null}
+function kmValue(){return state.run.gpsEnabled?state.run.gpsMeters/1000:Math.max(0,Number($('runKm').value)||0)}
+function stepValue(){const raw=$('runSteps').value;return state.run.motionEnabled?(state.run.motionSeen?state.run.steps:null):(raw!==''&&Activity.count(Number(raw))?Number(raw):null)}
+const decimal=(n,d=2)=>Number(n).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+function currentActivityTotals(){
+ const day=Activity.totals(state.records,state.daySteps,[today]);
+ const week=Activity.totals(state.records,state.daySteps,days(monday()).map(dateKey));
+ const date=histDate||today;
+ const selected=Activity.totals(state.records,state.daySteps,[runDay]);
+ const historyDates=histDate?[histDate]:days(new Date(parseDate(today).getTime()-6*86400000)).map(dateKey);
+ const progress=Activity.totals(state.records,state.daySteps,historyDates);
+ function card(title,t,foot,link=false){return '<div class="row"><h3>'+title+'</h3><small>'+t.activities+' atividade(s)</small></div><div class="track-total-grid"><div><small>Distância</small><strong>'+decimal(t.km)+' <span>km</span></strong></div><div><small>Passos registrados</small><strong>'+(t.known?t.steps.toLocaleString('pt-BR'):'—')+'</strong></div></div><div class="track-total-foot"><small>'+foot+'</small>'+(link?'<button class="iconbtn" data-nav="run">Registrar →</button>':'')+'</div>'}
+ $('homeActivity').innerHTML=card('Sua atividade hoje',day,'Semana: '+decimal(week.km)+' km · '+(week.known?week.steps.toLocaleString('pt-BR')+' passos':'passos não informados'),true);
+ $('runDayTotals').innerHTML=card('Atividade de '+parseDate(runDay).toLocaleDateString('pt-BR'),selected,'Atividades salvas + passos adicionais. Não inclui o rascunho.');
+ $('activityProgress').innerHTML=card(histDate?'Atividade do dia selecionado':'Atividades nos últimos 7 dias',progress,'Passos medidos ou informados, sem duplicar sessões.');
+}
+function captureRun(){
+ const active=runActive();
+ Object.assign(state.run,{mins:$('runMins').value,km:$('runKm').value,kind:$('runKind').value,effort:$('runEffort').value,rpe:$('runRpe').value?Number($('runRpe').value):null,steps:stepValue()});
+ // Only checkpoint active time. Loading never resumes tracking or counts time while the page was closed.
+ state.runDays[runDay]=Activity.cleanRun({...state.run,elapsed:elapsed(),start:null});
+ return save();
+}
 function autosaveRun(){pace();$('runSaved').textContent=captureRun()?'Rascunho salvo neste dia.':'Armazenamento indisponível; exporte o backup.'}
-function runTick(){let t=elapsed();$('runClock').textContent=fmtTime(t/1000);$('startRun').textContent=state.run.start?'Pausar':t?'Continuar':'Iniciar';if(state.run.start)$('runMins').value=(t/60000).toFixed(2);pace()}
-function pace(){let m=Number($('runMins').value),k=Number($('runKm').value);$('pace').textContent=m>0&&k>0?fmtTime(m/k*60)+'/km':'—'}
-$('startRun').onclick=()=>{if(state.run.start){state.run.elapsed=elapsed();state.run.start=null;$('runMins').value=(state.run.elapsed/60000).toFixed(2)}else{if(!state.run.elapsed&&Number($('runMins').value)>0)state.run.elapsed=Number($('runMins').value)*60000;state.run.start=Date.now()}autosaveRun();runTick()};
-$('resetRun').onclick=()=>{if(elapsed()>0&&!confirm('Zerar cronômetro?'))return;state.run.elapsed=0;state.run.start=null;$('runMins').value='';autosaveRun();runTick()};
-['runMins','runKm','runKind','runEffort','runRpe'].forEach(id=>$(id).addEventListener('input',autosaveRun));
-$('runDate').onchange=e=>{const next=e.target.value;if(!next)return;if(state.run.start){state.run.elapsed=elapsed();state.run.start=null;$('runMins').value=(state.run.elapsed/60000).toFixed(2)}captureRun();loadRun(next)};
+function stopSensors(){
+ runEpoch++;
+ if(gpsWatch!==null){try{navigator.geolocation?.clearWatch(gpsWatch)}catch{}gpsWatch=null}
+ if(motionHandler){window.removeEventListener?.('devicemotion',motionHandler);motionHandler=null}
+ if(wakeLock){try{wakeLock.release().catch(()=>{})}catch{}wakeLock=null}
+ gpsTracker.breakSegment();stepDetector.reset();motionFlag='off';
+}
+function pausedSensorLabels(){
+ $('gpsStatus').textContent=state.run.gpsEnabled?(state.run.gpsSeen?'Pausado · '+decimal(state.run.gpsMeters/1000,3)+' km registrados':'Pronto para solicitar localização'):'Desativado · informe km manualmente';
+ $('motionStatus').textContent=state.run.motionEnabled?(state.run.motionSeen?'Pausado · '+(state.run.steps??0)+' passos estimados':'Pronto para solicitar movimento'):'Desativado · passos opcionais';
+ $('wakeStatus').textContent='Se o navegador oferecer suporte';
+}
+function renderSensorOptions(){
+ const active=runActive();
+ $('gpsEnabled').checked=state.run.gpsEnabled;$('motionEnabled').checked=state.run.motionEnabled;
+ ['gpsEnabled','motionEnabled','runDate','runKind'].forEach(id=>$(id).disabled=active);
+ $('runKm').readOnly=state.run.gpsEnabled;$('runSteps').readOnly=state.run.motionEnabled;$('runMins').readOnly=active;
+}
+function syncMeasuredFields(){
+ if(state.run.gpsEnabled)$('runKm').value=state.run.gpsSeen?(state.run.gpsMeters/1000).toFixed(3):'';
+ if(state.run.motionEnabled)$('runSteps').value=state.run.motionSeen?String(state.run.steps??0):'';
+}
+function pace(){
+ const seconds=runActive()||state.run.elapsed>0?elapsed()/1000:Number($('runMins').value)*60;
+ const km=kmValue(),steps=stepValue(),val=seconds>0&&km>0?fmtTime(seconds/km):'—';
+ $('pace').textContent=val==='—'?'—':val+'/km';$('livePace').textContent=val;
+ $('liveKm').textContent=decimal(km);$('liveSteps').textContent=steps===null?'—':steps.toLocaleString('pt-BR');
+ $('liveSpeed').textContent=seconds>0&&km>0?decimal(km*3600/seconds,1):'—';
+ $('distanceMode').textContent=state.run.gpsEnabled?(state.run.gpsSeen?'Distância estimada por GPS':'GPS aguardando posição'):'Distância informada manualmente';
+ $('stepSourceLabel').textContent=steps===null?'não medidos':state.run.motionEnabled?'estimados pelo sensor':'informados';
+ $('trackKind').textContent=$('runKind').value||'Corrida leve';
+}
+function renderSplits(id,splits){
+ const clean=Activity.splitList(splits);const el=$(id);if(!el)return;
+ if(!clean.length){el.innerHTML='<p class="footertext">As parciais aparecem a cada quilômetro medido pelo GPS.</p>';return}
+ const max=Math.max(...clean);
+ el.innerHTML='<h3 style="margin-top:12px">Parciais por km</h3><div class="split-table">'+clean.map((sec,i)=>'<div class="split-row"><span>km '+(i+1)+'</span><span class="split-bar"><i style="width:'+Math.max(8,Math.min(100,sec/max*100))+'%"></i></span><b>'+fmtTime(sec)+'</b></div>').join('')+'</div>';
+}
+function renderRoute(){
+ const c=$('routeCanvas'),g=c?.getContext?.('2d'),w=c?.width||640,h=c?.height||290;
+ $('routeStatus').textContent=routePoints.length>1?'Traçado atual':state.run.gpsEnabled?'Aguardando percurso':'GPS desativado';
+ if(!g)return;
+ g.clearRect(0,0,w,h);g.fillStyle='#edf3e7';g.fillRect(0,0,w,h);
+ g.strokeStyle='#d8e4d1';g.lineWidth=1;
+ for(let x=0;x<w;x+=40){g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke()}
+ for(let y=0;y<h;y+=40){g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke()}
+ if(routePoints.length<2){g.font='600 20px system-ui';g.fillStyle='#536b58';g.textAlign='center';g.fillText('Seu trajeto aparecerá aqui',w/2,h/2);return}
+ const lat0=routePoints[0].lat,lon0=routePoints[0].lon,px=routePoints.map(p=>({x:(p.lon-lon0)*Math.cos(lat0*Math.PI/180),y:-(p.lat-lat0),break:p.break}));
+ const minX=Math.min(...px.map(p=>p.x)),maxX=Math.max(...px.map(p=>p.x)),minY=Math.min(...px.map(p=>p.y)),maxY=Math.max(...px.map(p=>p.y));
+ const scale=Math.min((w-70)/Math.max(maxX-minX,.00001),(h-70)/Math.max(maxY-minY,.00001));
+ const X=p=>w/2+(p.x-(minX+maxX)/2)*scale,Y=p=>h/2+(p.y-(minY+maxY)/2)*scale;
+ g.strokeStyle='#145b40';g.lineWidth=5;g.lineCap='round';g.lineJoin='round';g.beginPath();px.forEach((p,i)=>i===0||p.break?g.moveTo(X(p),Y(p)):g.lineTo(X(p),Y(p)));g.stroke();
+ for(const [p,color] of [[px[0],'#48775a'],[px.at(-1),'#e08759']]){g.beginPath();g.arc(X(p),Y(p),7,0,Math.PI*2);g.fillStyle=color;g.fill();g.strokeStyle='#fff';g.lineWidth=2;g.stroke()}
+}
+function runTick(){
+ const t=elapsed(),active=runActive();$('runClock').textContent=fmtTime(t/1000);
+ $('startRun').textContent=active?'Pausar':t?'Continuar':'Iniciar atividade';$('reviewRun').textContent=active?'Finalizar e revisar':'Revisar e salvar';
+ $('trackState').textContent=active?'Em atividade':t?'Pausado':'Pronto';$('trackState').classList.toggle('active',active);
+ if(active)$('runMins').value=(t/60000).toFixed(2);
+ if(active&&state.run.motionEnabled&&['waiting','active'].includes(motionFlag)&&Date.now()-(motionLast||sensorStarted)>8000)$('motionStatus').textContent='Sem leitura de movimento · confira as permissões ou registre manualmente.';
+ if(active&&t>=86400000){pauseRun('Limite de 24 horas atingido. Revise e salve a atividade.');return}
+ pace();
+ if(active&&Date.now()-lastCheckpoint>=10000){lastCheckpoint=Date.now();autosaveRun()}
+}
+function loadRun(date){
+ stopSensors();runDay=date;state.run=Activity.cleanRun(state.runDays[date]||{});
+ // Preserve a manually entered time in old drafts that had no running timer.
+ if(!state.run.elapsed&&Number(state.run.mins)>0)state.run.elapsed=Math.min(86400000,Number(state.run.mins)*60000);
+ gpsTracker=new Activity.GpsTracker({meters:state.run.gpsMeters,splits:state.run.splits});routePoints=[];
+ $('runDate').value=date;$('runMins').value=state.run.mins|| (state.run.elapsed?(state.run.elapsed/60000).toFixed(2):'');
+ $('runKm').value=state.run.km;$('runSteps').value=state.run.steps===null?'':String(state.run.steps);
+ $('runKind').value=state.run.kind;$('runEffort').value=state.run.effort;$('runRpe').value=state.run.rpe===null?'':String(state.run.rpe);
+ $('extraSteps').value=Activity.count(state.daySteps[date])?String(state.daySteps[date]):'';
+ $('extraStepsStatus').textContent='';$('trackNotice').textContent=state.run.elapsed?'Rascunho recuperado, sensores pausados.':'Ative os sensores abaixo para medir; ou preencha o registro manual.';
+ renderSensorOptions();pausedSensorLabels();syncMeasuredFields();runTick();renderRoute();renderSplits('liveSplits',state.run.splits);currentActivityTotals();
+}
+function pauseRun(message='Atividade pausada. Continue quando estiver confortável.'){
+ if(!runActive())return;
+ state.run.elapsed=elapsed();state.run.start=null;stopSensors();$('runMins').value=(state.run.elapsed/60000).toFixed(2);
+ $('trackNotice').textContent=message;pausedSensorLabels();renderSensorOptions();syncMeasuredFields();autosaveRun();runTick();
+}
+async function startWake(epoch){
+ if(!$('wakeEnabled').checked||!runActive())return;
+ if(!navigator.wakeLock?.request){$('wakeStatus').textContent='Recurso não disponível neste navegador';return}
+ try{const lock=await navigator.wakeLock.request('screen');
+  if(epoch!==runEpoch||!runActive()||!$('wakeEnabled').checked){await lock.release();return}
+  wakeLock=lock;$('wakeStatus').textContent='Tela mantida acesa durante a atividade';
+  lock.addEventListener?.('release',()=>{if(wakeLock===lock){wakeLock=null;$('wakeStatus').textContent='Tela não está mais mantida acesa.'}});
+ }catch{$('wakeStatus').textContent='Não foi possível manter a tela acesa.'}
+}
+function startGps(epoch){
+ if(!state.run.gpsEnabled)return;
+ $('gpsStatus').textContent='Buscando sinal de GPS…';
+ if(!navigator.geolocation?.watchPosition){$('gpsStatus').textContent='GPS indisponível. Pause e use o registro manual.';return}
+ try{gpsWatch=navigator.geolocation.watchPosition(position=>{
+   if(epoch!==runEpoch||!runActive())return;
+   const result=gpsTracker.add(position,elapsed()/1000);
+   if(['anchor','moved','still'].includes(result.status)){
+    state.run.gpsSeen=true;state.run.gpsMeters=gpsTracker.meters;state.run.splits=[...gpsTracker.splits];
+    $('gpsStatus').textContent='GPS ativo · precisão aproximada '+result.accuracy+' m';
+    if(result.point){routePoints.push({...result.point,break:result.break===true});if(routePoints.length>2500)routePoints.shift();renderRoute()}
+    syncMeasuredFields();pace();renderSplits('liveSplits',state.run.splits);
+   }else if(result.status==='weak'){$('gpsStatus').textContent='Sinal pouco preciso ('+result.accuracy+' m) · distância não incrementada'}
+   else if(result.status==='jump'){$('gpsStatus').textContent='Movimento incompatível com corrida · ponto ignorado'}
+ },error=>{
+   if(epoch!==runEpoch||!runActive())return;
+   $('gpsStatus').textContent=error?.code===1?'Permissão de GPS negada. Pause e desative o GPS para informar km.':'GPS sem sinal · aguardando localização.';
+   gpsTracker.breakSegment();
+ },{enableHighAccuracy:true,maximumAge:0,timeout:15000});
+ }catch{$('gpsStatus').textContent='Não foi possível acessar o GPS. Use registro manual.'}
+}
+async function startMotion(epoch){
+ if(!state.run.motionEnabled)return;
+ const Motion=window.DeviceMotionEvent;
+ if(!Motion){motionFlag='unsupported';$('motionStatus').textContent='Sensor de movimento não disponível neste navegador.';return}
+ try{
+  // Called directly by the Iniciar click, before any asynchronous GPS result.
+  if(typeof Motion.requestPermission==='function'&&await Motion.requestPermission()!=='granted'){if(epoch===runEpoch){motionFlag='denied';$('motionStatus').textContent='Permissão de movimento negada. Pause e informe passos manualmente.'}return}
+  if(epoch!==runEpoch||!runActive())return;
+  motionFlag='waiting';motionLast=0;$('motionStatus').textContent='Aguardando movimento do celular…';
+  motionHandler=event=>{
+   if(epoch!==runEpoch||!runActive())return;
+   const r=stepDetector.add(event,Date.now());if(!r.valid)return;
+   motionLast=Date.now();motionFlag='active';
+   if(!state.run.motionSeen){state.run.motionSeen=true;state.run.steps=0}
+   if(r.step)state.run.steps=Math.min(200000,(state.run.steps??0)+1);
+   $('motionStatus').textContent='Sensor ativo · contagem estimada';
+   if(r.step||$('runSteps').value===''){syncMeasuredFields();pace()}
+  };
+  window.addEventListener('devicemotion',motionHandler);
+ }catch{if(epoch===runEpoch){motionFlag='denied';$('motionStatus').textContent='Não foi possível acessar o sensor de movimento.'}}
+}
+$('startRun').onclick=()=>{
+ if(runActive()){pauseRun();return}
+ if(runDay!==dateKey()){say('Sensores ao vivo só estão disponíveis na data de hoje. Use o registro manual para outro dia.');return}
+ if(coachSettings(runDay).symptoms==='yes'){say('Você informou sintomas. Não retome a atividade que os provocou sem avaliação.');return}
+ if(!state.run.elapsed&&Number($('runMins').value)>0)state.run.elapsed=Math.min(86400000,Number($('runMins').value)*60000);
+ state.run.start=Date.now();sensorStarted=Date.now();lastCheckpoint=Date.now();const epoch=++runEpoch;
+ gpsTracker=new Activity.GpsTracker({meters:state.run.gpsMeters,splits:state.run.splits});stepDetector.reset();
+ $('trackNotice').textContent='Mantenha esta tela aberta. Você pode pausar a qualquer momento.';
+ renderSensorOptions();startMotion(epoch);startGps(epoch);startWake(epoch);runTick();autosaveRun();
+};
+$('reviewRun').onclick=()=>{if(runActive())pauseRun('Atividade pausada para revisão. Confira os dados e salve.');$('runForm').scrollIntoView({behavior:'smooth',block:'start'})};
+$('resetRun').onclick=()=>{
+ if((elapsed()>0||kmValue()>0||stepValue()>0)&&!confirm('Zerar tempo, distância e passos deste rascunho? Os registros já salvos não serão alterados.'))return;
+ stopSensors();const keep={gpsEnabled:state.run.gpsEnabled,motionEnabled:state.run.motionEnabled,kind:$('runKind').value,effort:$('runEffort').value,rpe:state.run.rpe};
+ state.runDays[runDay]={...blankRun(),...keep};loadRun(runDay);autosaveRun();
+};
+$('gpsEnabled').onchange=e=>{
+ if(runActive()){renderSensorOptions();return}
+ if(e.target.checked&&Number($('runKm').value)>0&&!state.run.gpsEnabled&&!confirm('Ativar GPS substitui a distância manual deste rascunho. Continuar?')){renderSensorOptions();return}
+ const old=state.run.gpsEnabled;state.run.gpsEnabled=e.target.checked;
+ if(old!==state.run.gpsEnabled){state.run.gpsMeters=0;state.run.gpsSeen=false;state.run.splits=[];routePoints=[];if(state.run.gpsEnabled)$('runKm').value=''}
+ gpsTracker=new Activity.GpsTracker();renderSensorOptions();pausedSensorLabels();renderRoute();renderSplits('liveSplits',[]);autosaveRun();
+};
+$('motionEnabled').onchange=e=>{
+ if(runActive()){renderSensorOptions();return}
+ if(e.target.checked&&stepValue()>0&&!state.run.motionEnabled&&!confirm('Ativar sensor substitui os passos manuais deste rascunho. Continuar?')){renderSensorOptions();return}
+ if(state.run.motionEnabled!==e.target.checked){state.run.motionEnabled=e.target.checked;state.run.motionSeen=false;if(state.run.motionEnabled){state.run.steps=null;$('runSteps').value=''}}
+ renderSensorOptions();pausedSensorLabels();autosaveRun();
+};
+$('wakeEnabled').onchange=e=>{if(e.target.checked&&runActive())startWake(runEpoch);else if(!e.target.checked&&wakeLock){wakeLock.release().catch(()=>{});wakeLock=null;$('wakeStatus').textContent='Desativado'}};
+$('runMins').addEventListener('input',()=>{if(!runActive()){
+ state.run.elapsed=Math.min(86400000,Math.max(0,Number($('runMins').value)||0)*60000);
+ // Changing duration invalidates GPS per-km timings; keep measured distance, no fabricated splits.
+ if(state.run.splits.length){state.run.splits=[];gpsTracker=new Activity.GpsTracker({meters:state.run.gpsMeters});renderSplits('liveSplits',[])}
+ }runTick();autosaveRun()});
+['runKm','runSteps','runKind','runEffort','runRpe'].forEach(id=>$(id).addEventListener('input',autosaveRun));
+$('runDate').onchange=e=>{const next=e.target.value;if(!next)return;if(runActive())pauseRun();captureRun();loadRun(next)};
+$('extraStepsForm').onsubmit=e=>{
+ e.preventDefault();const val=$('extraSteps').value;
+ if(val==='')delete state.daySteps[runDay];else if(!Activity.count(Number(val))){say('Informe uma quantidade inteira de passos.');return}else state.daySteps[runDay]=Number(val);
+ persist('Passos adicionais salvos.');currentActivityTotals();$('extraStepsStatus').textContent='Registro atualizado para esta data.';
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&runActive())pauseRun('Pausado porque a tela ficou inativa. Retome manualmente.')});
+window.addEventListener('pagehide',()=>{if(runActive())pauseRun('Pausado ao sair da página.')});
+document.addEventListener('click',e=>{if(e.target.closest?.('#accountButton')&&runActive())pauseRun('Pausado ao abrir a conta.')});
+$('runForm').onsubmit=e=>{
+ e.preventDefault();
+ if(runActive())pauseRun();
+ const km=kmValue(),seconds=Math.round(elapsed()/1000),steps=stepValue();
+ if(!(seconds>0&&seconds<=86400&&Number.isFinite(km)&&km>=0&&km<=200&&(km>0||steps>0))){say('Informe tempo e distância ou passos válidos antes de salvar.');return}
+ const measured=state.run.gpsEnabled&&state.run.gpsSeen;
+ const record={id:uid(),type:'run',date:runDay,name:$('runKind').value,km:Math.round(km*1000)/1000,seconds,steps,effort:$('runEffort').value,rpe:$('runRpe').value?Number($('runRpe').value):null,created:Date.now(),distanceSource:measured?'gps':state.run.gpsEnabled?'unavailable':'manual',stepsSource:steps===null?'unavailable':state.run.motionEnabled?'sensor':'manual',splits:measured?Activity.splitList(state.run.splits):[]};
+ state.records.push(record);delete state.runDays[runDay];loadRun(runDay);persist('Atividade salva!');nav('history');
+};
 loadRun(runDay);setInterval(runTick,500);
-$('runForm').onsubmit=e=>{e.preventDefault();let km=Number($('runKm').value),seconds=state.run.start?Math.round(elapsed()/1000):Math.round(Number($('runMins').value)*60);if(!km||!seconds)return;state.records.push({id:uid(),type:'run',date:runDay,name:$('runKind').value,km,seconds,effort:$('runEffort').value,rpe:$('runRpe').value?Number($('runRpe').value):null,created:Date.now()});delete state.runDays[runDay];loadRun(runDay);persist('Corrida salva!');nav('history')};
-function showRecord(id){let r=state.records.find(x=>x.id===id);if(!r)return;modal('Registro salvo','<h2>'+esc(r.name)+'</h2><p class="muted">'+parseDate(r.date).toLocaleDateString('pt-BR')+'</p><div class="card stack section">'+(r.type==='run'?'<div class="row"><b>Distância</b><span>'+r.km+' km</span></div><div class="row"><b>Tempo</b><span>'+fmtTime(r.seconds)+'</span></div><div class="row"><b>Ritmo</b><span>'+fmtTime(r.seconds/r.km)+'/km</span></div><div class="row"><b>Esforço</b><span>'+esc(r.effort)+(validRpe(r.rpe)?' · '+r.rpe+'/10':'')+'</span></div>':r.exercises.map(x=>'<div class="row"><b>'+esc(exercises.find(y=>y.id===x.id)?.name||x.id)+'</b><span>'+x.done+' × '+x.reps+' '+(exercises.find(y=>y.id===x.id)?.unit||'')+(validRpe(x.rpe)?' · '+x.rpe+'/10':'')+'</span></div>').join(''))+'</div>')}
+function showRecord(id){let r=state.records.find(x=>x.id===id);if(!r)return;modal('Registro salvo','<h2>'+esc(r.name)+'</h2><p class="muted">'+parseDate(r.date).toLocaleDateString('pt-BR')+'</p><div class="card stack section">'+(r.type==='run'?'<div class="row"><b>Distância</b><span>'+decimal(r.km,3)+' km · '+(r.distanceSource==='gps'?'GPS':r.distanceSource==='unavailable'?'não medida':'manual')+'</span></div><div class="row"><b>Tempo</b><span>'+fmtTime(r.seconds)+'</span></div><div class="row"><b>Ritmo</b><span>'+(r.km>0?fmtTime(r.seconds/r.km)+'/km':'—')+'</span></div><div class="row"><b>Passos</b><span>'+(Activity.count(r.steps)?r.steps.toLocaleString('pt-BR')+' · '+(r.stepsSource==='sensor'?'estimados':'manuais'):'Não informados')+'</span></div><div class="row"><b>Esforço</b><span>'+esc(r.effort)+(validRpe(r.rpe)?' · '+r.rpe+'/10':'')+'</span></div>'+(r.splits?.length?'<div id="recordSplits"></div>':''):r.exercises.map(x=>'<div class="row"><b>'+esc(exercises.find(y=>y.id===x.id)?.name||x.id)+'</b><span>'+x.done+' × '+x.reps+' '+(exercises.find(y=>y.id===x.id)?.unit||'')+(Number.isFinite(x.loadKg)?' · '+x.loadKg+' kg':'')+(validRpe(x.rpe)?' · '+x.rpe+'/10':'')+'</span></div>').join(''))+'</div>');if(r.type==='run'&&r.splits?.length)renderSplits('recordSplits',r.splits)}
 document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;let d=b.dataset;if(d.nav)nav(d.nav);else if(d.resume){state.draft=state.drafts[d.resume];if(state.draft){save();openSession()}}else if(d.plan)startPlan(d.plan);else if(d.ex)showExercise(d.ex);else if(d.single)startPlan('single:'+d.single);else if(d.session!==undefined)openSessionExercise(Number(d.session));else if(d.filter){filter=d.filter;renderLibrary()}else if(d.hfilter){histFilter=d.hfilter;renderHistory()}else if(d.record)showRecord(d.record);else if(d.delete&&confirm('Excluir este registro?')){state.records=state.records.filter(r=>r.id!==d.delete);persist('Registro excluído.')}else if(d.day){let ds=state.records.filter(r=>r.date===d.day);let p=schedule[parseDate(d.day).getDay()];modal('Agenda', '<h2>'+parseDate(d.day).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})+'</h2><p>'+ (p==='rest'?'Descanso':p==='run'?'Corrida leve':plans[p].name)+'</p><div class="card section">'+(ds.length?ds.map(r=>'<p>✓ '+esc(r.name)+'</p>').join(''):'<p class="muted">Nenhum registro neste dia.</p>')+'</div>')}});
 document.addEventListener('change',e=>{if(e.target.dataset.habit){state.habits[today]={...(state.habits[today]||{}),[e.target.dataset.habit]:e.target.checked};save();$('habitCount').textContent=habits.filter(x=>state.habits[today][x[0]]).length+'/4'}});
-$('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify({format:'ritmo-v1',records:state.records,habits:state.habits,food:state.food,water:state.water,profile:state.profile,mealPlans:state.mealPlans,checkins:state.checkins,coachDays:state.coachDays,runDays:state.runDays,draft:state.draft,drafts:state.drafts,formDrafts:state.formDrafts},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ritmo-backup-'+today+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let j=JSON.parse(await f.text());if(j.format!=='ritmo-v1'||!Array.isArray(j.records)||j.records.length>10000||!j.records.every(r=>r&&typeof r.id==='string'&&typeof r.name==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(r.date)&&Number.isFinite(r.created)&&(r.type==='run'?Number.isFinite(r.km)&&r.km>0&&Number.isFinite(r.seconds)&&r.seconds>0&&typeof r.effort==='string':r.type==='strength'&&Array.isArray(r.exercises)&&r.exercises.every(x=>exercises.some(e=>e.id===x.id)&&Number.isInteger(x.done)&&x.done>0&&Number.isFinite(x.reps)&&x.reps>0))))throw Error();let by=new Map(state.records.map(r=>[r.id,r]));j.records.forEach(r=>by.set(r.id,r));state.records=[...by.values()];if(j.habits&&typeof j.habits==='object'&&!Array.isArray(j.habits))state.habits=Object.fromEntries([...new Set([...Object.keys(state.habits),...Object.keys(j.habits)])].map(k=>[k,{...state.habits[k],...j.habits[k]}]));mergeNutrition(j);if(j.runDays&&typeof j.runDays==='object')for(const [k,v] of Object.entries(j.runDays)){if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&v&&typeof v==='object'&&Number.isFinite(v.elapsed)&&v.elapsed>=0)state.runDays[k]={...blankRun(),...v,start:null}}if(j.drafts&&typeof j.drafts==='object')for(const d of Object.values(j.drafts)){if(d&&typeof d.name==='string'&&typeof d.plan==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d.date)&&Array.isArray(d.items)&&d.items.length&&d.items.every(x=>exercises.some(e=>e.id===x.id)&&Number.isInteger(x.sets)&&x.sets>=1&&x.sets<=10&&Number.isFinite(x.reps)&&Number.isInteger(x.done)&&x.done>=0&&x.done<=x.sets))state.drafts[d.date+'|'+d.plan]=d}if(j.formDrafts&&typeof j.formDrafts==='object')state.formDrafts={...j.formDrafts,...state.formDrafts};if(!state.draft&&j.draft&&Array.isArray(j.draft.items)&&j.draft.items.length&&j.draft.items.every(x=>exercises.some(e=>e.id===x.id)&&Number.isInteger(x.sets)&&x.sets>=1&&x.sets<=10&&Number.isFinite(x.reps)&&Number.isInteger(x.done)&&x.done>=0&&x.done<=x.sets))state.draft=j.draft;loadRun(runDay);persist('Backup importado!');renderNutrition()}catch(err){say('Arquivo inválido. Escolha um backup do Ritmo.')}e.target.value=''};
-$('todayLabel').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'short',day:'numeric',month:'short'});$('workouts').innerHTML=['A','B','C'].map(cardPlan).join('')+runCard+['D','E','F'].map(cardPlan).join('');$('trainCards').innerHTML=$('workouts').innerHTML;renderHome();renderLibrary();renderHistory();
+$('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify({format:'ritmo-v1',records:state.records,habits:state.habits,food:state.food,water:state.water,profile:state.profile,mealPlans:state.mealPlans,checkins:state.checkins,coachDays:state.coachDays,runDays:state.runDays,daySteps:state.daySteps,draft:state.draft,drafts:state.drafts,formDrafts:state.formDrafts},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ritmo-backup-'+today+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let j=JSON.parse(await f.text());if(j.format!=='ritmo-v1'||!Array.isArray(j.records)||j.records.length>10000||!j.records.every(r=>r&&typeof r.id==='string'&&typeof r.name==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(r.date)&&Number.isFinite(r.created)&&(r.type==='run'?Number.isFinite(r.km)&&r.km>=0&&r.km<=200&&Number.isFinite(r.seconds)&&r.seconds>0&&r.seconds<=86400&&typeof r.effort==='string'&&(r.steps==null||Activity.count(r.steps))&&(r.km>0||r.steps>0):r.type==='strength'&&Array.isArray(r.exercises)&&r.exercises.every(x=>exercises.some(e=>e.id===x.id)&&Number.isInteger(x.done)&&x.done>0&&Number.isFinite(x.reps)&&x.reps>0))))throw Error();let by=new Map(state.records.map(r=>[r.id,r]));j.records.forEach(r=>by.set(r.id,r));state.records=[...by.values()];if(j.habits&&typeof j.habits==='object'&&!Array.isArray(j.habits))state.habits=Object.fromEntries([...new Set([...Object.keys(state.habits),...Object.keys(j.habits)])].map(k=>[k,{...state.habits[k],...j.habits[k]}]));mergeNutrition(j);state.daySteps={...state.daySteps,...Activity.cleanDaySteps(j.daySteps)};if(runActive())pauseRun();if(j.runDays&&typeof j.runDays==='object')for(const [k,v] of Object.entries(j.runDays)){if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&v&&typeof v==='object'&&Number.isFinite(v.elapsed)&&v.elapsed>=0)state.runDays[k]=Activity.cleanRun(v)}if(j.drafts&&typeof j.drafts==='object')for(const d of Object.values(j.drafts)){if(d&&typeof d.name==='string'&&typeof d.plan==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d.date)&&Array.isArray(d.items)&&d.items.length&&d.items.every(x=>exercises.some(e=>e.id===x.id)&&Number.isInteger(x.sets)&&x.sets>=1&&x.sets<=10&&Number.isFinite(x.reps)&&Number.isInteger(x.done)&&x.done>=0&&x.done<=x.sets))state.drafts[d.date+'|'+d.plan]=d}if(j.formDrafts&&typeof j.formDrafts==='object')state.formDrafts={...j.formDrafts,...state.formDrafts};if(!state.draft&&j.draft&&Array.isArray(j.draft.items)&&j.draft.items.length&&j.draft.items.every(x=>exercises.some(e=>e.id===x.id)&&Number.isInteger(x.sets)&&x.sets>=1&&x.sets<=10&&Number.isFinite(x.reps)&&Number.isInteger(x.done)&&x.done>=0&&x.done<=x.sets))state.draft=j.draft;loadRun(runDay);persist('Backup importado!');renderNutrition()}catch(err){say('Arquivo inválido. Escolha um backup do Ritmo.')}e.target.value=''};
+$('todayLabel').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'short',day:'numeric',month:'short'});$('workouts').innerHTML=['A','B','C'].map(cardPlan).join('')+runCard+['D','G','H','E','F'].map(cardPlan).join('');$('trainCards').innerHTML=$('workouts').innerHTML;renderHome();renderLibrary();renderHistory();
 // Ilustrações Canvas 2.0: movimento mais fluido, cenário em camadas e renderização eficiente.
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // As telas de detalhes e de treino recriam seus canvases a cada navegação.
@@ -174,9 +424,14 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
    function swing(q){let r=Math.sin((q+.12)*2*Math.PI),e=angle(sh,-.35-.85*r,24),h=angle(e,2.05-.65*r,23);return {e,h}}
    shadow(150,55);for(let i=0;i<7;i++){let x=320-((clock*100+i*52)%350);stroke([x,ground],[x+23,ground],dark?'#87ad8650':'#9aaa9255',1.5)}
    rig(hip,sh,head,[stride(cycle+.5,-4),stride(cycle,0)],[swing(cycle),swing(cycle+.5)]);
- }else if(a==='squat'){
-   let hip=[153-37*p,105+25*p],sh=add(hip,[8+24*p,-Math.sqrt(46*46-(8+24*p)**2)]),head=add(sh,[7+6*p,-25]);shadow(150,48);
-   let h=angle(sh,1.4,43);rig(hip,sh,head,[ft(148),ft(158)],[hand(h[0]-5,h[1]-3),hand(...h)],{far:[-5,0]});
+ }else if(['squat','pausesquat','bagsquat'].includes(a)){
+   const cycle=clock%5.6,smooth=t=>.5-.5*Math.cos(Math.PI*Math.max(0,Math.min(1,t)));
+   const q=a==='pausesquat'?(cycle<1.8?smooth(cycle/1.8):cycle<3.2?1:cycle<4.8?1-smooth((cycle-3.2)/1.6):0):p;
+   let hip=[153-37*q,105+25*q],sh=add(hip,[8+24*q,-Math.sqrt(46*46-(8+24*q)**2)]),head=add(sh,[7+6*q,-25]);shadow(150,48);
+   if(a==='bagsquat'){
+    const h=add(sh,[20,18]);rig(hip,sh,head,[ft(148),ft(158)],[hand(h[0]-4,h[1]-4),{e:add(sh,[14,29]),h}],{far:[-5,0]});backpack(h);
+   }else{let h=angle(sh,1.4,43);rig(hip,sh,head,[ft(148),ft(158)],[hand(h[0]-5,h[1]-3),hand(...h)],{far:[-5,0]})}
+   if(a==='pausesquat'&&c.classList.contains('demo')&&!reduced){g.font='600 12px system-ui';g.textAlign='center';g.fillStyle=dark?'#f1ffbc':'#245a47';g.fillText(cycle<1.8?'Desça com controle':cycle<3.2?'Pausa confortável':cycle<4.8?'Suba com controle':'Respire',237,24)}
  }else if(a==='lunge'){
    let hip=[156-5*p,109+28*p],sh=add(hip,[4,-46]),head=add(sh,[4,-25]);shadow(156,76);
    let rear=ft(105,175,119,183,1),front=ft(195,181,211,183,-1);rig(hip,sh,head,[rear,front],[hand(sh[0]-4,sh[1]+42),hand(sh[0]+6,sh[1]+43)]);
@@ -185,6 +440,22 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
    g.fillStyle=dark?'#73927c':'#98aa93';g.fillRect(213,117,65,7);g.fillRect(222,124,6,64);g.fillRect(267,124,6,64);shadow(153,106);
    const ankle=[71,176],theta=-.52+.22*p,hip=add(ankle,[Math.cos(theta)*76,Math.sin(theta)*76]),sh=add(hip,[Math.cos(theta)*46,Math.sin(theta)*46]),head=add(sh,[Math.cos(theta)*25,Math.sin(theta)*25-4]),k=mix(hip,ankle,.51);
    rig(hip,sh,head,[{...ft(67,176,54,184),k:add(k,[-4,0])},{...ft(71,176,58,184),k}],[hand(216,117,1),hand(220,117,1)],{far:[-4,0]});
+ }else if(a==='floorpush'||a==='slowpush'){
+   const cycle=clock%5.4,smooth=t=>.5-.5*Math.cos(Math.PI*Math.max(0,Math.min(1,t)));
+   const q=a==='slowpush'?(cycle<3?smooth(cycle/3):cycle<4.4?1-smooth((cycle-3)/1.4):0):p;
+   const ankle=[65,177],theta=-.34+.22*q,hip=add(ankle,[Math.cos(theta)*76,Math.sin(theta)*76]),sh=add(hip,[Math.cos(theta)*46,Math.sin(theta)*46]),head=add(sh,[Math.cos(theta)*25,Math.sin(theta)*25-3]),k=mix(hip,ankle,.51);
+   shadow(153,105);stroke([33,188],[285,188],'#9ba99f',4);
+   rig(hip,sh,head,[{...ft(60,177,50,184),k:add(k,[-5,-2])},{...ft(65,177,55,184),k}],[hand(185,181,1),hand(190,182,1)],{far:[-5,-2]});
+   if(a==='slowpush'&&c.classList.contains('demo')&&!reduced){g.font='600 13px system-ui';g.textAlign='center';g.fillStyle=dark?'#f1ffbc':'#245a47';g.fillText(cycle<3?'Descida lenta · 3 s':cycle<4.4?'Suba com controle':'Respire',160,35)}
+ }else if(a==='baghinge'){
+   // The feet stay planted and the trunk rotates at the hips, not through the lumbar spine.
+   const theta=.08+1.02*p,hip=[151-23*p,106+5*p],sh=add(hip,[Math.sin(theta)*46,-Math.cos(theta)*46]),head=add(sh,[Math.sin(theta)*25,-Math.cos(theta)*25]);
+   const h=add(sh,[3,43]);shadow(153,59);
+   rig(hip,sh,head,[ft(145),ft(156)],[hand(h[0]-5,h[1]-2),hand(...h)],{far:[-5,0]});backpack(h);
+ }else if(a==='bagrow'){
+   const hip=[136,111],sh=add(hip,[38,-26]),head=add(sh,[21,-15]),e=angle(sh,.05-1.5*p,24),h=angle(e,.04+.8*p,23);
+   const support={e:add(sh,[-14,22]),h:[149,131]};
+   shadow(151,64);rig(hip,sh,head,[ft(137),ft(157)],[support,{e,h}],{far:[-5,-2]});backpack(h);
  }else if(a==='row'){
    let hip=[142,109],sh=add(hip,[38,-26]),head=add(sh,[21,-15]),e=angle(sh,.12-1.55*p,24),h=angle(e,.03+.65*p,23);shadow(150,50);
    rig(hip,sh,head,[ft(141),ft(150)],[{e:add(e,[-5,0]),h:add(h,[-5,0])},{e,h}]);backpack(h);
@@ -566,7 +837,7 @@ renderRecipes();renderNutrition();
 function validRpe(n){return Number.isInteger(n)&&n>=1&&n<=10}
 const RitmoCoach=(()=>{
  const patterns={push:['wallpush','push'],pull:['row','angel'],arms:['curl'],legs:['chairsquat','squat','lunge'],posterior:['bridge','calf'],core:['plank','birddog','deadbug']};
- const upper=new Set(['push','wallpush','row','angel','curl']),lower=new Set(['squat','chairsquat','lunge','bridge','calf']);
+ const upper=new Set(['push','wallpush','row','angel','curl','floorpush','slowpush','bagrow']),lower=new Set(['squat','chairsquat','lunge','bridge','calf','pausesquat','bagsquat','baghinge']);
  const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
  const dayNum=date=>Math.floor(Date.parse(date+'T00:00:00Z')/86400000);
  const age=(record,date)=>dayNum(date)-dayNum(record.date);
@@ -617,7 +888,7 @@ const RitmoCoach=(()=>{
    const pool=eligible.length?eligible:candidates;
    const chosen=pool[(variety+idx*(variety%2))%pool.length],{ex,hs}=chosen;
    let reps=ex.reps,sets=count,why='Base inicial';
-   const last=hs[0],prev=hs[1],known=hs.filter(x=>validRpe(x.rpe));
+   const comparable=hs.filter(x=>!Number.isFinite(x.loadKg)||x.loadKg===0),last=comparable[0],prev=comparable[1],known=comparable.filter(x=>validRpe(x.rpe));
    if(last&&validRpe(last.rpe)&&last.rpe>=8){
     reps=Math.max(ex.unit==='seg'?10:4,Math.min(ex.reps,Math.floor(last.reps*.8)));sets=1;why='Menos esforço pelo último registro';
    }else if(last){
