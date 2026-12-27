@@ -76,9 +76,15 @@ const legacy={records:[],profile:p,habits:{},food:[],water:[]};
   const frames=[0,350,850,1400,2500,4200,7200].map(t=>testCanvas(id,t));
   if(!['fullplank','butterfly','plank','wallsit','sideplank'].includes(id))assert.ok(new Set(frames).size>1,id+' should animate');
   app.showExercise(id);assert.match(local.get('modalContent').innerHTML,new RegExp('data-exercise-media="'+id+'"'));
-  const clip={floorpush:'push',slowpush:'push',bridge:'bridge',squat:'squat'}[id];
-  if(clip)assert.ok(local.get('modalContent').innerHTML.includes('src="demos/'+clip+'.mp4"'));
-  else assert.match(local.get('modalContent').innerHTML,/<details class="optional-diagram">/);
+  const clip={push:'incline',floorpush:'push',slowpush:'push'}[id]||id;
+  const media=local.get('modalContent').innerHTML;
+  assert.ok(media.includes('src="demos/'+clip+'.mp4"')&&media.includes('poster="demos/'+clip+'.jpg"'),id);
+  for(const ext of ['mp4','jpg']){
+   const bytes=fs.readFileSync(path.join(__dirname,'..','demos',clip+'.'+ext));
+   assert.ok(bytes.length>1000,clip);
+   if(ext==='mp4')assert.equal(bytes.toString('ascii',4,8),'ftyp');
+   else assert.equal(bytes.readUInt16BE(0),0xffd8);
+  }
   assert.doesNotMatch(local.get('library').innerHTML,/<canvas/);
   app.startPlan('single:'+id);app.openSessionExercise(0);
   assert.match(local.get('modalContent').innerHTML,new RegExp('data-exercise-media="'+id+'"'));

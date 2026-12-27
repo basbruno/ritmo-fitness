@@ -125,12 +125,15 @@ function nav(page){if(page!=='run'&&runActive())pauseRun('Pausado ao mudar de te
 function modal(tag,html){stopSeriesTimer();$('modalContent').onchange=null;$('modalTag').textContent=tag;$('modalContent').innerHTML=html;$('modal').hidden=false;document.body.style.overflow='hidden';$('closeModal').focus();mountClip()}
 function close(){ $('modalContent').querySelector('video.comic')?.pause();$('modal').hidden=true;document.body.style.overflow='';stopRest();stopSeriesTimer()}
 $('closeModal').onclick=close;$('modal').onclick=e=>{if(e.target===$('modal'))close()};document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-function clipPath(id){return ({floorpush:'demos/push',slowpush:'demos/push',squat:'demos/squat',bridge:'demos/bridge'})[id]}
-function thumbnail(e){return clipPath(e.id)?'<img class="comic-thumb" alt="" src="'+clipPath(e.id)+'.jpg" >':'<span class="dose"><strong>'+e.sets+' × '+e.reps+'</strong><small>'+e.unit+'</small></span>'}
+function clipPath(id){
+ const names={push:'incline',floorpush:'push',slowpush:'push'};
+ return 'demos/'+(names[id]||id)
+}
+function thumbnail(e){return '<img class="comic-thumb" loading="lazy" decoding="async" alt="" src="'+clipPath(e.id)+'.jpg">'}
 function demo(e){
- const drawing='<details class="optional-diagram"><summary>Ver esquema simplificado</summary><canvas class="demo" data-anim="'+e.id+'" aria-label="Esquema de '+e.name+'"></canvas></details>';
- const clip=clipPath(e.id)?'<video class="comic" poster="'+clipPath(e.id)+'.jpg" src="'+clipPath(e.id)+'.mp4"  playsinline muted loop controls preload="metadata" aria-label="'+e.name+'"></video><div class="anim-options">'+(e.id==='slowpush'?'<button type="button" data-speed=".36">Descida lenta</button>':'')+'<button type="button" data-speed=".5">0,5×</button><button type="button" data-speed="1">1×</button></div>':'';
- return '<section class="exercise-media" data-exercise-media="'+e.id+'">'+(clip||drawing)+'</section>'
+ const src=clipPath(e.id);
+ const cue=e.id==='pelvicfloor'?'A imagem mostra a postura. O movimento interno não é visível. Siga as orientações abaixo.':e.id==='diaphragm'?'Respire no seu ritmo. O ciclo do vídeo é ilustrativo.':e.unit.includes('lado')?'Repita dos dois lados.':'';
+ return '<section class="exercise-media" data-exercise-media="'+e.id+'"><video class="comic" poster="'+src+'.jpg" src="'+src+'.mp4" playsinline muted loop controls preload="metadata" aria-label="'+e.name+'"></video><div class="anim-options">'+(e.id==='slowpush'?'<button type="button" data-speed=".36">Descida lenta</button>':'')+'<button type="button" data-speed=".5">0,5×</button><button type="button" data-speed="1">1×</button></div>'+(cue?'<small>'+cue+'</small>':'')+'</section>'
 }
 function mountClip(){
  const root=$('modalContent'),v=root.querySelector('video.comic');if(!v)return;

@@ -1,11 +1,10 @@
-import {readFileSync,writeFileSync,copyFileSync,mkdirSync} from 'node:fs';
+import {readdirSync,readFileSync,writeFileSync,copyFileSync,mkdirSync} from 'node:fs';
 import {dirname,join,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const here=dirname(fileURLToPath(import.meta.url)),root=resolve(here,'..'),out=resolve(process.argv[2]);
 mkdirSync(join(out,'demos'),{recursive:true});
-for(const name of ['push','squat','bridge'])for(const ext of ['mp4','jpg']){
- const path='demos/'+name+'.'+ext;copyFileSync(join(root,path),join(out,path));
-}
+const demos=readdirSync(join(root,'demos')).filter(n=>/^[a-z]+\.(jpg|mp4)$/.test(n));
+for(const file of demos)copyFileSync(join(root,'demos',file),join(out,'demos',file));
 const read=name=>readFileSync(join(root,name),'utf8');
 const write=(name,content)=>writeFileSync(join(out,name),content);
 const replace=(s,from,to)=>{if(!s.includes(from))throw new Error('Ritmo web mudou; revise a integração: '+from.slice(0,80));return s.replace(from,to)};

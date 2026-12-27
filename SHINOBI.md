@@ -1,3 +1,7 @@
+# Ritmo 1.2.0
+
+Os 50 exercícios têm demonstrações locais em vídeo na ficha e durante o treino. São 49 clipes com aparência 3D gerados por IA, com uma sequência compartilhada entre as flexões comum e lenta. O agachamento com pausa tem uma parada no ponto baixo. Os vídeos são ilustrativos e podem apresentar pequenas variações anatômicas. A postura do assoalho pélvico é acompanhada de orientação textual.
+
 # Ritmo 1.1.2
 
 Três animações pré-renderizadas de aparência 3D geradas por IA, com câmera fixa. Flexão comum e lenta compartilham a mesma sequência com velocidades distintas. Agachamento livre e ponte possuem cada um seu clipe. Os 46 demais exercícios conservam o esquema opcional. Os MP4 e as capas em demos/ são locais, sem licenças externas ou serviços de vídeo.
