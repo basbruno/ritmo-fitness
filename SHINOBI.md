@@ -1,3 +1,7 @@
+# Ritmo 1.1.2
+
+Três animações pré-renderizadas de aparência 3D geradas por IA, com câmera fixa. Flexão comum e lenta compartilham a mesma sequência com velocidades distintas. Agachamento livre e ponte possuem cada um seu clipe. Os 46 demais exercícios conservam o esquema opcional. Os MP4 e as capas em demos/ são locais, sem licenças externas ou serviços de vídeo.
+
 # Ritmo 1.1.1
 
 A tela inicial usa a ilustração original. Flexão no chão e flexão lenta compartilham um MP4 local em estilo HQ com velocidades iniciais diferentes. Os outros 48 exercícios mantêm as instruções e permitem abrir o esquema antigo sob demanda. Nenhum fornecedor externo de vídeo foi ativado.

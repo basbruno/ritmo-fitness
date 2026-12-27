@@ -76,11 +76,13 @@ const legacy={records:[],profile:p,habits:{},food:[],water:[]};
   const frames=[0,350,850,1400,2500,4200,7200].map(t=>testCanvas(id,t));
   if(!['fullplank','butterfly','plank','wallsit','sideplank'].includes(id))assert.ok(new Set(frames).size>1,id+' should animate');
   app.showExercise(id);assert.match(local.get('modalContent').innerHTML,new RegExp('data-exercise-media="'+id+'"'));
-  if(['floorpush','slowpush'].includes(id))assert.match(local.get('modalContent').innerHTML,/<video[^>]+flexao.mp4/);
+  const clip={floorpush:'push',slowpush:'push',bridge:'bridge',squat:'squat'}[id];
+  if(clip)assert.ok(local.get('modalContent').innerHTML.includes('src="demos/'+clip+'.mp4"'));
   else assert.match(local.get('modalContent').innerHTML,/<details class="optional-diagram">/);
   assert.doesNotMatch(local.get('library').innerHTML,/<canvas/);
   app.startPlan('single:'+id);app.openSessionExercise(0);
   assert.match(local.get('modalContent').innerHTML,new RegExp('data-exercise-media="'+id+'"'));
+  if(clip)assert.ok(local.get('modalContent').innerHTML.includes('src="demos/'+clip+'.mp4"'));
   assert.match(local.get('nextExercise').innerHTML,/Como foi o esforço/);
   if(ex.unit.startsWith('seg'))assert.match(local.get('modalContent').innerHTML,/seriesClock/);
   if(id==='pelvicfloor'){assert.match(local.get('modalContent').innerHTML,/max="4"/);assert.match(local.get('modalContent').innerHTML,/max="1"/)}

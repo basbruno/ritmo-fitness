@@ -2,11 +2,14 @@ import {readFileSync,writeFileSync,copyFileSync,mkdirSync} from 'node:fs';
 import {dirname,join,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const here=dirname(fileURLToPath(import.meta.url)),root=resolve(here,'..'),out=resolve(process.argv[2]);
-mkdirSync(out,{recursive:true});
+mkdirSync(join(out,'demos'),{recursive:true});
+for(const name of ['push','squat','bridge'])for(const ext of ['mp4','jpg']){
+ const path='demos/'+name+'.'+ext;copyFileSync(join(root,path),join(out,path));
+}
 const read=name=>readFileSync(join(root,name),'utf8');
 const write=(name,content)=>writeFileSync(join(out,name),content);
 const replace=(s,from,to)=>{if(!s.includes(from))throw new Error('Ritmo web mudou; revise a integração: '+from.slice(0,80));return s.replace(from,to)};
-for(const f of ['activity.js','access.css','auth-config.js','flexao.mp4','flexao.jpg'])copyFileSync(join(root,f),join(out,f));
+for(const f of ['activity.js','access.css','auth-config.js'])copyFileSync(join(root,f),join(out,f));
 copyFileSync(join(here,'vendor/supabase.js'),join(out,'supabase.js'));
 copyFileSync(join(here,'native-panel.js'),join(out,'native-panel.js'));
 let html=read('index.html');

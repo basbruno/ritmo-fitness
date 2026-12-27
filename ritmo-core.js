@@ -125,16 +125,16 @@ function nav(page){if(page!=='run'&&runActive())pauseRun('Pausado ao mudar de te
 function modal(tag,html){stopSeriesTimer();$('modalContent').onchange=null;$('modalTag').textContent=tag;$('modalContent').innerHTML=html;$('modal').hidden=false;document.body.style.overflow='hidden';$('closeModal').focus();mountClip()}
 function close(){ $('modalContent').querySelector('video.comic')?.pause();$('modal').hidden=true;document.body.style.overflow='';stopRest();stopSeriesTimer()}
 $('closeModal').onclick=close;$('modal').onclick=e=>{if(e.target===$('modal'))close()};document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-function hasArt(id){return id==='floorpush'||id==='slowpush'}
-function thumbnail(e){return hasArt(e.id)?'<img class="comic-thumb" alt="" src="flexao.jpg">':'<span class="dose"><strong>'+e.sets+' × '+e.reps+'</strong><small>'+e.unit+'</small></span>'}
+function clipPath(id){return ({floorpush:'demos/push',slowpush:'demos/push',squat:'demos/squat',bridge:'demos/bridge'})[id]}
+function thumbnail(e){return clipPath(e.id)?'<img class="comic-thumb" alt="" src="'+clipPath(e.id)+'.jpg" >':'<span class="dose"><strong>'+e.sets+' × '+e.reps+'</strong><small>'+e.unit+'</small></span>'}
 function demo(e){
  const drawing='<details class="optional-diagram"><summary>Ver esquema simplificado</summary><canvas class="demo" data-anim="'+e.id+'" aria-label="Esquema de '+e.name+'"></canvas></details>';
- const clip=hasArt(e.id)?'<video class="comic" poster="flexao.jpg" src="flexao.mp4" playsinline muted loop controls preload="metadata" aria-label="'+e.name+'"></video><div class="anim-options">'+(e.id==='slowpush'?'<button type="button" data-speed=".25">0,25×</button>':'')+'<button type="button" data-speed=".5">0,5×</button><button type="button" data-speed="1">1×</button></div>':'';
+ const clip=clipPath(e.id)?'<video class="comic" poster="'+clipPath(e.id)+'.jpg" src="'+clipPath(e.id)+'.mp4"  playsinline muted loop controls preload="metadata" aria-label="'+e.name+'"></video><div class="anim-options">'+(e.id==='slowpush'?'<button type="button" data-speed=".36">Descida lenta</button>':'')+'<button type="button" data-speed=".5">0,5×</button><button type="button" data-speed="1">1×</button></div>':'';
  return '<section class="exercise-media" data-exercise-media="'+e.id+'">'+(clip||drawing)+'</section>'
 }
 function mountClip(){
  const root=$('modalContent'),v=root.querySelector('video.comic');if(!v)return;
- const rate=v.closest('[data-exercise-media]').dataset.exerciseMedia==='slowpush' ? .25 : 1;
+ const rate=v.closest('[data-exercise-media]').dataset.exerciseMedia==='slowpush' ? .36 : 1;
  const setRate=n=>{v.defaultPlaybackRate=n;v.playbackRate=n;root.querySelectorAll('[data-speed]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.speed)===n)))};
  root.querySelectorAll('[data-speed]').forEach(b=>b.onclick=()=>{setRate(Number(b.dataset.speed));v.play().catch(()=>{})});
  setRate(rate);v.muted=true;if(!reduced)v.play().catch(()=>{});
