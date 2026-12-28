@@ -8,6 +8,7 @@ import android.content.pm.ServiceInfo;
 import android.hardware.*;
 import android.location.*;
 import android.os.*;
+import android.speech.tts.TextToSpeech;
 import org.json.*;
 import java.text.SimpleDateFormat;
 import java.util.*;
@@ -32,11 +33,17 @@ public final class TrackingService extends Service implements SensorEventListene
     private double meters;
     private long elapsedBefore;
     private String stepSource="unavailable";
-    private JSONArray splits=new JSONArray();
+    private JSONArray splits=new JSONArray(),route=new JSONArray();
+    private boolean segmentBreak=true,autoPauseEnabled,voiceEnabled,voiceReady;
+    private final RunClock runClock=new RunClock();
+    private TextToSpeech speech;
+    private double speedMps=0;
+    private long lastGpsAt=0;
     private JSONObject data;
     private final Runnable tick=new Runnable(){public void run(){
         if(!live)return;
-        if(elapsed()>=86400000L){stopTracking("finished");return;}
+        if(runClock.paused()&&SystemClock.elapsedRealtime()-lastGpsAt>12000)movement(SystemClock.elapsedRealtime());
+        if(elapsed()>=86400000L||SystemClock.elapsedRealtime()-started>=86400000L){stopTracking("finished");return;}
         checkpoint("running"); notifyProgress(); handler.postDelayed(this,5000);
     }};
     static boolean permitted(Context c,String p){return c.checkSelfPermission(p)==PackageManager.PERMISSION_GRANTED;}
@@ -64,6 +71,10 @@ public final class TrackingService extends Service implements SensorEventListene
         }
         if(d.length()==0)put(d,"phase","idle");
         if(!error.isEmpty())put(d,"error",error);
+        if(live&&"running".equals(d.optString("phase"))&&!d.optBoolean("autoPaused")){
+            long at=d.optLong("checkpointRealtime",-1);
+            if(at>=0)put(d,"elapsedMs",Math.min(86400000L,d.optLong("elapsedMs")+Math.max(0L,SystemClock.elapsedRealtime()-at)));
+        }
         d.remove("owner");return d;
     }
     @Override public void onCreate(){
@@ -91,16 +102,22 @@ public final class TrackingService extends Service implements SensorEventListene
         if(!data.has("id")){
             data=new JSONObject();put(data,"owner",owner);put(data,"id","android-"+UUID.randomUUID());put(data,"kind",kind==null?"Corrida leve":kind);
             put(data,"date",day());put(data,"created",System.currentTimeMillis());
+            put(data,"autoPauseEnabled",intent!=null&&intent.getBooleanExtra("autoPause",false));
+            put(data,"voiceEnabled",intent!=null&&intent.getBooleanExtra("voice",false));
         }
         elapsedBefore=data.optLong("elapsedMs",0);meters=data.optDouble("meters",0);steps=data.optInt("steps",0);
         gpsSeen=data.optBoolean("gpsSeen");stepSeen=data.optBoolean("stepSeen");stepSource=data.optString("stepSource","unavailable");
         splits=data.optJSONArray("splits");if(splits==null)splits=new JSONArray();
+        route=data.optJSONArray("route");if(route==null)route=new JSONArray();segmentBreak=true;
+        autoPauseEnabled=data.optBoolean("autoPauseEnabled");voiceEnabled=data.optBoolean("voiceEnabled");
+        speedMps=0;lastGpsAt=0;
         started=SystemClock.elapsedRealtime();baseline=Double.NaN;last=null;lastElapsed=elapsedBefore;error="";
         final boolean sameBoot=recovering&&bootCount()>=0&&bootCount()==data.optInt("bootCount",-1);
         long persistedAt=data.optLong("checkpointRealtime",-1);
         double savedCounter=sameBoot&&"counter".equals(data.optString("activeStepSource"))?data.optDouble("counterBaseline",Double.NaN):Double.NaN;
-        if(sameBoot&&persistedAt>=0&&persistedAt<=started)elapsedBefore=Math.min(86400000L,elapsedBefore+started-persistedAt);
-        estimator.reset();
+        if(sameBoot&&!data.optBoolean("autoPaused")&&persistedAt>=0&&persistedAt<=started)elapsedBefore=Math.min(86400000L,elapsedBefore+started-persistedAt);
+        estimator.reset();runClock.reset(started);
+        if(sameBoot&&data.optBoolean("autoPaused")&&autoPauseEnabled){runClock.pause(started);lastGpsAt=started;}
         try{
             int types=(gpsOn?ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION:0)|(stepOn&&Build.VERSION.SDK_INT>=34?ServiceInfo.FOREGROUND_SERVICE_TYPE_HEALTH:0);
             if(Build.VERSION.SDK_INT>=34){
@@ -116,6 +133,7 @@ public final class TrackingService extends Service implements SensorEventListene
             live=true;launching=false;
             if(gpsOn)try{locations.requestLocationUpdates(LocationManager.GPS_PROVIDER,1000,2,this,Looper.getMainLooper());}catch(RuntimeException e){gpsOn=false;}
             stepOn=registerStep(candidates,savedCounter);
+            if(voiceEnabled)startSpeech();
             checkpoint("running");
             if(!gpsOn&&!stepOn){error="Nenhum sensor disponível.";stopTracking("paused");return START_NOT_STICKY;}
             PowerManager pm=getSystemService(PowerManager.class);
@@ -153,12 +171,53 @@ public final class TrackingService extends Service implements SensorEventListene
         activeStep=null;return false;
     }
     @Override public void onTaskRemoved(Intent rootIntent){if(live)checkpoint("running");super.onTaskRemoved(rootIntent);}
-    private long elapsed(){return Math.min(86400000L,elapsedBefore+Math.max(0L,SystemClock.elapsedRealtime()-started));}
+    private long elapsed(){return Math.min(86400000L,elapsedBefore+runClock.active(SystemClock.elapsedRealtime()));}
+    private void startSpeech(){
+        try{speech=new TextToSpeech(this,status->{
+            if(status==TextToSpeech.SUCCESS&&speech!=null&&live){
+                int result=speech.setLanguage(new Locale("pt","BR"));
+                voiceReady=result!=TextToSpeech.LANG_MISSING_DATA&&result!=TextToSpeech.LANG_NOT_SUPPORTED;
+            }
+        });}catch(RuntimeException ex){voiceReady=false;}
+    }
+    private void announce(int km,double seconds){
+        if(!voiceEnabled||!voiceReady||speech==null)return;
+        int sec=(int)Math.round(seconds);
+        String words=km+" quilômetro"+(km==1?"":"s")+". Último quilômetro em "+sec/60+" minutos e "+sec%60+" segundos.";
+        speech.speak(words,TextToSpeech.QUEUE_FLUSH,null,"ritmo-km-"+km);
+    }
+    private void addRoute(Location loc){
+        // Bound the local draft size. Keep the newest point and segment boundaries.
+        if(route.length()>=900){
+            JSONArray small=new JSONArray();
+            for(int i=0;i<route.length();i++){
+                JSONArray pt=route.optJSONArray(i);
+                if(pt!=null&&(i%2==0||i==route.length()-1||pt.optInt(2)==1||(i+1<route.length()&&route.optJSONArray(i+1)!=null&&route.optJSONArray(i+1).optInt(2)==1)))small.put(pt);
+            }
+            if(small.length()>=900){
+                small=new JSONArray();
+                for(int i=0;i<route.length();i+=2){
+                    JSONArray pt=route.optJSONArray(i);
+                    if(pt!=null){try{if(i>0&&route.optJSONArray(i-1)!=null&&route.optJSONArray(i-1).optInt(2)==1)pt.put(2,1);}catch(JSONException ignored){}small.put(pt);}
+                }
+                JSONArray end=route.optJSONArray(route.length()-1);if(end!=null&&(route.length()%2==0))small.put(end);
+            }
+            route=small;
+        }
+        JSONArray point=new JSONArray();
+        try{point.put(Math.round(loc.getLatitude()*100000d)/100000d);point.put(Math.round(loc.getLongitude()*100000d)/100000d);point.put(segmentBreak?1:0);route.put(point);segmentBreak=false;}catch(JSONException ignored){}
+    }
+    private void movement(long now){if(runClock.resume(now)){segmentBreak=true;last=null;}}
+    private void countSteps(int count){
+        if(count>0){movement(SystemClock.elapsedRealtime());steps=Math.min(200000,steps+count);}
+    }
     private void checkpoint(String phase){
         if(data==null)return;
         put(data,"phase",phase);put(data,"elapsedMs",elapsed());put(data,"meters",meters);put(data,"steps",steps);
         put(data,"stepSeen",stepSeen);put(data,"gpsSeen",gpsSeen);put(data,"stepSource",stepSource);
         put(data,"gpsOn",gpsOn);put(data,"stepOn",stepOn);put(data,"splits",splits);
+        put(data,"route",route);put(data,"autoPaused",runClock.paused());put(data,"voiceReady",voiceReady);
+        put(data,"speedMps",SystemClock.elapsedRealtime()-lastGpsAt<=12000?speedMps:0);
         put(data,"bootCount",bootCount());put(data,"checkpointRealtime",SystemClock.elapsedRealtime());
         if(Double.isFinite(baseline))put(data,"counterBaseline",baseline);else data.remove("counterBaseline");
         put(data,"activeStepSource",activeStep==null?"unavailable":activeStep.getType()==Sensor.TYPE_STEP_COUNTER?"counter":activeStep.getType()==Sensor.TYPE_STEP_DETECTOR?"detector":"estimated");
@@ -169,7 +228,7 @@ public final class TrackingService extends Service implements SensorEventListene
         PendingIntent content=PendingIntent.getActivity(this,10,open,PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT);
         PendingIntent end=PendingIntent.getService(this,11,new Intent(this,TrackingService.class).setAction(FINISH),PendingIntent.FLAG_IMMUTABLE|PendingIntent.FLAG_UPDATE_CURRENT);
         String summary=String.format(new Locale("pt","BR"),"%.2f km • %s passos • %02d:%02d",meters/1000,stepSeen?String.valueOf(steps):"—",elapsed()/60000,elapsed()/1000%60);
-        return new Notification.Builder(this,CHANNEL).setSmallIcon(R.drawable.ic_track).setContentTitle("Ritmo · atividade em andamento")
+        return new Notification.Builder(this,CHANNEL).setSmallIcon(R.drawable.ic_track).setContentTitle(runClock.paused()?"Ritmo · pausa automática":"Ritmo · atividade em andamento")
             .setContentText(summary).setContentIntent(content).setOngoing(true).setOnlyAlertOnce(true).setVisibility(Notification.VISIBILITY_PRIVATE)
             .setCategory(Notification.CATEGORY_SERVICE).addAction(new Notification.Action.Builder(R.drawable.ic_track,"Finalizar",end).build()).build();
     }
@@ -179,6 +238,7 @@ public final class TrackingService extends Service implements SensorEventListene
         if(sensors!=null)sensors.unregisterListener(this);
         if(locations!=null)try{locations.removeUpdates(this);}catch(RuntimeException ignored){}
         if(wake!=null&&wake.isHeld())wake.release();
+        if(speech!=null){speech.stop();speech.shutdown();speech=null;voiceReady=false;}
         if(live)checkpoint(phase);live=false;launching=false;last=null;activeStep=null;
         stopForeground(STOP_FOREGROUND_REMOVE);stopSelf();
     }
@@ -186,15 +246,15 @@ public final class TrackingService extends Service implements SensorEventListene
     @Override public IBinder onBind(Intent intent){return null;}
     @Override public void onSensorChanged(SensorEvent event){
         if(!live||event.sensor!=activeStep||event.values.length==0||!Float.isFinite(event.values[0]))return;
-        if(event.sensor.getType()==Sensor.TYPE_STEP_DETECTOR){stepSeen=true;steps=Math.min(200000,steps+1);}
+        if(event.sensor.getType()==Sensor.TYPE_STEP_DETECTOR){stepSeen=true;countSteps(1);}
         else if(event.sensor.getType()==Sensor.TYPE_STEP_COUNTER){
             double value=event.values[0];
             if(Double.isNaN(baseline)||value<baseline){baseline=value;stepSeen=true;return;}
-            int delta=StepEstimator.counterDelta(baseline,value);baseline=value;steps=Math.min(200000,steps+delta);stepSeen=true;
+            int delta=StepEstimator.counterDelta(baseline,value);baseline=value;countSteps(delta);stepSeen=true;
         }else if(event.sensor.getType()==Sensor.TYPE_ACCELEROMETER&&event.values.length>=3){
             double x=event.values[0],y=event.values[1],z=event.values[2];
             if(!Double.isFinite(x)||!Double.isFinite(y)||!Double.isFinite(z))return;
-            stepSeen=true;if(estimator.add(x,y,z,event.timestamp/1000000L))steps=Math.min(200000,steps+1);
+            stepSeen=true;if(estimator.add(x,y,z,event.timestamp/1000000L))countSteps(1);
         }
     }
     @Override public void onAccuracyChanged(Sensor sensor,int accuracy){}
@@ -202,24 +262,36 @@ public final class TrackingService extends Service implements SensorEventListene
         if(!live||!gpsOn||!loc.hasAccuracy()||loc.getAccuracy()>35||loc.getAccuracy()<0)return;
         long age=SystemClock.elapsedRealtimeNanos()-loc.getElapsedRealtimeNanos();
         if(age<0||age>12_000_000_000L)return;
-        gpsSeen=true;long t=elapsed();
-        if(last==null){last=loc;lastElapsed=t;return;}
+        gpsSeen=true;
+        long now=SystemClock.elapsedRealtime();lastGpsAt=now;
+        if(loc.hasSpeed()&&(!loc.hasSpeedAccuracy()||loc.getSpeedAccuracyMetersPerSecond()<=1.5f)){
+            speedMps=Math.max(0,loc.getSpeed());
+            if(speedMps>=0.8)movement(now);
+            else if(autoPauseEnabled&&speedMps<=0.4&&runClock.stationary(now)){
+                last=null;segmentBreak=true;checkpoint("running");
+            }else if(speedMps>0.4)runClock.uncertain();
+        }else runClock.uncertain();
+        if(runClock.paused())return;
+        long t=elapsed();
+        if(last==null){last=loc;lastElapsed=t;addRoute(loc);return;}
         double dt=(loc.getElapsedRealtimeNanos()-last.getElapsedRealtimeNanos())/1e9;
         if(dt<=0)return;
-        if(dt>45){last=loc;lastElapsed=t;return;}
+        if(dt>45){last=loc;lastElapsed=t;segmentBreak=true;addRoute(loc);return;}
         double dist=last.distanceTo(loc);
         if(!Double.isFinite(dist)||dist/dt>12)return;
         double noise=Math.max(4,Math.min(15,(loc.getAccuracy()+last.getAccuracy())*.45));
         if(dist<noise)return;
-        double prev=meters;meters=Math.min(200000,meters+dist);
+        movement(now);
+        if(!loc.hasSpeed())speedMps=dist/dt;
+        double prev=meters;meters=Math.min(200000,meters+dist);addRoute(loc);
         for(int m=(int)(prev/1000)+1;m<=(int)(meters/1000);m++){
             double crossing=(lastElapsed+(t-lastElapsed)*Math.max(0,Math.min(1,(m*1000-prev)/dist)))/1000.0;
             double total=0;for(int i=0;i<splits.length();i++)total+=splits.optDouble(i,0);
-            if(splits.length()==m-1&&crossing>total)try{splits.put(Math.round((crossing-total)*10)/10.0);}catch(JSONException ignored){}
+            if(splits.length()==m-1&&crossing>total)try{double split=Math.round((crossing-total)*10)/10.0;splits.put(split);announce(m,split);}catch(JSONException ignored){}
         }
         last=loc;lastElapsed=t;
     }
-    @Override public void onProviderDisabled(String provider){last=null;}
+    @Override public void onProviderDisabled(String provider){last=null;segmentBreak=true;runClock.uncertain();movement(SystemClock.elapsedRealtime());}
     @Override public void onProviderEnabled(String provider){last=null;}
     @Override public void onStatusChanged(String provider,int status,Bundle extras){}
 }

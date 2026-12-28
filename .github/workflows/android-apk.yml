@@ -2,7 +2,7 @@ name: Ritmo Android APK
 on:
   workflow_dispatch:
   push:
-    branches: [main, fix/android-step-monitor]
+    branches: [main, feature/ritmo-running-2]
     paths:
       - 'android/**'
       - '.github/workflows/android-apk.yml'
@@ -14,6 +14,11 @@ on:
       - 'access.css'
       - 'auth-config.js'
       - 'tests/android-step-estimator.java'
+      - 'tests/android-run-clock.java'
+      - 'tests/running.test.cjs'
+      - 'tests/android-panel.test.cjs'
+      - 'running.js'
+      - 'run-style.css'
 permissions:
   contents: read
 jobs:
@@ -47,15 +52,19 @@ jobs:
         run: |
           node tests/activity.test.cjs
           node tests/access.test.cjs
+          node tests/running.test.cjs
+          node tests/android-panel.test.cjs
           node --check android/native-panel.js
           javac -d /tmp/ritmo-step-tests android/app/src/main/java/br/com/ritmo/fitness/StepEstimator.java tests/android-step-estimator.java
           java -cp /tmp/ritmo-step-tests br.com.ritmo.fitness.StepEstimatorTest
+          javac -d /tmp/ritmo-clock-tests android/app/src/main/java/br/com/ritmo/fitness/RunClock.java tests/android-run-clock.java
+          java -cp /tmp/ritmo-clock-tests br.com.ritmo.fitness.RunClockTest
           gradle -p android --no-daemon assembleDebug
       - name: Verify signed APK
         run: |
           mkdir -p dist
-          cp android/app/build/outputs/apk/debug/app-debug.apk dist/Ritmo-Fitness-v1.3.2-debug.apk
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs dist/Ritmo-Fitness-v1.3.2-debug.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk dist/Ritmo-Fitness-v2.0.0-debug.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs dist/Ritmo-Fitness-v2.0.0-debug.apk
           cd dist && sha256sum *.apk > SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:

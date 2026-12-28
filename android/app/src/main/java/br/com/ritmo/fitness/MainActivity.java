@@ -22,6 +22,7 @@ public final class MainActivity extends Activity {
     private WebView web;
     private boolean visible, permissionResult;
     private String pendingOwner,pendingKind,pendingExport;
+    private boolean pendingAutoPause,pendingVoice;
     private ValueCallback<Uri[]> fileCallback;
     @Override public void onCreate(Bundle saved){
         super.onCreate(saved);
@@ -75,15 +76,15 @@ public final class MainActivity extends Activity {
     }
     private boolean sameOwner(String owner){return !owner.isEmpty()&&owner.equals(TrackingService.read(this).optString("owner"));}
     private void message(String text){Toast.makeText(this,text,Toast.LENGTH_LONG).show();}
-    private void requestStart(String owner,String kind){
+    private void requestStart(String owner,String kind,boolean autoPause,boolean voice){
         if(!ready()||owner.isEmpty()||TrackingService.live||TrackingService.launching)return;
         JSONObject previous=TrackingService.read(this);
         if(previous.has("owner")&&!owner.equals(previous.optString("owner"))){message("Há uma atividade pendente de outro perfil.");return;}
         if("finished".equals(previous.optString("phase"))){message("Revise o treino finalizado antes de iniciar outro.");return;}
         new AlertDialog.Builder(this).setTitle("Monitorar atividade?")
-            .setMessage("O Ritmo usará GPS e o sensor de passos disponíveis durante a sessão, inclusive com a tela bloqueada. Uma notificação mostrará quando estiver ativo. Finalize ao terminar. Nenhuma coordenada será salva ou enviada à nuvem.")
+            .setMessage("O Ritmo usará GPS e o sensor de passos disponíveis durante a sessão, inclusive com a tela bloqueada. Uma notificação mostrará quando estiver ativo. Finalize ao terminar. O trajeto fica no rascunho deste aparelho. Ao finalizar, você decide se deseja incluir o percurso no histórico e na sincronização.")
             .setNegativeButton("Cancelar",null).setPositiveButton("Continuar",(d,w)->{
-                pendingOwner=owner;pendingKind=kind;
+                pendingOwner=owner;pendingKind=kind;pendingAutoPause=autoPause;pendingVoice=voice;
                 ArrayList<String> perms=new ArrayList<>();
                 if(!TrackingService.locationAllowed(this)){perms.add(Manifest.permission.ACCESS_FINE_LOCATION);perms.add(Manifest.permission.ACCESS_COARSE_LOCATION);}
                 if(Build.VERSION.SDK_INT>=29&&!TrackingService.stepAllowed(this))perms.add(Manifest.permission.ACTIVITY_RECOGNITION);
@@ -99,7 +100,7 @@ public final class MainActivity extends Activity {
         if(!TrackingService.locationAllowed(this)&&!TrackingService.stepAllowed(this)){
             message("Permita localização precisa ou atividade física.");pendingOwner=null;return;
         }
-        Intent i=new Intent(this,TrackingService.class).setAction(TrackingService.START).putExtra("owner",pendingOwner).putExtra("kind",pendingKind);
+        Intent i=new Intent(this,TrackingService.class).setAction(TrackingService.START).putExtra("owner",pendingOwner).putExtra("kind",pendingKind).putExtra("autoPause",pendingAutoPause).putExtra("voice",pendingVoice);
         pendingOwner=null;
         try{TrackingService.error="";TrackingService.launching=true;startForegroundService(i);}catch(Exception e){TrackingService.launching=false;TrackingService.error="Não foi possível iniciar em segundo plano.";}
     }
@@ -114,9 +115,9 @@ public final class MainActivity extends Activity {
     }
     private final class Bridge {
         @JavascriptInterface public String snapshot(String key){String owner=scope(key);return owner.isEmpty()?"{}":TrackingService.snapshot(MainActivity.this,owner).toString();}
-        @JavascriptInterface public void start(String key,String kind){
+        @JavascriptInterface public void start(String key,String kind,boolean autoPause,boolean voice){
             String owner=scope(key);String type=Arrays.asList("Corrida leve","Caminhada","Corrida + caminhada","Corrida contínua").contains(kind)?kind:"Corrida leve";
-            runOnUiThread(()->requestStart(owner,type));
+            runOnUiThread(()->requestStart(owner,type,autoPause,voice));
         }
         @JavascriptInterface public void pause(String key){String owner=scope(key);runOnUiThread(()->{if(ready()&&sameOwner(owner)&&TrackingService.live)startService(new Intent(MainActivity.this,TrackingService.class).setAction(TrackingService.PAUSE));});}
         @JavascriptInterface public void finish(String key){String owner=scope(key);runOnUiThread(()->{

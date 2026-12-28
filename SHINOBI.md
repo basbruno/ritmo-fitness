@@ -1,3 +1,7 @@
+# Ritmo 2.0.0 · Corrida e caminhada
+
+Novo painel de percurso GPS, distância, duração ativa, ritmo, velocidades, passos e cadência média. Pausa automática opcional após GPS confiável indicar baixa velocidade por 12 segundos e aviso de parciais por síntese de voz em português (quando disponível). O percurso fica temporariamente no aparelho. O usuário pode optar por registrá-lo no histórico e sincronizá-lo com a conta. O mapa é um traçado GPS offline, sem ruas. Metas semanais/mensais, distância dos últimos 7 dias e recordes usam o histórico existente. O serviço e os sensores nativos continuam responsáveis pela sessão em segundo plano. Teste físico ainda necessário. A assinatura permanente e a revisão da sincronização permanecem na branch separada.
+
 # Ritmo 1.3.2 · correção do monitor Android
 
 O monitor nativo é exibido como principal no APK. O monitor web fica disponível em uma seção de rascunhos antigos, com a indicação de que pausa ao perder visibilidade. A detecção nativa seleciona contador cumulativo, detector e, se necessário, aceleração estimada. O serviço em primeiro plano tenta recuperar a atividade se o Android o reiniciar. Parada forçada e restrições do fabricante ainda podem interromper a sessão. Os passos medidos são da atividade iniciada, não de um pedômetro diário automático.

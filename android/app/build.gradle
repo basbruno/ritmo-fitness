@@ -6,8 +6,8 @@ android {
         applicationId 'br.com.ritmo.fitness'
         minSdk 26
         targetSdk 34
-        versionCode 8
-        versionName '1.3.2'
+        versionCode 9
+        versionName '2.0.0'
     }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
     sourceSets { main.assets.srcDirs = [layout.buildDirectory.dir('generated/ritmo-assets')] }
@@ -16,7 +16,7 @@ dependencies { implementation 'androidx.webkit:webkit:1.12.1' }
 def prepare = tasks.register('prepareRitmoAssets', Exec) {
     workingDir rootProject.projectDir
     commandLine 'node', 'prepare-assets.mjs', layout.buildDirectory.dir('generated/ritmo-assets').get().asFile.absolutePath
-    inputs.files(rootProject.fileTree('../demos'),rootProject.file('../index.html'),rootProject.file('../ritmo-core.js'),rootProject.file('../activity.js'),rootProject.file('../access.js'),rootProject.file('../access.css'),rootProject.file('../auth-config.js'),rootProject.file('prepare-assets.mjs'),rootProject.file('native-panel.js'))
+    inputs.files(rootProject.fileTree('../demos'),rootProject.file('../index.html'),rootProject.file('../ritmo-core.js'),rootProject.file('../activity.js'),rootProject.file('../running.js'),rootProject.file('../run-style.css'),rootProject.file('../access.js'),rootProject.file('../access.css'),rootProject.file('../auth-config.js'),rootProject.file('prepare-assets.mjs'),rootProject.file('native-panel.js'))
     outputs.dir(layout.buildDirectory.dir('generated/ritmo-assets'))
 }
 tasks.named('preBuild').configure { dependsOn prepare }
