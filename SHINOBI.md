@@ -1,3 +1,7 @@
+# Ritmo 1.3.2 · correção do monitor Android
+
+O monitor nativo é exibido como principal no APK. O monitor web fica disponível em uma seção de rascunhos antigos, com a indicação de que pausa ao perder visibilidade. A detecção nativa seleciona contador cumulativo, detector e, se necessário, aceleração estimada. O serviço em primeiro plano tenta recuperar a atividade se o Android o reiniciar. Parada forçada e restrições do fabricante ainda podem interromper a sessão. Os passos medidos são da atividade iniciada, não de um pedômetro diário automático.
+
 # Ritmo 1.3.0
 
 Na ficha e no treino, os 50 exercícios oferecem uma demonstração feminina em 2D e o vídeo original. A escolha fica salva no dispositivo. A animação pode ser pausada e reproduzida a 0,5× ou 1×. Com movimento reduzido, a reprodução começa pausada. Nas posturas fixas, apenas o indicador de respiração se move.
