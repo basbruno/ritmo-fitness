@@ -42,7 +42,21 @@ jobs:
           mkdir -p android/vendor
           curl --fail --retry 3 -L 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0' -o android/vendor/supabase.js
           test -s android/vendor/supabase.js
+      - name: Configure permanent APK signing
+        env:
+          RITMO_KEYSTORE_B64: ${{ secrets.RITMO_KEYSTORE_B64 }}
+          RITMO_KEYSTORE_PASSWORD: ${{ secrets.RITMO_KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          test -n "$RITMO_KEYSTORE_B64" && test -n "$RITMO_KEYSTORE_PASSWORD" || { echo "::error::Permanent signing secrets are required. Run android/setup-signing.sh once."; exit 1; }
+          umask 077
+          KEYSTORE="$RUNNER_TEMP/ritmo-signing.p12"
+          printf '%s' "$RITMO_KEYSTORE_B64" | base64 --decode > "$KEYSTORE"
+          keytool -list -alias ritmo -keystore "$KEYSTORE" -storetype PKCS12 -storepass:env RITMO_KEYSTORE_PASSWORD >/dev/null
+          echo "RITMO_KEYSTORE_PATH=$KEYSTORE" >> "$GITHUB_ENV"
       - name: Validate and build
+        env:
+          RITMO_KEYSTORE_PASSWORD: ${{ secrets.RITMO_KEYSTORE_PASSWORD }}
         run: |
           node tests/activity.test.cjs
           node tests/access.test.cjs
@@ -51,8 +65,8 @@ jobs:
       - name: Verify signed APK
         run: |
           mkdir -p dist
-          cp android/app/build/outputs/apk/debug/app-debug.apk dist/Ritmo-Fitness-v1.3.0-debug.apk
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs dist/Ritmo-Fitness-v1.3.0-debug.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk dist/Ritmo-Fitness-v1.3.1-debug.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs dist/Ritmo-Fitness-v1.3.1-debug.apk
           cd dist && sha256sum *.apk > SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:

@@ -1,3 +1,8 @@
+# Ritmo 1.3.1 (preparação)
+
+- A fila de sincronização é persistida localmente por conta até confirmação do Supabase. Em conflitos, a fila é preservada e nenhuma revisão remota é sobrescrita automaticamente.
+- A compilação automatizada exige a chave permanente configurada em GitHub Actions Secrets. Execute `bash android/setup-signing.sh` uma única vez em um terminal com GitHub CLI autenticado. Guarde a chave e senha em backup seguro. Nunca versione essas credenciais. Uma última reinstalação pode ser necessária para migrar de antigas assinaturas debug.
+
 # Ritmo 1.3.0
 
 Na ficha e no treino, os 50 exercícios oferecem uma demonstração feminina em 2D e o vídeo original. A escolha fica salva no dispositivo. A animação pode ser pausada e reproduzida a 0,5× ou 1×. Com movimento reduzido, a reprodução começa pausada. Nas posturas fixas, apenas o indicador de respiração se move.

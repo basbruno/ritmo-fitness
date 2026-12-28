@@ -53,7 +53,30 @@
   }
   class CloudSync {
     constructor(api,id,revision){this.api=api;this.id=id;this.revision=revision;this.pending=null;this.timer=null;this.inFlight=null;this.conflict=false;this.error=false}
-    queue(data){try{this.pending=JSON.stringify(data);this.error=false;updateHeader(this.conflict?'Conflito · pendente':'Sincronizando…',this.conflict?'error':'info');clearTimeout(this.timer);if(!this.conflict)this.timer=setTimeout(()=>this.flush(),700);return true}catch{updateHeader('Dados não sincronizados','error');return false}}
+    get outboxKey(){return 'ritmo-cloud-outbox-v1:'+this.id}
+    persistPending(){
+      try{
+        if(this.pending)localStorage.setItem(this.outboxKey,JSON.stringify({revision:this.revision,pending:this.pending,conflict:this.conflict}));
+        else localStorage.removeItem(this.outboxKey);
+        return true;
+      }catch{return false}
+    }
+    restore(remote){
+      try{
+        const saved=JSON.parse(localStorage.getItem(this.outboxKey)||'null');
+        if(!saved||typeof saved.pending!=='string'||!Number.isSafeInteger(saved.revision))return null;
+        const state=JSON.parse(saved.pending);
+        if(!Array.isArray(state.records)||!profileValid(state.profile))return null;
+        // A successful RPC may have been followed by termination before clearing the outbox.
+        const canonical=x=>Array.isArray(x)?x.map(canonical):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;
+        if(remote&&JSON.stringify(canonical(remote))===JSON.stringify(canonical(state))){this.persistPending();return null}
+        this.pending=saved.pending;
+        this.conflict=Boolean(saved.conflict)||saved.revision!==this.revision;
+        if(this.conflict)this.revision=saved.revision;
+        return state;
+      }catch{return null}
+    }
+    queue(data){try{this.pending=JSON.stringify(data);const durable=this.persistPending();this.error=false;updateHeader(this.conflict?'Conflito · pendente':'Sincronizando…',this.conflict?'error':'info');clearTimeout(this.timer);if(!this.conflict)this.timer=setTimeout(()=>this.flush(),700);return durable}catch{updateHeader('Dados não sincronizados','error');return false}}
     async flush(){
       clearTimeout(this.timer);
       if(this.conflict)return false;
@@ -64,10 +87,11 @@
           try{result=await this.api.rpc('ritmo_save_state',{p_expected:this.revision,p_data:JSON.parse(sent)})}
           catch{this.error=true;updateHeader('Sem conexão · pendente','error');return false}
           if(result.error||!result.data){this.error=true;updateHeader('Falha de sync · pendente','error');return false}
-          if(result.data.conflict){this.conflict=true;updateHeader('Conflito · exporte backup','error');return false}
+          if(result.data.conflict){this.conflict=true;this.persistPending();updateHeader('Conflito · exporte backup','error');return false}
           if(result.data.ok!==true||!Number.isSafeInteger(Number(result.data.revision))){this.error=true;updateHeader('Falha de sync · pendente','error');return false}
           this.revision=Number(result.data.revision);this.error=false;
           if(this.pending===sent)this.pending=null;
+          this.persistPending();
         }
         updateHeader('Sincronizado','success');return true;
       })();
@@ -77,7 +101,7 @@
   function openCore(initial,accountMode){
     if(started){location.reload();return}
     started=true;mode=accountMode?'account':'local';app.hidden=false;app.inert=false;root.hidden=true;root.innerHTML='';
-    updateHeader(accountMode?'Sincronizado':'Local neste aparelho',accountMode?'success':'info');
+    updateHeader(accountMode?(sync.conflict?'Conflito · pendente':sync.pending?'Sincronizando…':'Sincronizado'):'Local neste aparelho',accountMode?(sync.conflict?'error':sync.pending?'info':'success'):'info');
     boot({
       mode,
       initialState:initial,
@@ -85,6 +109,7 @@
       accountEmail:accountMode?user.email:''
     });
     $('accountButton').onclick=showAccount;
+    if(accountMode&&sync.pending&&!sync.conflict)sync.flush();
   }
   function profileForm(initial,onDone,isLocal){
     const p=initial?.profile||{};
@@ -200,7 +225,7 @@
       const {data,error}=await client.from('ritmo_user_state').select('data,revision').eq('user_id',user.id).maybeSingle();
       if(error)throw error;
       sync=new CloudSync(client,user.id,Number(data?.revision||0));
-      const initial=data?.data||null;
+      const initial=sync.restore(data?.data)||data?.data||null;
       if(!initial||!profileValid(initial.profile)){
         profileForm(initial,async state=>{sync.queue(state);if(!await sync.flush()){note('Não foi possível salvar o perfil na nuvem. Tente novamente.','error');return}openCore(state,true)},false);
       }else openCore(initial,true);
@@ -210,7 +235,7 @@
   async function logout(){
     if(signingOut)return;signingOut=true;
     try{
-      if(sync?.pending&&!await sync.flush()&&!confirm('Existem alterações que não foram sincronizadas. Exporte um backup antes de sair. Deseja descartar as alterações pendentes e sair?'))return;
+      if(sync?.pending&&!await sync.flush()&&!confirm('Existem alterações que não foram sincronizadas. Elas serão mantidas neste aparelho para a mesma conta se o armazenamento estiver disponível. Exporte um backup antes de sair. Deseja sair?'))return;
       if(client){const {error}=await client.auth.signOut({scope:'local'});if(error){note('Não foi possível sair com segurança. Tente novamente.','error');return}}
       storage.write('ritmo-local-mode',null);storage.write('ritmo-password-callback',null);
       location.replace(baseUrl());
@@ -223,7 +248,7 @@
     }
     show('Minha conta','Gerencie sua identidade, segurança e sincronização.', '<div class="access-state"><small>E-mail</small><b>'+esc(user?.email)+'</b><p>'+ (access?.role==='manager'?'Gestor':'Usuário')+' · '+(access?.aal==='aal2'?'MFA verificado':'Senha verificada')+'</p></div><div class="access-state"><b>Sincronização</b><p id="syncDetails">'+(sync?.conflict?'Conflito entre dispositivos. Exporte seus dados antes de recarregar.':sync?.pending?'Alterações pendentes na nuvem.':'Seus dados estão sincronizados.')+'</p></div>'+button('syncRetry','Sincronizar agora',true)+(sync?.conflict?button('syncReload','Recarregar versão da nuvem',true):'')+button('editMyProfile','Editar perfil pessoal',true)+button('editPassword','Alterar senha',true)+button('mfaSettings','Segurança em duas etapas',true)+(access?.role==='manager'?button('managerOpen','Painel gestor'):'')+(localData()?button('exportLocal','Exportar registros do modo local',true):'')+button('accountLogout','Sair da conta',true)+'<p class="access-small">Os dados de treino, alimentação e perfil não são mostrados aos gestores. Para importar registros antigos, use o backup no menu Progresso.</p>',{back:close});
     bind('syncRetry',async()=>{const ok=await sync.flush();note(ok?'Dados sincronizados.':'Não foi possível sincronizar. Exporte um backup antes de sair.',ok?'success':'error')});
-    bind('syncReload',()=>{if(confirm('Exporte um backup primeiro. Recarregar descartará as alterações pendentes deste aparelho. Continuar?')){sync.pending=null;location.reload()}});
+    bind('syncReload',()=>{if(confirm('Exporte um backup primeiro. Recarregar descartará as alterações pendentes deste aparelho. Continuar?')){sync.pending=null;if(sync.persistPending())location.reload();else note('Não foi possível limpar os dados pendentes.','error')}});
     bind('editMyProfile',()=>{close();$('editProfile').click()});bind('editPassword',()=>changePassword());bind('mfaSettings',mfaSettings);bind('managerOpen',manager);bind('exportLocal',downloadLocal);bind('accountLogout',logout);
   }
   async function mfaSettings(){
@@ -272,6 +297,8 @@
     }catch{show('Login temporariamente indisponível','Verifique a conexão ou continue apenas com registros locais.',button('tryAgain','Tentar novamente')+button('localFallback','Usar modo local',true));bind('tryAgain',()=>location.reload());bind('localFallback',startLocal)}
   }
   window.addEventListener('online',()=>{if(sync?.pending&&!sync.conflict)sync.flush()});
+  document.addEventListener('visibilitychange',()=>{if(sync?.pending&&!sync.conflict)sync.flush()});
+  window.addEventListener('pagehide',()=>{if(sync?.pending&&!sync.conflict)sync.flush()});
   window.addEventListener('beforeunload',e=>{if(sync?.pending){e.preventDefault();e.returnValue=''}});
   window.RitmoAccess = {init,validConfig,profileValid,CloudSync};
   init();
