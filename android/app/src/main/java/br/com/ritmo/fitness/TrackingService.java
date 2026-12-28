@@ -131,7 +131,7 @@ public final class TrackingService extends Service implements SensorEventListene
             else if(Build.VERSION.SDK_INT>=29)startForeground(88,notification(),gpsOn?ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION:0);
             else startForeground(88,notification());
             live=true;launching=false;
-            if(gpsOn)try{locations.requestLocationUpdates(LocationManager.GPS_PROVIDER,1000,2,this,Looper.getMainLooper());}catch(RuntimeException e){gpsOn=false;}
+            if(gpsOn)try{locations.requestLocationUpdates(LocationManager.GPS_PROVIDER,1000,0,this,Looper.getMainLooper());}catch(RuntimeException e){gpsOn=false;}
             stepOn=registerStep(candidates,savedCounter);
             if(voiceEnabled)startSpeech();
             checkpoint("running");
@@ -270,7 +270,7 @@ public final class TrackingService extends Service implements SensorEventListene
             else if(autoPauseEnabled&&speedMps<=0.4&&runClock.stationary(now)){
                 last=null;segmentBreak=true;checkpoint("running");
             }else if(speedMps>0.4)runClock.uncertain();
-        }else runClock.uncertain();
+        }else{runClock.uncertain();if(runClock.paused())movement(now);}
         if(runClock.paused())return;
         long t=elapsed();
         if(last==null){last=loc;lastElapsed=t;addRoute(loc);return;}
