@@ -148,6 +148,7 @@ const cardioThumbs=new Map();
 const shinobiAtlases={woman:null,man:null};
 function profileModel(){return state.profile?.sex==='Feminino'?'woman':'man'}
 function studio(e){
+ if(e.id==='highmarch'||e.id==='march')return profileModel()==='woman'?'demos/highmarchfemale':'demos/march';
  if(e.id==='runkick')return profileModel()==='woman'?'demos/runfemale':'demos/runmale';
  return !e.cardio&&profileModel()==='man'?clipPath(e.id):null;
 }

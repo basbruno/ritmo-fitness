@@ -48,6 +48,7 @@ const legacy={records:[],profile:p,habits:{},food:[],water:[]};
  delete app.read().profile.sportDiet;
  assert.equal(app.profileModel(),'man');
  app.read().profile.sex='Feminino';app.showExercise('runkick');assert.match(local.get('modalContent').innerHTML,/data-default-view="video".*runfemale.mp4/);assert.match(local.get('modalContent').innerHTML,/Demonstração Shinobi feminina/);
+ for(const id of ['march','highmarch']){app.showExercise(id);assert.ok(local.get('modalContent').innerHTML.includes('demos/highmarchfemale.mp4'))}
  app.read().profile.sex='Masculino';app.showExercise('runkick');assert.match(local.get('modalContent').innerHTML,/data-default-view="video".*runmale.mp4/);
  const ids=app.exercises.map(e=>e.id);
  assert.equal(app.exercises.length,72);
@@ -90,10 +91,10 @@ const legacy={records:[],profile:p,habits:{},food:[],water:[]};
   const clip={push:'incline',floorpush:'push',slowpush:'push'}[id]||id;
   const media=local.get('modalContent').innerHTML;
   assert.match(media,/<canvas [^>]*aria-label="Demonstração Shinobi masculina/);
-  assert.ok(media.includes('data-default-view="'+(ex.cardio&&id!=='runkick'?'man':'video')+'"'));
+  assert.ok(media.includes('data-default-view="'+(ex.cardio&&!['highmarch','runkick'].includes(id)?'man':'video')+'"'));
   assert.match(media,/data-view="man"/);
   for(const control of ['data-view="woman"','data-toggle-demo','data-speed=".5"','data-speed="1"'])assert.ok(media.includes(control),id+' '+control);
-  if(id==='runkick'){assert.match(media,/runmale.mp4/)}else if(ex.cardio){assert.doesNotMatch(media,/<video|data-view="video"/);assert.equal(ex.unit,'seg');assert.ok(['baixo','moderado'].includes(ex.impact));}
+  if(id==='highmarch'){assert.ok(media.includes('demos/march.mp4'))}else if(id==='runkick'){assert.match(media,/runmale.mp4/)}else if(ex.cardio){assert.doesNotMatch(media,/<video|data-view="video"/);assert.equal(ex.unit,'seg');assert.ok(['baixo','moderado'].includes(ex.impact));}
   else {assert.match(media,/data-view="video"/);assert.ok(media.includes('src="demos/'+clip+'.mp4"')&&media.includes('poster="demos/'+clip+'.jpg"'),id);
   for(const ext of ['mp4','jpg']){
    const bytes=fs.readFileSync(path.join(__dirname,'..','demos',clip+'.'+ext));
