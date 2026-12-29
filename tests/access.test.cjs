@@ -23,7 +23,7 @@ function harness({legacy=null,config={},fake=null,realCore=false}={}){
  const store=o=>({getItem:k=>o[k]??null,setItem:(k,v)=>o[k]=String(v),removeItem:k=>delete o[k]});
  const context={document,location:{origin:'https://basbruno.github.io',pathname:'/ritmo-fitness/',hash:'',reload(){},replace(){}},localStorage:store(local),sessionStorage:store(session),URL,URLSearchParams,Blob,Date:TestDate,atob,console,matchMedia:()=>({matches:false}),requestAnimationFrame:()=>1,cancelAnimationFrame(){},setInterval:fn=>{intervals.set(++tickId,fn);return tickId},clearInterval:id=>intervals.delete(id),setTimeout:()=>1,clearTimeout(){},confirm:()=>true,devicePixelRatio:1,navigator:{geolocation:{watchPosition:(ok,fail)=>{gpsCallback=ok;gpsFailure=fail;return 0},clearWatch:()=>{gpsCallback=null;gpsFailure=null}}},DeviceMotionEvent:function(){},scrollTo(){},addEventListener:(name,fn)=>(windowEvents[name]??=[]).push(fn),removeEventListener:(name,fn)=>{windowEvents[name]=(windowEvents[name]||[]).filter(f=>f!==fn)},RITMO_CONFIG:config,supabase:fake?{createClient:()=>fake}:null};
  context.window=context;vm.createContext(context);vm.runInContext(activity,context);
- if(realCore){const instrumented=core.replace(/\n};\s*$/, "\nwindow.__ritmoTest={exercises,plans,modality,strengthRecord,draw,profileModel,showExercise,startPlan,openSessionExercise,finishSession,nav,showRecord,createFreeWorkout,loadRun,runActive,coach:RitmoCoach,read:()=>state,setFilter:value=>{filter=value;renderLibrary()},setHistory:value=>{histFilter=value;renderHistory()}};\n};");vm.runInContext(instrumented,context);const original=context.bootRitmo;context.bootRitmo=c=>{booted.push(c);const old=c.save;c.save=state=>{saves.push(JSON.parse(JSON.stringify(state)));return old(state)};original(c)}}
+ if(realCore){const instrumented=core.replace(/\n};\s*$/, "\nwindow.__ritmoTest={recipes,sportPlan,allowed,exercises,plans,modality,strengthRecord,draw,profileModel,showExercise,startPlan,openSessionExercise,finishSession,nav,showRecord,createFreeWorkout,loadRun,runActive,coach:RitmoCoach,read:()=>state,setFilter:value=>{filter=value;renderLibrary()},setHistory:value=>{histFilter=value;renderHistory()}};\n};");vm.runInContext(instrumented,context);const original=context.bootRitmo;context.bootRitmo=c=>{booted.push(c);const old=c.save;c.save=state=>{saves.push(JSON.parse(JSON.stringify(state)));return old(state)};original(c)}}
  else context.bootRitmo=c=>{booted.push(c)};
  vm.runInContext(auth,context);
  return {context,nodes,local,session,saves,booted,get:id=>nodes.get(id),exec:s=>vm.runInContext(s,context),advance:ms=>{clock+=ms;[...intervals.values()].forEach(fn=>fn())},gps:(lat,lon,accuracy=4)=>gpsCallback?.({coords:{latitude:lat,longitude:lon,accuracy},timestamp:clock}),gpsError:code=>gpsFailure?.({code}),gpsOn:()=>!!gpsCallback,motion:(z)=>{for(const fn of windowEvents.devicemotion||[])fn({accelerationIncludingGravity:{x:0,y:0,z}})},motionOn:()=>!!windowEvents.devicemotion?.length,documentEvent:name=>(events[name]||[]).forEach(fn=>fn({target:{closest:()=>null}}))};
@@ -39,6 +39,13 @@ const legacy={records:[],profile:p,habits:{},food:[],water:[]};
  // New workout categories have stable IDs, matching poses and compatible record formats.
  const app=local.context.__ritmoTest;
  assert.ok(app,'test instrumentation');
+ assert.equal(new Set(app.recipes.map(r=>r.id)).size,110);
+ for(let mode=0;mode<4;mode++)for(let day=0;day<4;day++){
+  app.read().profile.sportDiet={mode,noMilk:true,noEgg:true,noPeanut:true};
+  const meals=app.sportPlan(day);assert.equal(new Set(meals).size,6);
+  for(const id of meals){const r=app.recipes.find(x=>x.id===id);assert.ok(app.allowed(r));if(mode===2)assert.doesNotMatch(JSON.stringify(r.ingredients),/frango|sardinha|patinho|ovo|leite|queijo|iogurte|amendoim/i)}
+ }
+ delete app.read().profile.sportDiet;
  assert.equal(app.profileModel(),'man');
  app.read().profile.sex='Feminino';app.showExercise('runkick');assert.match(local.get('modalContent').innerHTML,/data-default-view="woman"/);assert.match(local.get('modalContent').innerHTML,/Demonstração Shinobi feminina/);
  app.read().profile.sex='Masculino';app.showExercise('runkick');assert.match(local.get('modalContent').innerHTML,/data-default-view="man"/);

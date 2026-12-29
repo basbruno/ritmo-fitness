@@ -1062,9 +1062,67 @@ const recipes=[
 {id:'sardinha',name:'Sanduíche de sardinha',cat:'Café e lanche',icon:'🥪',time:8,p:null,meal:'Lanche da tarde',ingredients:[['Pão integral de forma',50,'g'],['Sardinha em conserva em óleo',80,'g'],['Tomate',50,'g'],['Folhas e limão',null,'a gosto']],steps:['Escorra a sardinha e amasse com um garfo.','Recheie o pão com sardinha, folhas e tomate.','Tempere a gosto e sirva.']},
 {id:'batata',name:'Batata-doce e ovos',cat:'Almoço e jantar',icon:'🍠',time:20,p:null,meal:'Jantar',ingredients:[['Batata-doce cozida',150,'g'],['Ovos',2,'unidade'],['Legumes',100,'g']],steps:['Cozinhe a batata-doce até ficar macia.','Cozinhe os ovos até a clara e a gema firmarem.','Sirva com legumes e temperos.']}
 ];
+// Receitas modulares. Quantidades culinárias, sem metas de ingestão.
+function addDish(id,name,icon,time,ingredients,steps,main=false){
+ recipes.push({id:'sport-'+id,name,icon,time,ingredients,steps,cat:main?'Almoço e jantar':'Café e lanche',meal:main?'Almoço':'Lanche da tarde'});
+}
+const grams=(name,q)=>[name,q,'g'];
+const bases=[
+ ['Arroz integral cozido','Arroz integral','Solte o arroz aquecido com um garfo.',140],
+ ['Batata-doce cozida','Purê de batata-doce','Amasse a batata quente com um pouco de água até formar um purê.',180],
+ ['Cuscuz de milho cozido','Cuscuz','Esfarele o cuscuz aquecido e espalhe no prato.',150],
+ ['Mandioca cozida','Mandioca dourada','Retire os fios centrais, corte em cubos e doure na frigideira antiaderente.',160],
+ ['Quinoa cozida','Salada de quinoa','Solte a quinoa fria e misture com o tomate picado.',140],
+ ['Arroz branco cozido','Arroz de frigideira','Aqueça o arroz na frigideira com a cenoura e um pouco de água.',150]
+];
+const fillings=[
+ ['Feijão carioca cozido','feijão cremoso','Amasse parte do feijão e aqueça com o próprio caldo.',130],
+ ['Lentilha cozida','lentilha ao limão','Escorra a lentilha e tempere com limão.',130],
+ ['Grão-de-bico cozido','grão-de-bico dourado','Seque o grão-de-bico e doure em frigideira antiaderente.',130],
+ ['Tofu grelhado','tofu em tiras','Fatie o tofu grelhado e regue com limão.',120],
+ ['Ovo cozido','ovos picados','Descasque os ovos bem cozidos e pique grosseiramente.',2],
+ ['Peito de frango grelhado','frango desfiado','Desfie o frango já grelhado e umedeça com gotas de limão.',110],
+ ['Sardinha em conserva em óleo','sardinha','Escorra a sardinha e separe em lascas.',90],
+ ['Patinho moído cozido','patinho moído','Aqueça a carne já cozida, soltando os pedaços com uma colher.',100]
+];
+function proteinItem(j){let [n,,,q]=fillings[j];return [n,q,j===4?'unidade':'g']}
+bases.forEach(([n,title,prep,q],i)=>fillings.forEach(([,label,step],j)=>{
+ addDish('p'+i+j,title+' com '+label,['🍚','🍠','🌽','🥘','🥗','🍳'][i],i===3?18:12,
+ [grams(n,q),proteinItem(j),grams('Tomate',80),grams('Cenoura ralada',50),grams('Suco de limão',10)],
+ ['Higienize os vegetais e pique o tomate. Use a base e o acompanhamento já cozidos ou prontos para consumo.',prep,step,'Junte os componentes, distribua os vegetais e finalize com o limão restante.'],true)
+}));
+const wraps=[
+ ['Goma de tapioca hidratada','Tapioca','Peneire a goma sobre uma frigideira aquecida e espere os grãos se unirem. Recheie e dobre.',65],
+ ['Cuscuz de milho cozido','Cuscuz recheado','Aqueça o cuscuz, abra uma cavidade no centro e acomode o recheio.',120],
+ ['Batata-doce cozida','Batata recheada','Abra a batata quente ao meio, amasse o centro e cubra com o recheio.',150],
+ ['Pão integral de forma','Torrada','Torre o pão e distribua a cobertura sobre as fatias.',55]
+];
+wraps.forEach(([n,title,prep,q],i)=>fillings.slice(0,7).forEach(([,label,step],j)=>{
+ addDish('l'+i+j,title+' com '+label,['🌮','🌽','🍠','🍞'][i],10,[grams(n,q),proteinItem(j),grams('Tomate',45),grams('Suco de limão',5)],
+ [step,'Misture com tomate higienizado e picado e ajuste o limão.',prep])
+}));
+const fruits=['Maçã Fuji','Mamão papaia','Manga','Morango','Pera','Abacaxi'];
+fruits.forEach((fruit,i)=>[
+ ['Iogurte natural','Taça de iogurte','Misture o iogurte com a aveia e cubra com a fruta.',170,'g'],
+ ['Bebida de soja sem açúcar','Vitamina de soja','Bata a fruta com a bebida de soja e a aveia. Sirva em seguida.',220,'mL'],
+ ['Leite','Mingau','Cozinhe o leite com a aveia em fogo baixo até engrossar. Sirva com a fruta.',200,'mL'],
+ ['Pasta de amendoim integral','Aveia cremosa','Cozinhe a aveia com água até engrossar. Misture a pasta e finalize com a fruta.',20,'g']
+].forEach(([n,title,prep,q,u],j)=>addDish('f'+i+j,title+' com '+fruit.toLowerCase(),['🥣','🥛','🥣','🥜'][j],j<2?5:10,
+ [[n,q,u],grams('Aveia em flocos',30),grams(fruit,120),...(j===3?[['Água',160,'mL']]:[])],
+ ['Higienize a fruta, retire as partes não comestíveis e corte em pedaços.',prep])));
+
+const diet=()=>state.profile?.sportDiet||{};
+function allowed(r,p=diet()){
+ const names=recipeSearchText(r.ingredients.map(a=>a[0]).join(' '));
+ const meat=/frango|patinho/.test(names),fish=names.includes('sardinha'),dairy=/leite|queijo|iogurte/.test(names);
+ return !((p.noMilk||p.noEgg||p.mode===2)&&names.includes('pao integral')||p.noMilk&&dairy||p.noEgg&&names.includes('ovo')||p.noPeanut&&names.includes('amendoim')||
+ (p.mode===1||p.mode===2)&&(meat||fish)||p.mode===3&&meat||p.mode===2&&(dairy||names.includes('ovo')));
+}
+function pool(i){return planChoices[i].filter(id=>allowed(recipes.find(r=>r.id===id)))}
+
 let recipeFilter='Todas';
 function recipeSearchText(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
-function renderRecipes(){let search=recipeSearchText($('recipeSearch').value||'');$('recipeTabs').innerHTML=['Todas','Café e lanche','Almoço e jantar'].map(x=>'<button data-recipe-filter="'+x+'" class="'+(recipeFilter===x?'active':'')+'">'+x+'</button>').join('');let list=recipes.filter(r=>(recipeFilter==='Todas'||recipeFilter===r.cat)&&recipeSearchText(r.name+' '+r.ingredients.map(i=>i[0]).join(' ')).includes(search));$('recipeGrid').innerHTML=list.length?list.map(r=>'<button class="recipe-card" data-recipe="'+r.id+'"><div class="recipe-art" aria-hidden="true">'+r.icon+'</div><div class="recipe-copy"><h3>'+r.name+'</h3><small>'+r.time+' min · '+r.cat+'</small>'+(r.p===null?'':'<span class="tag">'+(r.partial?'Subtotal ~':'~')+r.p+' g proteína</span>')+'</div></button>').join(''):'<div class="card empty" style="grid-column:1/-1">Nenhuma receita encontrada.</div>'}
+function renderRecipes(){let search=recipeSearchText($('recipeSearch').value||'');$('recipeTabs').innerHTML=['Todas','Café e lanche','Almoço e jantar'].map(x=>'<button data-recipe-filter="'+x+'" class="'+(recipeFilter===x?'active':'')+'">'+x+'</button>').join('');let list=recipes.filter(r=>allowed(r)&&(recipeFilter==='Todas'||recipeFilter===r.cat)&&recipeSearchText(r.name+' '+r.ingredients.map(i=>i[0]).join(' ')).includes(search));$('recipeGrid').innerHTML=list.length?list.map(r=>'<button class="recipe-card" data-recipe="'+r.id+'"><div class="recipe-art" aria-hidden="true">'+r.icon+'</div><div class="recipe-copy"><h3>'+r.name+'</h3><small>'+r.time+' min · '+r.cat+'</small>'+(r.p===null?'':'<span class="tag">'+(r.partial?'Subtotal ~':'~')+r.p+' g proteína</span>')+'</div></button>').join(''):'<div class="card empty" style="grid-column:1/-1">Nenhuma receita encontrada.</div>'}
 function recipeModal(id,planMeal=null){let r=recipes.find(x=>x.id===id);if(!r)return;let servings=1;modal('Receita sem banana','<div class="recipe-hero"><div><h2>'+r.name+'</h2><small>'+r.time+' min · preparo caseiro</small></div><div class="symbol" aria-hidden="true">'+r.icon+'</div></div><div class="card section stack"><div class="row"><h3>Porções consumidas</h3><small>Ajuste a quantidade real</small></div><div class="portion-control"><button class="iconbtn" id="recipeMinus" aria-label="Diminuir porção">−</button><b id="recipePortion">1</b><button class="iconbtn" id="recipePlus" aria-label="Aumentar porção">+</button></div><label>Quantidade de porções<input id="recipeQty" type="number" min=".1" max="20" step=".1" value="1"></label><div id="recipeProtein" class="recipe-metric"></div><h3>Ingredientes proporcionais</h3><div class="ingredient-list" id="recipeIngredients"></div></div><div class="section"><h3>Modo de preparo</h3><ol class="recipe-steps">'+r.steps.map(x=>'<li>'+x+'</li>').join('')+'</ol></div><form id="recipeForm" class="card section stack"><h3>Registrar no diário</h3><label>Data<input id="recipeDate" type="date" required value="'+diaryDate+'"></label><label>Refeição<select id="recipeMeal">'+mealNames.map(m=>'<option '+(m===(planMeal||r.meal)?'selected':'')+'>'+m+'</option>').join('')+'</select></label><small>O registro usa as porções selecionadas, sem duplicar os ingredientes.</small><button class="btn full" type="submit">Salvar no diário</button></form>');function update(){const fmt=n=>num(n,2);$('recipePortion').textContent=fmt(servings);$('recipeIngredients').innerHTML=r.ingredients.map(([name,q,u])=>'<div class="ingredient-row"><span>'+name+'</span><strong>'+(q===null?'':fmt(q*servings)+' ')+u+'</strong></div>').join('');$('recipeProtein').innerHTML='<small>Nutrientes da porção (estimativa)</small>'+macroMarkup(recipeNutrients(r,servings),true)+'<p class="nutri-subtle">'+(recipeNutrients(r,servings).partial?'Subtotal dos ingredientes com referência. Ingredientes genéricos, marcas e óleo adicional podem mudar o resultado.':'Valores aproximados; marcas e preparo podem variar.')+'</p><p class="nutri-subtle">Energia conhecida: '+(recipeNutrients(r,servings).kcal==null?'não informada':num(recipeNutrients(r,servings).kcal,0)+' kcal')+'</p>' ;$('recipeMinus').disabled=servings<=.1;$('recipePlus').disabled=servings>=20}
 const recipeKey=diaryDate+'|recipe|'+id+(planMeal?'|'+planMeal:''),previous=state.formDrafts[recipeKey];if(previous){const q=Number(previous.qty);if(q>=.1&&q<=20){servings=q;$('recipeQty').value=q}if(previous.date)$('recipeDate').value=previous.date;if(mealNames.includes(previous.meal))$('recipeMeal').value=previous.meal}function stashRecipe(){state.formDrafts[recipeKey]={qty:$('recipeQty').value,date:$('recipeDate').value,meal:$('recipeMeal').value};save()}$('recipeDate').addEventListener('change',stashRecipe);$('recipeMeal').addEventListener('change',stashRecipe);function shift(delta){servings=Math.round(Math.max(.1,Math.min(20,servings+delta))*10)/10;$('recipeQty').value=servings;update();stashRecipe()}$('recipeMinus').onclick=()=>shift(-.5);$('recipePlus').onclick=()=>shift(.5);$('recipeQty').oninput=e=>{let q=Number(e.target.value);if(q>=.1&&q<=20){servings=q;update()}stashRecipe()};update();$('recipeForm').onsubmit=e=>{e.preventDefault();let q=Number($('recipeQty').value);if(!Number.isFinite(q)||q<.1||q>20||!$('recipeDate').value)return;delete state.formDrafts[recipeKey];diaryDate=$('recipeDate').value;state.food.push({id:uid(),date:diaryDate,meal:$('recipeMeal').value,name:r.name,qty:q,unit:'porção',...recipeEntryNutrients(r,q),recipeId:r.id,note:r.ingredients.filter(x=>x[1]!==null).map(x=>num(x[1]*q,2)+' '+x[2]+' '+x[0]).join('; '),created:Date.now()});close();nav('nutrition');nutritionSave('Receita registrada!');$('mealList').scrollIntoView({behavior:'smooth',block:'start'})}}
 $('homeRecipes').onclick=()=>{diaryDate=today;nav('nutrition');$('recipeSection').scrollIntoView({behavior:'smooth',block:'start'})};$('recipeSearch').oninput=renderRecipes;document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.recipeFilter){recipeFilter=b.dataset.recipeFilter;renderRecipes()}else if(b.dataset.recipe)recipeModal(b.dataset.recipe)});renderRecipes();renderDraftList();
@@ -1147,6 +1205,41 @@ const recipeNotes={
  'sardinha':'Sardinha fornece proteína e gorduras; pão fornece energia. Inclua folhas e tomate. A quantidade de óleo após escorrer pode mudar a estimativa; confira o rótulo.',
  'batata':'Batata-doce fornece carboidratos; ovos, proteína. Varie os legumes e ajuste a refeição conforme a fome.'
 };
+for(const r of recipes.slice(10)){
+ const slots=r.cat==='Almoço e jantar'?[2,4]:[0,1,3,5];
+ slots.forEach(i=>planChoices[i].push(r.id));
+ recipeNotes[r.id]=r.steps[1];
+}
+function sportPlan(day,date=diaryDate){
+ const recent=new Set(state.food.filter(f=>f.date<=date&&Date.parse(date)-Date.parse(f.date)<604800000).map(f=>f.recipeId));
+ const chosen=[],old=state.mealPlans[date]||[];
+ for(let i=0;i<6;i++){
+  const rank=pool(i).map(id=>{
+   const r=recipes.find(x=>x.id===id),t=recipeSearchText(r.ingredients.flat().join(' '));
+   let score=Math.random()*3-(recent.has(id)?4:0)-(chosen.includes(id)?30:0)-(old.includes(id)?5:0);
+   if(day===1&&/arroz|cuscuz|tapioca|batata|aveia/.test(t))score+=2;
+   if(day===2&&/ovo|tofu|soja|lentilha|frango|sardinha|iogurte|grao-de-bico|feijao|patinho/.test(t))score+=3;
+   if(day===3&&/tomate|cenoura|mamao|manga|morango|pera|abacaxi|maca/.test(t))score+=2;
+   return {id,score};
+  }).sort((a,b)=>b.score-a.score);
+  chosen.push(rank[0].id)
+ }
+ return chosen;
+}
+function syncSport(){
+ const p=diet();$('sportMode').selectedIndex=p.mode||0;
+ for(const id of ['noMilk','noEgg','noPeanut'])$(id).checked=!!p[id];
+ $('sportDay').selectedIndex=state.profile?.sportDays?.[diaryDate]||0;
+ $('sportReason').textContent=recipes.filter(r=>allowed(r)).length+' receitas disponíveis · '+['Varie as combinações ao longo da semana.','Priorizei fontes de carboidratos, como arroz, aveia e cuscuz.','Priorizei refeições com fontes de proteína, como leguminosas.','Priorizei frutas e hortaliças.'][$('sportDay').selectedIndex];
+}
+$('sportBuild').onclick=()=>{
+ if(state.mealPlans[diaryDate]&&!confirm('Trocar o cardápio salvo deste dia? O diário será mantido.'))return;
+ state.profile.sportDiet={mode:$('sportMode').selectedIndex,noMilk:$('noMilk').checked,noEgg:$('noEgg').checked,noPeanut:$('noPeanut').checked};
+ const day=$('sportDay').selectedIndex;
+ state.profile.sportDays={...state.profile.sportDays,[diaryDate]:day};
+ state.mealPlans[diaryDate]=sportPlan(day);const ok=save();renderNutrition();renderRecipes();syncSport();
+ say(ok?'Preferências e cardápio salvos':'Alteração apenas nesta sessão');
+};
 function cleanMealPlans(raw){
  const result={};if(!raw||typeof raw!=='object'||Array.isArray(raw))return result;
  for(const [date,ids] of Object.entries(raw).slice(-2000)){
@@ -1165,16 +1258,17 @@ function cleanCheckins(raw){
 }
 state.mealPlans=cleanMealPlans(state.mealPlans);state.checkins=cleanCheckins(state.checkins);
 function currentPlan(date=diaryDate){
- if(state.mealPlans[date])return state.mealPlans[date].slice();
+ if(state.mealPlans[date])return state.mealPlans[date].map((id,i)=>pool(i).includes(id)?id:pool(i)[0]);
  const day=Math.floor(Date.parse(date+'T00:00:00Z')/86400000);
- return planChoices.map((choices,i)=>choices[((day+i)%choices.length+choices.length)%choices.length]);
+ return planChoices.map((_,i)=>pool(i)).map((choices,i)=>choices[((day+i)%choices.length+choices.length)%choices.length]);
 }
 function swapMeal(i){
- const ids=currentPlan(),choices=planChoices[i];if(!choices)return;
+ const ids=currentPlan(),choices=pool(i);if(!choices)return;
  ids[i]=choices[(choices.indexOf(ids[i])+1)%choices.length];state.mealPlans[diaryDate]=ids;
  const ok=save();renderPlan();say(ok?'Cardápio atualizado':'Alteração apenas nesta sessão');
 }
 function renderPlan(){
+ syncSport();
  const ids=currentPlan();
  $('nutritionDayLabel').textContent=parseDate(diaryDate).toLocaleDateString('pt-BR',{weekday:'short',day:'numeric',month:'short'});
  $('mealPlanList').innerHTML=ids.map((id,i)=>{
@@ -1416,12 +1510,12 @@ function showCoachFood(date,id){
  const records=state.records.filter(x=>x.date===date),session=records.some(x=>x.type==='strength'||x.type==='run');
  if(session)tips.push(['Recuperação','Após o exercício, faça uma refeição suficiente com carboidratos e proteína conforme fome e tolerância. Não precisa treinar nem comer para compensar.']);
  const water=sumWater(date);tips.push(['Hidratação',water?volume(water)+' em líquidos registrados. Beba ao longo do dia conforme sede, clima e suor, sem forçar volume.':'Nenhum líquido registrado ainda. Pode registrar a água ou bebidas que consumiu.']);
- const meal=date===today?guessMeal():'Almoço',i=Math.max(0,mealNames.indexOf(meal)),rid=RitmoCoach.recipeChoice({food:state.food,date,choices:planChoices[i],meal}),r=recipes.find(x=>x.id===rid);
+ const meal=date===today?guessMeal():'Almoço',i=Math.max(0,mealNames.indexOf(meal)),rid=RitmoCoach.recipeChoice({food:state.food,date,choices:pool(i),meal}),r=recipes.find(x=>x.id===rid);
  $(id).innerHTML='<div class="row"><div><h3>Dicas pelo seu diário</h3><small>'+uniqueRecipes+' receita(s) diferente(s) registrada(s) nos últimos 7 dias</small></div><span class="tag">Coach local</span></div>'+tips.map(([t,p])=>'<div class="smart-tip"><span>•</span><div><b>'+t+'</b><p>'+p+'</p></div></div>').join('')+(r?'<div class="coach-note"><b>Ideia para variar · '+meal+'</b><p>'+r.name+' — '+recipeNotes[r.id]+'</p><button class="btn ghost full" style="margin-top:10px" data-coach-meal="'+i+'" data-coach-recipe="'+r.id+'">Ver receita</button></div>':'')+'<button class="btn ghost full" style="margin-top:10px" id="coachMealVariety">Variar o cardápio pelo histórico</button><p class="smart-explain">Sugestões educativas, não metas de calorias, nem avaliação nutricional. Consulte um nutricionista para um plano individual.</p>';
 }
 function diversifyMeals(){
  const ids=currentPlan();if(state.mealPlans[diaryDate]&&!confirm('Substituir as sugestões salvas deste dia? Os alimentos já registrados não serão alterados.'))return;
- const chosen=ids.map((id,i)=>RitmoCoach.recipeChoice({food:state.food,date:diaryDate,choices:planChoices[i].filter(x=>x!==id),meal:mealNames[i]})||id);
+ const chosen=ids.map((id,i)=>RitmoCoach.recipeChoice({food:state.food,date:diaryDate,choices:pool(i).filter(x=>x!==id),meal:mealNames[i]})||id);
  state.mealPlans[diaryDate]=chosen;const ok=save();renderNutrition();say(ok?'Cardápio variado salvo':'Alteração apenas nesta sessão');
 }
 function renderCoachProgress(){
