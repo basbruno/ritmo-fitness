@@ -145,23 +145,25 @@ function clipPath(id){
  return 'demos/'+(names[id]||id)
 }
 const cardioThumbs=new Map();
+const shinobiAtlases={woman:null,man:null};
+function profileModel(){return state.profile?.sex==='Feminino'?'woman':'man'}
 function thumbnail(e){
- if(e.cardio){
-  if(!cardioThumbs.has(e.id))try{
-    const c=document.createElement('canvas');c.dataset.anim=e.id;draw(c,640,{width:160,height:105});
-    if(typeof c.toDataURL==='function')cardioThumbs.set(e.id,c.toDataURL('image/jpeg',.8));
+  const key=profileModel()+':'+e.id;
+  if(!cardioThumbs.has(key))try{
+    const c=document.createElement('canvas');c.dataset.anim=e.id;c.dataset.model=profileModel();
+    const poses={runkick:1950,marchkick:490,jackjump:600,highknees:255,highmarch:490,heelrun:255,heelmarch:490,skaterhop:440,shadowjab:600,shadowupper:600};
+    draw(c,poses[e.id]??640,{width:192,height:144});
+    if(typeof c.toDataURL==='function')cardioThumbs.set(key,c.toDataURL('image/jpeg',.84));
   }catch{}
-  const src=cardioThumbs.get(e.id);
+  const src=cardioThumbs.get(key);
   return src?'<img class="comic-thumb" alt="" src="'+src+'">':'<span class="comic-thumb cardio-placeholder" aria-hidden="true">▶</span>';
- }
- return '<img class="comic-thumb" loading="lazy" decoding="async" alt="" src="'+clipPath(e.id)+'.jpg">'}
-function demo(e){
- const src=clipPath(e.id);
- const cue=e.id==='pelvicfloor'?'A imagem mostra a postura. O movimento interno não é visível. Siga as orientações abaixo.':e.id==='diaphragm'?'Respire no seu ritmo. O ciclo do vídeo é ilustrativo.':e.unit.includes('lado')?'Repita dos dois lados.':'';
- return '<section class="exercise-media" data-exercise-media="'+e.id+'"><div class="anim-options" style="display:flex;margin:12px 0"><button type="button" data-view="woman">Feminina · 2D</button>'+(e.cardio?'':'<button type="button" data-view="video">Vídeo original</button>')+'</div><canvas width="640" height="420" class="comic demo" style="aspect-ratio:320/210;height:auto" role="img" aria-label="Demonstração feminina de '+esc(e.name)+'"></canvas>'+(e.cardio?'':'<video class="comic" poster="'+src+'.jpg" src="'+src+'.mp4" playsinline muted loop controls preload="metadata" aria-label="'+e.name+'"></video>')+'<div class="anim-options" style="display:flex;flex-wrap:wrap"><button type="button" data-toggle-demo>Iniciar</button>'+(e.id==='slowpush'?'<button type="button" data-speed=".36">Descida lenta</button>':'')+'<button type="button" data-speed=".5">0,5×</button><button type="button" data-speed="1">1×</button></div>'+(cue?'<small>'+cue+'</small>':'')+'</section>'
 }
-let preferredView='woman',disposeDemo=null;
-try{if(localStorage.getItem('ritmo.demo.view')==='video')preferredView='video'}catch{}
+function demo(e){
+ const src=clipPath(e.id),model=profileModel();
+ const cue=e.id==='pelvicfloor'?'A imagem mostra a postura. O movimento interno não é visível. Siga as orientações abaixo.':e.id==='diaphragm'?'Respire no seu ritmo. O ciclo do vídeo é ilustrativo.':e.unit.includes('lado')?'Repita dos dois lados.':'';
+ return '<section class="exercise-media" data-exercise-media="'+e.id+'" data-default-view="'+model+'"><div class="anim-options" style="display:flex;flex-wrap:wrap;margin:12px 0"><button type="button" data-view="man">Masculina · 2D</button><button type="button" data-view="woman">Feminina · 2D</button>'+(e.cardio?'':'<button type="button" data-view="video">Vídeo original</button>')+'</div><canvas width="640" height="420" class="comic demo" style="aspect-ratio:320/210;height:auto" role="img" data-model="'+model+'" aria-label="Demonstração Shinobi '+(model==='woman'?'feminina':'masculina')+' de '+esc(e.name)+'"></canvas>'+(e.cardio?'':'<video class="comic" poster="'+src+'.jpg" src="'+src+'.mp4" playsinline muted loop controls preload="metadata" aria-label="'+e.name+'"></video>')+'<div class="anim-options" style="display:flex;flex-wrap:wrap"><button type="button" data-toggle-demo>Iniciar</button>'+(e.id==='slowpush'?'<button type="button" data-speed=".36">Descida lenta</button>':'')+'<button type="button" data-speed=".5">0,5×</button><button type="button" data-speed="1">1×</button></div>'+(cue?'<small>'+cue+'</small>':'')+'</section>'
+}
+let disposeDemo=null;
 function stopDemo(){disposeDemo?.();disposeDemo=null}
 function mountClip(){
  const root=$('modalContent').querySelector('[data-exercise-media]');
@@ -169,10 +171,10 @@ function mountClip(){
  const id=root.dataset.exerciseMedia,video=root.querySelector('video'),canvas=root.querySelector('canvas');
  const toggle=root.querySelector('[data-toggle-demo]'),slow=root.querySelector('[data-speed=".36"]');
  const speeds=root.querySelectorAll('[data-speed]'),views=root.querySelectorAll('[data-view]');
- let speed=1,playing=!reduced,view=video?preferredView:'woman';
+ let speed=1,playing=!reduced,view=root.dataset.defaultView||profileModel();
  canvas.dataset.anim=id;
  canvas.elapsed=0;
- const isWoman=()=>view==='woman';
+ const isCanvas=()=>view!=='video';
  function rate(n){
   speed=n;
   if(video)video.defaultPlaybackRate=video.playbackRate=n;
@@ -180,29 +182,32 @@ function mountClip(){
  }
  function refresh(){
   toggle.textContent=playing?'Pausar':'Iniciar';
-  canvas.running=isWoman()&&playing;
+  canvas.running=isCanvas()&&playing;
   canvas.last=null;
-  if(isWoman())queueFrame();
+  if(isCanvas())queueFrame();
   else if(playing&&video)video.play().catch(()=>{});
  }
  function select(next){
-  view=video?next:'woman';
-  if(video)preferredView=view;
+  view=next==='video'&&video?'video':next==='woman'?'woman':'man';
+  if(isCanvas()){
+   canvas.dataset.model=view;
+   canvas.setAttribute('aria-label','Demonstração Shinobi '+(view==='woman'?'feminina':'masculina'));
+   canvas.elapsed=0;
+  }
   video?.pause();
-  canvas.style.display=isWoman()?'block':'none';
+  canvas.style.display=isCanvas()?'block':'none';
   canvas.style.maxHeight='none';
-  if(video)video.style.display=isWoman()?'none':'block';
-  toggle.hidden=!isWoman();
-  if(slow)slow.hidden=isWoman();
+  if(video)video.style.display=isCanvas()?'none':'block';
+  toggle.hidden=!isCanvas();
+  if(slow)slow.hidden=isCanvas();
   views.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
-  rate(!isWoman()&&slow ? .36 : 1);
+  rate(!isCanvas()&&slow ? .36 : 1);
   playing=!reduced;
   refresh();
  }
  views.forEach(b=>b.onclick=()=>{
   if(b.dataset.view===view)return;
   select(b.dataset.view);
-  try{localStorage.setItem('ritmo.demo.view',preferredView)}catch{}
  });
  speeds.forEach(b=>b.onclick=()=>{rate(+b.dataset.speed);playing=true;refresh()});
  toggle.onclick=()=>{playing=!playing;refresh()};
@@ -499,14 +504,14 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const w=c.clientWidth||rect.width,h=c.clientHeight||rect.height,dpr=Math.min(devicePixelRatio||1,2);
  if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
  const g=c.getContext('2d');if(!g)return;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
- const dark=c.hasAttribute('data-dark'),a=c.dataset.anim;
+ const dark=c.hasAttribute('data-dark'),a=c.dataset.anim,model=c.dataset.model||profileModel(),shinobiAtlas=shinobiAtlases[model],male=model==='man';
  g.fillStyle=dark?'#d0d8bd':'#f1ecdc';g.fillRect(0,0,w,h);const scale=Math.min(w/320,h/210);g.save();g.translate((w-320*scale)/2,(h-210*scale)/2);g.scale(scale,scale);
  // Personagem adulta com roupa esportiva e cabelo preso.
  const ink='#302335',skin=['#d9946c','#ae6247'],skinFar=['#bd7657','#884934'],shirt=['#1e9f98','#10636b'],pants=['#48416c','#302a4d'],farPants=['#373255','#211d39'];
- const bg=g.createLinearGradient(0,0,320,210);bg.addColorStop(0,dark?'#e3e5d6':'#faf5e9');bg.addColorStop(1,dark?'#bbccae':'#e5dfcb');g.fillStyle=bg;g.fillRect(0,0,320,210);
+ const bg=g.createLinearGradient(0,0,320,210);bg.addColorStop(0,dark?'#dae4db':'#f4f7f3');bg.addColorStop(1,dark?'#a9c5bc':'#d8e5df');g.fillStyle=bg;g.fillRect(0,0,320,210);
  // Paper grain, subtle ink hatching, and a consistent training mat.
  for(let i=0;i<23;i++){let x=(i*71+17)%320,y=(i*37+11)%180;g.fillStyle='#6f74570e';g.fillRect(x,y,2+(i%3),1)}
- g.fillStyle='#d0d4b4';g.fillRect(16,188,288,6);g.fillStyle='#607b48';g.fillRect(16,186,288,4);g.fillStyle='#a0ad71';g.fillRect(16,186,288,1);
+ g.fillStyle='#9cb3aa';g.fillRect(16,188,288,5);g.fillStyle='#31685d';g.fillRect(16,186,288,4);g.fillStyle='#8ec5ac';g.fillRect(16,186,288,1);
  const ground=188,clock=t/1000;
  const p=(1-Math.cos(clock*2*Math.PI/3.4))/2;
  const V=(x,y)=>[x,y],add=(a,b)=>[a[0]+b[0],a[1]+b[1]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],mul=(a,s)=>[a[0]*s,a[1]*s],len=a=>Math.hypot(...a),unit=a=>mul(a,1/(len(a)||1)),perp=a=>[-a[1],a[0]],mix=(a,b,p)=>add(a,mul(sub(b,a),p)),angle=(a,n,r)=>add(a,[Math.sin(n)*r,Math.cos(n)*r]);
@@ -521,9 +526,35 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   stroke(add(mix(a,b,.17),mul(n,-r1*.58)),add(mix(a,b,.62),mul(n,-r2*.5)),colors===shirt||colors===pants||colors===farPants?'#787b7055':'#f8dfc77a',1);
  }
  function joint(a,b,l1,l2,side){let d=sub(b,a),real=len(d),n=unit(d),r=Math.max(Math.abs(l1-l2)+.01,Math.min(l1+l2-.01,real)),x=(r*r+l1*l1-l2*l2)/(2*r),y=Math.sqrt(Math.max(0,l1*l1-x*x));return add(add(a,mul(n,x)),mul(perp(n),side*y))}
- function foot(ank,toe,far){const n=unit(sub(toe,ank)),up=perp(n),sc=far?skinFar:skin,back=sub(ank,mul(n,4));segment(back,toe,4.8,3.1,sc);stroke(add(toe,mul(up,-1.6)),sub(toe,mul(n,4)),'#755747',.8);stroke(add(ank,mul(up,2)),add(toe,mul(up,2)),'#71604a',.7)}
- function leg(h,k,f,toe,far=false){const cloth=far?farPants:pants,sc=far?skinFar:skin;segment(h,k,12.2,7.4,cloth);segment(k,f,7,3.8,cloth);segment(k,mix(k,f,.32),7.4,6.3,cloth);const n=perp(unit(sub(k,h)));stroke(add(mix(h,k,.15),mul(n,-6)),add(mix(h,k,.72),mul(n,-3)),'#8c8a777a',1.1);stroke(add(mix(k,f,.18),mul(n,-2)),add(mix(k,f,.65),mul(n,-1)),'#916f58',.7);foot(f,toe,far)}
+ // Articulated realistic 2D cutouts: all motions reuse the exact same character asset.
+ let frontArt=false,faceDir=1;
+ function art(i,x,y,w,h){const r=shinobiAtlas.parts[i];g.drawImage(shinobiAtlas.image,...r,x,y,w,h)}
+ function part(i,a,b,width,overlap=2,far=false){
+   const delta=sub(b,a),length=len(delta);if(length<.1)return;
+   g.save();g.translate(...a);g.rotate(Math.atan2(-delta[0],delta[1]));
+   if(far)g.globalAlpha=.91;
+   if(i===8||i===14||i===16){
+    // Rounded tapered knee cap: prevents a visible rectangular edge when the leg bends.
+    const r=width*.5,tip=width*.27,end=length+overlap;
+    g.beginPath();g.moveTo(-r,-overlap);g.quadraticCurveTo(-r,length*.28,-tip,length*.91);g.quadraticCurveTo(-tip,end,0,end);g.quadraticCurveTo(tip,end,tip,length*.91);g.quadraticCurveTo(r,length*.28,r,-overlap);g.closePath();g.clip();
+   }
+   art(i,-width/2,-overlap,width,length+2*overlap);g.restore()
+ }
+ function artShoe(ank,toe,far){
+   const d=sub(toe,ank);g.save();g.translate(...ank);
+   if(far)g.globalAlpha=.91;
+   if(frontArt){art(11,-8,-5,16,10)}
+   else{
+    g.rotate(Math.atan2(d[1],Math.abs(d[0])||1));if(d[0]<0)g.scale(-1,1);
+    art(10,-5,-7,Math.max(15,Math.min(25,len(d)+8)),12);
+   }
+   g.restore()
+ }
+ function foot(ank,toe,far){if(shinobiAtlas){artShoe(ank,toe,far);return}const n=unit(sub(toe,ank)),up=perp(n),sc=far?skinFar:skin,back=sub(ank,mul(n,4));segment(back,toe,4.8,3.1,sc);stroke(add(toe,mul(up,-1.6)),sub(toe,mul(n,4)),'#755747',.8);stroke(add(ank,mul(up,2)),add(toe,mul(up,2)),'#71604a',.7)}
+ function leg(h,k,f,toe,far=false){if(shinobiAtlas){part(frontArt?(far&&shinobiAtlas.parts[16]?16:14):8,h,k,male?23:21,3,far);part(frontArt?15:9,k,f,13,3,far);artShoe(f,toe,far);return}const cloth=far?farPants:pants,sc=far?skinFar:skin;segment(h,k,12.2,7.4,cloth);segment(k,f,7,3.8,cloth);segment(k,mix(k,f,.32),7.4,6.3,cloth);const n=perp(unit(sub(k,h)));stroke(add(mix(h,k,.15),mul(n,-6)),add(mix(h,k,.72),mul(n,-3)),'#8c8a777a',1.1);stroke(add(mix(k,f,.18),mul(n,-2)),add(mix(k,f,.65),mul(n,-1)),'#916f58',.7);foot(f,toe,far)}
  function arm(s,e,h,far=false){
+  if(shinobiAtlas){part(frontArt?12:4,s,e,13.5,2.4,far);part(frontArt?13:5,e,h,9.5,2.3,far);
+   const d=unit(sub(h,e));part(6,sub(h,mul(d,2.5)),add(h,mul(d,4.5)),8,1,far);return}
   const sc=far?skinFar:skin;segment(s,e,6.8,4.3,sc);segment(e,h,4.5,3,sc);
   const n=perp(unit(sub(h,e)));stroke(add(mix(s,e,.27),mul(perp(unit(sub(e,s))),-3)),add(mix(s,e,.71),mul(perp(unit(sub(e,s))),-1.8)),'#99745c',.9);
   // Charcoal cloth wraps on wrists: thin overlapping ink lines.
@@ -531,6 +562,10 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   oval(h[0],h[1],4.2,3.4,ink);oval(h[0]-.3,h[1]-.4,3.5,2.7,sc[0]);stroke([h[0]-1,h[1]+1.5],[h[0]+2,h[1]+1.5],'#86614d',.65);
  }
  function clothes(hip,sh,front=false){
+  if(shinobiAtlas){
+   const delta=sub(hip,sh),l=len(delta);g.save();g.translate(...sh);g.rotate(Math.atan2(-delta[0],delta[1]));if(!front&&faceDir<0)g.scale(-1,1);
+   const w=front?(male?43:38):(male?33:30);art(front?2:3,-w/2,-7,w,l+17);g.restore();return;
+  }
   const n=unit(sub(sh,hip)),side=perp(n),point=(q,x)=>add(mix(hip,sh,q),mul(side,x));
   const waist=point(.37,0),width=front?16:12;
   segment(hip,waist,width,10,pants);
@@ -539,9 +574,10 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   stroke(point(.45,-7),point(.8,-10),'#95ecdc',1.1);
   if(front&&a!=='angel')shape([point(.99,-7),point(.99,7),point(.78,0)],skin[0]);
  }
- function torso(hip,sh,head,dir=1){clothes(hip,sh);profileHead(hip,sh,head,dir)}
+ function torso(hip,sh,head,dir=1){faceDir=dir;clothes(hip,sh);profileHead(hip,sh,head,dir)}
  function face(head,rotation=0,dir=1,front=false){
   g.save();g.translate(...head);g.rotate(rotation);g.scale(dir,1);
+  if(shinobiAtlas){art(front?0:1,front?-12.5:-15,-21,front?25:29,34);g.restore();return}
   const bun=front?0:-8;
   oval(bun,-12,6.9,6.3,ink);oval(bun-1,-14,4.5,2.7,'#614258');
   stroke([bun-4,-10],[bun+4,-9],'#71dacf',2.5);
@@ -561,16 +597,19 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
    stroke([4,-1],[8,-1.6],ink,1);oval(6,1,1,1.1,ink);
    stroke([6,6],[9,6],'#843e41',1.1);
   }
+  if(male){if(front)shape([[-8,4],[-6,9],[0,11],[6,9],[8,4],[5,7],[0,8],[-5,7]],ink);else shape([[2,4],[5,9],[8,10],[10,6],[9,5],[7,7]],ink)}
   stroke([-7,-6],[-2,-9],'#83576a',1.2);
   g.restore();
  }
- function profileHead(hip,sh,head,dir=1){const n=unit(sub(sh,hip));segment(add(sh,mul(n,5)),head,5.8,6.1,skin);face(head,Math.atan2(n[0],-n[1]),dir)}
- function frontTorso(hip,sh,head){clothes(hip,sh,true);segment(add(sh,[0,-4]),head,6,6,skin);face(head,0,1,true)}
+ function profileHead(hip,sh,head,dir=1){const n=unit(sub(sh,hip));if(shinobiAtlas){part(7,add(head,mul(n,-7)),add(sh,mul(n,-2)),13,1)}else segment(add(sh,mul(n,5)),head,5.8,6.1,skin);face(head,Math.atan2(n[0],-n[1]),dir)}
+ function frontTorso(hip,sh,head){clothes(hip,sh,true);if(shinobiAtlas){part(7,add(head,[0,6]),add(sh,[0,1]),14,1)}else segment(add(sh,[0,-4]),head,6,6,skin);face(head,0,1,true)}
  function bottle(h){g.save();g.translate(h[0],h[1]);g.fillStyle='#8ca6a0';g.strokeStyle=ink;g.lineWidth=1;g.beginPath();safeRoundRect(-4,-8,8,18,2);g.fill();g.stroke();g.fillStyle='#4c6057';g.fillRect(-3,-10,6,3);g.fillStyle='#d5e0ca';g.fillRect(-3,-1,6,5);g.restore()}
  function frontRig(hip,sh,head,legs,arms){
+  frontArt=true;
   [-1,1].forEach((side,i)=>{const x=legs[i],h=add(hip,[side*9,0]);leg(h,x.k||joint(h,x.f,39,39,side),x.f,x.toe,side<0)});
   frontTorso(hip,sh,head);
   [-1,1].forEach((side,i)=>{const x=arms[i],h=add(sh,[side*15,1]);arm(h,x.e||joint(h,x.h,24,23,-side),x.h,side<0)});
+  frontArt=false;
  }
  function safeRoundRect(x,y,w,h,r){if(typeof g.roundRect==='function')g.roundRect(x,y,w,h,r);else {g.moveTo(x+r,y);g.lineTo(x+w-r,y);g.quadraticCurveTo(x+w,y,x+w,y+r);g.lineTo(x+w,y+h-r);g.quadraticCurveTo(x+w,y+h,x+w-r,y+h);g.lineTo(x+r,y+h);g.quadraticCurveTo(x,y+h,x,y+h-r);g.lineTo(x,y+r);g.quadraticCurveTo(x,y,x+r,y);g.closePath()}}
  function backpack(h){const x=h[0],y=h[1]+8;g.fillStyle='#a86b43';g.beginPath();safeRoundRect(x-12,y-5,24,22,5);g.fill();g.strokeStyle='#634b37';g.lineWidth=2;g.beginPath();safeRoundRect(x-5,y-11,10,8,3);g.stroke();stroke([x-7,y+7],[x+7,y+7],'#d19a68',2)}
@@ -952,6 +991,39 @@ let animationFrame=null;
   const canvas=$('modalContent').querySelector('canvas[data-anim]');
   if(canvas){canvas.last=null;queueFrame()}
  });
+ // Local atlas, shared by the entire catalog. The previous line-art rig remains a fallback.
+ function loadShinobiAtlas(model){
+  if(typeof Image==='undefined')return;
+  const image=new Image();
+  image.onload=()=>{
+   try{
+    const sheet=document.createElement('canvas');sheet.width=image.naturalWidth;sheet.height=image.naturalHeight;
+    const ctx=sheet.getContext('2d');ctx.drawImage(image,0,0);
+    const w=sheet.width,h=sheet.height,data=ctx.getImageData(0,0,w,h).data;
+    const parts=[];
+    for(let i=0;i<16;i++){
+     const col=i%4,row=Math.floor(i/4),x0=Math.floor(col*w/4),x1=Math.floor((col+1)*w/4),y0=Math.floor(row*h/4),y1=Math.floor((row+1)*h/4);
+     const cw=x1-x0,ch=y1-y0,seen=new Uint8Array(cw*ch),stack=new Int32Array(cw*ch);
+     let best=0,box=null;
+     for(let yy=0;yy<ch;yy++)for(let xx=0;xx<cw;xx++){
+      const k=yy*cw+xx;if(seen[k]||data[((yy+y0)*w+xx+x0)*4+3]<=96)continue;
+      let n=1,count=0,minX=xx,maxX=xx,minY=yy,maxY=yy;stack[0]=k;seen[k]=1;
+      while(n){const j=stack[--n],px=j%cw,py=Math.floor(j/cw);count++;minX=Math.min(minX,px);maxX=Math.max(maxX,px);minY=Math.min(minY,py);maxY=Math.max(maxY,py);
+       for(const [nx,ny] of [[px-1,py],[px+1,py],[px,py-1],[px,py+1]]){if(nx<0||ny<0||nx>=cw||ny>=ch)continue;const q=ny*cw+nx;if(seen[q]||data[((ny+y0)*w+nx+x0)*4+3]<=96)continue;seen[q]=1;stack[n++]=q}
+      }
+      if(count>best){best=count;box=[x0+minX,y0+minY,maxX-minX+1,maxY-minY+1]}
+     }
+     if(!box||box[2]<10||box[3]<10)throw new Error('sprite vazio');
+     parts.push(box);
+    }
+    // Both generated atlases include two front thighs joined at the waist.
+    {const [x,y,w,h]=parts[14];parts[14]=[x+Math.floor(w/2),y,Math.ceil(w/2),h];parts[16]=[x,y,Math.ceil(w/2),h]}
+    shinobiAtlases[model]={image,parts};cardioThumbs.clear();renderLibrary();queueFrame();
+   }catch(err){console.warn('Ritmo: usando o desenho alternativo',err)}
+  };
+  image.src='demos/shinobi'+(model==='woman'?'female':'male')+'.webp';
+ }
+ loadShinobiAtlas('woman');loadShinobiAtlas('man');
  // Diary additions. The original keys and workout records are retained.
 const mealNames=['Café da manhã','Lanche da manhã','Almoço','Lanche da tarde','Jantar','Ceia'];
 const foods=[{name:'Arroz branco cozido',protein:2.5,qty:100},{name:'Feijão carioca cozido',protein:4.8,qty:100},{name:'Peito de frango grelhado',protein:32,qty:120},{name:'Arroz integral cozido',protein:2.6,qty:100},{name:'Ovo cozido',qty:1,unit:'unidade'},{name:'Maçã',qty:1,unit:'unidade'},{name:'Mamão',qty:150},{name:'Manga',qty:100},{name:'Laranja',qty:1,unit:'unidade'},{name:'Goma de tapioca hidratada',qty:30},{name:'Queijo minas frescal',qty:50},{name:'Sardinha',qty:100},{name:'Aveia',qty:30},{name:'Pão',qty:1,unit:'unidade'},{name:'Iogurte',qty:170},{name:'Leite',qty:200,unit:'mL'},{name:'Salada',qty:100},{name:'Carne',qty:100},{name:'Batata',qty:100},{name:'Batata-doce cozida',qty:150},{name:'Mamão papaia',qty:100},{name:'Maçã Fuji',qty:100},{name:'Iogurte natural',qty:170},{name:'Pão integral de forma',qty:50},{name:'Sardinha em conserva em óleo',qty:80},{name:'Tomate',qty:100},{name:'Cenoura ralada',qty:50}];
@@ -968,7 +1040,7 @@ function renderNutrition(){renderNutritionHome();$('foodDate').value=diaryDate;l
 function nutritionSave(message){const ok=save();renderNutrition();say(ok?message:'Não foi possível salvar; exporte o backup.')}
 function addWater(ml,date=diaryDate,kind='Água'){if(!Number.isFinite(ml)||ml<=0||ml>2000)return;state.water.push({id:uid(),date,ml,kind,created:Date.now()});nutritionSave('+'+volume(ml)+' registrado')}
 function drinkModal(){modal('Hidratação','<h2>Registrar bebida</h2><form class="stack" id="drinkForm"><label>Tipo<select id="drinkKind"><option>Água</option><option>Água com gás</option><option>Chá</option><option>Café</option><option>Leite</option><option>Outra bebida sem álcool</option></select></label><label>Volume em mL<input required type="number" min="1" max="2000" value="300" id="drinkMl"></label><button class="btn full" type="submit">Salvar bebida</button></form>');const clearDrink=rememberForm('drinkForm',diaryDate+'|drink');$('drinkForm').onsubmit=e=>{e.preventDefault();clearDrink();let ml=Number($('drinkMl').value),k=$('drinkKind').value;close();addWater(ml,diaryDate,k)}}
-function profileModal(onlyWater=false){let p=state.profile;modal('Seu perfil','<h2>'+(onlyWater?'Meta de hidratação':'Editar perfil')+'</h2><form id="profileForm" class="stack">'+(onlyWater?'':'<label>Nome<input id="nameField" type="text" required maxlength="80" value="'+esc(p.name||'')+'"></label><label>Sexo (opcional)<select id="sexField">'+['Masculino','Feminino','Outro','Prefiro não informar'].map(v=>'<option '+(v===(p.sex||'Prefiro não informar')?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label><div class="inputrow"><label>Idade (anos)<input id="ageField" type="number" required min="18" max="110" value="'+p.age+'"></label><label>Altura (cm)<input id="heightField" type="number" required min="100" max="230" value="'+p.height+'"></label></div><label>Peso (kg)<input id="weightField" type="number" required min="30" max="300" step=".1" value="'+p.weight+'"></label>')+'<label>Referência de líquidos (mL/dia)<input id="goalField" required type="number" min="500" max="4000" step="50" value="'+p.waterGoal+'"></label><p class="footertext">2.500 mL é um ponto de partida editável, não uma necessidade calculada pelo peso. Atividade, calor, suor, alimentação e condições de saúde mudam as necessidades. Não tente atingir a meta à força.</p><button class="btn full" type="submit">Salvar alterações</button></form>');$('profileForm').onsubmit=e=>{e.preventDefault();if(!onlyWater){p.name=$('nameField').value.trim();p.sex=$('sexField').value;p.age=Number($('ageField').value);p.height=Number($('heightField').value);p.weight=Number($('weightField').value)}p.waterGoal=Number($('goalField').value);close();nutritionSave('Perfil atualizado')}}
+function profileModal(onlyWater=false){let p=state.profile;modal('Seu perfil','<h2>'+(onlyWater?'Meta de hidratação':'Editar perfil')+'</h2><form id="profileForm" class="stack">'+(onlyWater?'':'<label>Nome<input id="nameField" type="text" required maxlength="80" value="'+esc(p.name||'')+'"></label><label>Sexo (opcional)<select id="sexField">'+['Masculino','Feminino','Outro','Prefiro não informar'].map(v=>'<option '+(v===(p.sex||'Prefiro não informar')?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label><div class="inputrow"><label>Idade (anos)<input id="ageField" type="number" required min="18" max="110" value="'+p.age+'"></label><label>Altura (cm)<input id="heightField" type="number" required min="100" max="230" value="'+p.height+'"></label></div><label>Peso (kg)<input id="weightField" type="number" required min="30" max="300" step=".1" value="'+p.weight+'"></label>')+'<label>Referência de líquidos (mL/dia)<input id="goalField" required type="number" min="500" max="4000" step="50" value="'+p.waterGoal+'"></label><p class="footertext">2.500 mL é um ponto de partida editável, não uma necessidade calculada pelo peso. Atividade, calor, suor, alimentação e condições de saúde mudam as necessidades. Não tente atingir a meta à força.</p><button class="btn full" type="submit">Salvar alterações</button></form>');$('profileForm').onsubmit=e=>{e.preventDefault();if(!onlyWater){p.name=$('nameField').value.trim();p.sex=$('sexField').value;p.age=Number($('ageField').value);p.height=Number($('heightField').value);p.weight=Number($('weightField').value)}p.waterGoal=Number($('goalField').value);close();renderLibrary();nutritionSave('Perfil atualizado')}}
 function rememberForm(form,key,afterRestore){const f=$(form),fields=[...f.querySelectorAll('input[id],select[id],textarea[id]')];let previous=state.formDrafts[key];if(previous&&typeof previous==='object'){fields.forEach(el=>{if(typeof previous[el.id]==='string')el.value=previous[el.id]});if(afterRestore)afterRestore()}function stash(){if(!f.isConnected)return;state.formDrafts[key]=Object.fromEntries(fields.map(el=>[el.id,el.value]));save()}f.addEventListener('input',stash);f.addEventListener('change',stash);$('modalContent').querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',stash));return ()=>{delete state.formDrafts[key]}}
 function guessMeal(){let h=new Date().getHours();return h<10?mealNames[0]:h<12?mealNames[1]:h<15?mealNames[2]:h<18?mealNames[3]:h<22?mealNames[4]:mealNames[5]}
 function foodModal(meal=guessMeal(),item=null){modal('Diário alimentar','<h2>'+(item?'Editar alimento':'Adicionar alimento')+'</h2><p class="muted">Registre a quantidade que consumiu.</p><div class="quickfoods" style="margin:12px 0">'+foods.map((x,i)=>'<button data-preset="'+i+'">'+esc(x.name)+'</button>').join('')+'</div><form class="stack" id="foodForm"><label>Refeição<select id="mealField">'+mealNames.map(m=>'<option '+(m===meal?'selected':'')+'>'+m+'</option>').join('')+'</select></label><label>Alimento<input id="foodName" type="text" maxlength="100" required placeholder="Ex.: arroz, frango, fruta" value="'+esc(item?.name||'')+'"></label><div class="inputrow"><label>Quantidade<input id="foodQty" type="number" min=".01" max="5000" step=".01" required value="'+(item?.qty||'')+'" placeholder="100"></label><label>Unidade<select id="foodUnit">'+['g','mL','unidade','porção','colher','fatia','xícara'].map(u=>'<option '+(item?.unit===u?'selected':'')+'>'+u+'</option>').join('')+'</select></label></div><label>Proteína na porção (g, opcional)<input id="foodProt" type="number" min="0" max="500" step=".1" value="'+(item?.protein??'')+'" placeholder="Deixe vazio se não souber"></label><small id="proteinHint">Informe pelo rótulo caso saiba, ou escolha um alimento de referência.</small><details class="nutri-accordion" id="foodMacroDetails"><summary>Mais nutrientes (opcionais)</summary><div class="inputrow"><label>Carboidratos (g)<input id="foodCarbs" type="number" min="0" max="5000" step="0.1" value="'+(item?.carbs??'')+'"></label><label>Gorduras (g)<input id="foodFat" type="number" min="0" max="5000" step="0.1" value="'+(item?.fat??'')+'"></label></div><div class="inputrow"><label>Fibras (g)<input id="foodFiber" type="number" min="0" max="5000" step="0.1" value="'+(item?.fiber??'')+'"></label><label>Energia (kcal)<input id="foodKcal" type="number" min="0" max="30000" step="1" value="'+(item?.kcal??'')+'"></label></div><p class="nutri-subtle">Valores da porção consumida. Deixe vazio quando não souber. Ao mudar a quantidade de um alimento manual, revise os valores.</p></details><label>Observação (opcional)<input id="foodNote" type="text" maxlength="150" value="'+esc(item?.note||'')+'" placeholder="Ex.: com azeite"></label><button class="btn full" type="submit">'+(item?'Salvar alterações':'Salvar alimento')+'</button></form>');let preset=null,partial=!!item?.macroPartial;const fieldIds={protein:'foodProt',carbs:'foodCarbs',fat:'foodFat',fiber:'foodFiber',kcal:'foodKcal'};function estimate(){if(!preset)return;const n=referenceEstimate(preset.name,Number($('foodQty').value),$('foodUnit').value);Object.entries(fieldIds).forEach(([key,id])=>$(id).value=n&&n[key]!=null?(key==='kcal'?Math.round(n[key]):n[key].toFixed(1)):'');partial=false;$('proteinHint').textContent=n?'Estimativa de referência para '+num(Number($('foodQty').value),2)+' '+$('foodUnit').value+'. Ovo: ~50 g comestíveis por unidade; goma: rótulo de exemplo. Confira a marca e o preparo.':'Sem estimativa automática para esta unidade.'} $('modalContent').querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{preset=foods[Number(b.dataset.preset)];$('foodName').value=preset.name;$('foodQty').value=preset.qty;$('foodUnit').value=preset.unit||'g';estimate()});$('foodQty').oninput=estimate;$('foodUnit').onchange=estimate;$('foodName').oninput=()=>{preset=null;partial=false;Object.values(fieldIds).forEach(id=>$(id).value='');$('proteinHint').textContent='Informe os nutrientes pelo rótulo caso saiba.'};Object.values(fieldIds).forEach(id=>$(id).oninput=()=>preset=null);const clearFood=rememberForm('foodForm',diaryDate+'|food|'+(item?.id||meal),()=>{const candidate=foods.find(x=>x.name===$('foodName').value),n=candidate&&referenceEstimate(candidate.name,Number($('foodQty').value),$('foodUnit').value);if(n&&Object.entries(fieldIds).every(([key,id])=>$(id).value!==''&&Math.abs(Number($(id).value)-n[key])<=(key==='kcal'?.51:.051)))preset=candidate});$('foodForm').onsubmit=e=>{e.preventDefault();let name=$('foodName').value.trim();if(!name)return;clearFood();let raw=$('foodProt').value;const f={id:item?.id||uid(),date:diaryDate,meal:$('mealField').value,name,qty:Number($('foodQty').value),unit:$('foodUnit').value,protein:raw===''?null:Number(raw),carbs:readMacro('foodCarbs'),fat:readMacro('foodFat'),fiber:readMacro('foodFiber'),kcal:readMacro('foodKcal'),macroPartial:partial,recipeId:item?.name===name?item?.recipeId||null:null,note:$('foodNote').value.trim(),created:item?.created||Date.now()};state.food=state.food.filter(x=>x.id!==f.id);state.food.push(f);close();nutritionSave(item?'Alimento atualizado':'Alimento registrado')}}

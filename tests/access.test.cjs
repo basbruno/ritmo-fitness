@@ -23,7 +23,7 @@ function harness({legacy=null,config={},fake=null,realCore=false}={}){
  const store=o=>({getItem:k=>o[k]??null,setItem:(k,v)=>o[k]=String(v),removeItem:k=>delete o[k]});
  const context={document,location:{origin:'https://basbruno.github.io',pathname:'/ritmo-fitness/',hash:'',reload(){},replace(){}},localStorage:store(local),sessionStorage:store(session),URL,URLSearchParams,Blob,Date:TestDate,atob,console,matchMedia:()=>({matches:false}),requestAnimationFrame:()=>1,cancelAnimationFrame(){},setInterval:fn=>{intervals.set(++tickId,fn);return tickId},clearInterval:id=>intervals.delete(id),setTimeout:()=>1,clearTimeout(){},confirm:()=>true,devicePixelRatio:1,navigator:{geolocation:{watchPosition:(ok,fail)=>{gpsCallback=ok;gpsFailure=fail;return 0},clearWatch:()=>{gpsCallback=null;gpsFailure=null}}},DeviceMotionEvent:function(){},scrollTo(){},addEventListener:(name,fn)=>(windowEvents[name]??=[]).push(fn),removeEventListener:(name,fn)=>{windowEvents[name]=(windowEvents[name]||[]).filter(f=>f!==fn)},RITMO_CONFIG:config,supabase:fake?{createClient:()=>fake}:null};
  context.window=context;vm.createContext(context);vm.runInContext(activity,context);
- if(realCore){const instrumented=core.replace(/\n};\s*$/, "\nwindow.__ritmoTest={exercises,plans,modality,strengthRecord,draw,showExercise,startPlan,openSessionExercise,finishSession,nav,showRecord,createFreeWorkout,loadRun,runActive,coach:RitmoCoach,read:()=>state,setFilter:value=>{filter=value;renderLibrary()},setHistory:value=>{histFilter=value;renderHistory()}};\n};");vm.runInContext(instrumented,context);const original=context.bootRitmo;context.bootRitmo=c=>{booted.push(c);const old=c.save;c.save=state=>{saves.push(JSON.parse(JSON.stringify(state)));return old(state)};original(c)}}
+ if(realCore){const instrumented=core.replace(/\n};\s*$/, "\nwindow.__ritmoTest={exercises,plans,modality,strengthRecord,draw,profileModel,showExercise,startPlan,openSessionExercise,finishSession,nav,showRecord,createFreeWorkout,loadRun,runActive,coach:RitmoCoach,read:()=>state,setFilter:value=>{filter=value;renderLibrary()},setHistory:value=>{histFilter=value;renderHistory()}};\n};");vm.runInContext(instrumented,context);const original=context.bootRitmo;context.bootRitmo=c=>{booted.push(c);const old=c.save;c.save=state=>{saves.push(JSON.parse(JSON.stringify(state)));return old(state)};original(c)}}
  else context.bootRitmo=c=>{booted.push(c)};
  vm.runInContext(auth,context);
  return {context,nodes,local,session,saves,booted,get:id=>nodes.get(id),exec:s=>vm.runInContext(s,context),advance:ms=>{clock+=ms;[...intervals.values()].forEach(fn=>fn())},gps:(lat,lon,accuracy=4)=>gpsCallback?.({coords:{latitude:lat,longitude:lon,accuracy},timestamp:clock}),gpsError:code=>gpsFailure?.({code}),gpsOn:()=>!!gpsCallback,motion:(z)=>{for(const fn of windowEvents.devicemotion||[])fn({accelerationIncludingGravity:{x:0,y:0,z}})},motionOn:()=>!!windowEvents.devicemotion?.length,documentEvent:name=>(events[name]||[]).forEach(fn=>fn({target:{closest:()=>null}}))};
@@ -39,9 +39,13 @@ const legacy={records:[],profile:p,habits:{},food:[],water:[]};
  // New workout categories have stable IDs, matching poses and compatible record formats.
  const app=local.context.__ritmoTest;
  assert.ok(app,'test instrumentation');
+ assert.equal(app.profileModel(),'man');
+ app.read().profile.sex='Feminino';app.showExercise('runkick');assert.match(local.get('modalContent').innerHTML,/data-default-view="woman"/);assert.match(local.get('modalContent').innerHTML,/Demonstração Shinobi feminina/);
+ app.read().profile.sex='Masculino';app.showExercise('runkick');assert.match(local.get('modalContent').innerHTML,/data-default-view="man"/);
  const ids=app.exercises.map(e=>e.id);
  assert.equal(app.exercises.length,72);
  assert.equal(new Set(ids).size,72);
+ for(const file of ['shinobifemale.webp','shinobimale.webp']){const asset=fs.readFileSync(path.join(__dirname,'..','demos',file));assert.ok(asset.length>10000);assert.equal(asset.toString('ascii',0,4),'RIFF');assert.equal(asset.toString('ascii',8,12),'WEBP')}
  assert.equal(new Set(app.exercises.map(e=>e.anim)).size,72);
  assert.equal(local.get('libraryCount').textContent,'72 de 72 exercícios');
  local.get('exerciseSearch').handlers.input({target:{value:'rotacao toracica'}});
@@ -78,7 +82,9 @@ const legacy={records:[],profile:p,habits:{},food:[],water:[]};
   app.showExercise(id);assert.match(local.get('modalContent').innerHTML,new RegExp('data-exercise-media="'+id+'"'));
   const clip={push:'incline',floorpush:'push',slowpush:'push'}[id]||id;
   const media=local.get('modalContent').innerHTML;
-  assert.match(media,/<canvas [^>]*aria-label="Demonstração feminina/);
+  assert.match(media,/<canvas [^>]*aria-label="Demonstração Shinobi masculina/);
+  assert.match(media,/data-default-view="man"/);
+  assert.match(media,/data-view="man"/);
   for(const control of ['data-view="woman"','data-toggle-demo','data-speed=".5"','data-speed="1"'])assert.ok(media.includes(control),id+' '+control);
   if(ex.cardio){assert.doesNotMatch(media,/<video|data-view="video"/);assert.equal(ex.unit,'seg');assert.ok(['baixo','moderado'].includes(ex.impact));}
   else {assert.match(media,/data-view="video"/);assert.ok(media.includes('src="demos/'+clip+'.mp4"')&&media.includes('poster="demos/'+clip+'.jpg"'),id);

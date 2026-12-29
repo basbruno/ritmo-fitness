@@ -3,7 +3,7 @@ import {dirname,join,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const here=dirname(fileURLToPath(import.meta.url)),root=resolve(here,'..'),out=resolve(process.argv[2]);
 mkdirSync(join(out,'demos'),{recursive:true});
-const demos=readdirSync(join(root,'demos')).filter(n=>/^[a-z]+\.(jpg|mp4)$/.test(n));
+const demos=readdirSync(join(root,'demos')).filter(n=>/^[a-z]+\.(jpg|mp4|webp)$/.test(n));
 for(const file of demos)copyFileSync(join(root,'demos',file),join(out,'demos',file));
 const read=name=>readFileSync(join(root,name),'utf8');
 const write=(name,content)=>writeFileSync(join(out,name),content);

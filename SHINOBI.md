@@ -39,3 +39,9 @@ A tela inicial usa a ilustração original. Flexão no chão e flexão lenta com
 - Coach com objetivo e preferência de impacto, preservando a seleção por tempo e check-in de recuperação. A opção redução de gordura combina cardio e força, sem prometer resultados com base no suor.
 - Mantidos corrida, passos, registros, autenticação e formato persistido. A assinatura definitiva e as mudanças adicionais de sincronização permanecem em espera. Faça backup antes de desinstalar.
 - Android versionCode 10. Testes incluem catálogo, trajetórias das demonstrações, filtros, planos e preferências do Coach.
+
+# Ritmo 2.1.1 · Personagens por perfil
+- Modelos originais masculino e feminino, em 2D com recortes texturizados de aparência humana e movimentos articulados. Os dois modelos compartilham as 72 trajetórias de exercício e funcionam offline.
+- A demonstração padrão e a capa do catálogo seguem o sexo cadastrado (Feminino: personagem feminina; Masculino: personagem masculina). Outros/sem informação usam o modelo masculino inicial, com seleção manual na ficha. A escolha manual vale para a ficha aberta, sem interferir em outras contas.
+- Os 49 vídeos originais continuam disponíveis nos 50 exercícios existentes. As animações texturizadas são 2D, não novas filmagens nem movimentos capturados de uma pessoa.
+- Versão Android 2.1.1, versionCode 11. Mantidos os IDs de exercícios, registros, corrida e configuração de sincronização/assinatura anterior.
