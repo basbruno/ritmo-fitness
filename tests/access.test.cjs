@@ -40,20 +40,20 @@ const legacy={records:[],profile:p,habits:{},food:[],water:[]};
  const app=local.context.__ritmoTest;
  assert.ok(app,'test instrumentation');
  const ids=app.exercises.map(e=>e.id);
- assert.equal(app.exercises.length,50);
- assert.equal(new Set(ids).size,50);
- assert.equal(new Set(app.exercises.map(e=>e.anim)).size,50);
- assert.equal(local.get('libraryCount').textContent,'50 de 50 exercícios');
+ assert.equal(app.exercises.length,72);
+ assert.equal(new Set(ids).size,72);
+ assert.equal(new Set(app.exercises.map(e=>e.anim)).size,72);
+ assert.equal(local.get('libraryCount').textContent,'72 de 72 exercícios');
  local.get('exerciseSearch').handlers.input({target:{value:'rotacao toracica'}});
  assert.equal((local.get('library').innerHTML.match(/data-ex=/g)||[]).length,1);
  local.get('exerciseSearch').handlers.input({target:{value:''}});
- for(const [id,category,count] of [['D','Workout',5],['E','Mobilidade',4],['F','Saúde pélvica',4],['G','Força',5],['H','Hipertrofia',6]]){
+ for(const [id,category,count] of [['D','Workout',5],['E','Mobilidade',4],['F','Saúde pélvica',4],['G','Força',5],['H','Hipertrofia',6],['I','Cardio',6],['J','Cardio',6],['K','Cardio',7],['L','Cardio',7],['M','Cardio',5]]){
   assert.equal(app.plans[id].category,category);assert.equal(app.plans[id].ids.length,count);
   assert.ok(app.plans[id].ids.every(id=>app.exercises.some(e=>e.id===id)));
   assert.match(local.get('trainCards').innerHTML,new RegExp('data-plan="'+id+'"'));
  }
  assert.ok(!app.plans.F.ids.includes('pelvicfloor'));
- for(const [category,count] of [['Workout',6],['Mobilidade',6],['Saúde pélvica',3]]){
+ for(const [category,count] of [['Cardio',22],['Workout',6],['Mobilidade',6],['Saúde pélvica',3]]){
   app.setFilter(category);assert.equal((local.get('library').innerHTML.match(/data-ex=/g)||[]).length,count);
   assert.equal(local.get('libraryNote').hidden,false);
  }
@@ -79,19 +79,21 @@ const legacy={records:[],profile:p,habits:{},food:[],water:[]};
   const clip={push:'incline',floorpush:'push',slowpush:'push'}[id]||id;
   const media=local.get('modalContent').innerHTML;
   assert.match(media,/<canvas [^>]*aria-label="Demonstração feminina/);
-  for(const control of ['data-view="woman"','data-view="video"','data-toggle-demo','data-speed=".5"','data-speed="1"'])assert.ok(media.includes(control),id+' '+control);
-  assert.ok(media.includes('src="demos/'+clip+'.mp4"')&&media.includes('poster="demos/'+clip+'.jpg"'),id);
+  for(const control of ['data-view="woman"','data-toggle-demo','data-speed=".5"','data-speed="1"'])assert.ok(media.includes(control),id+' '+control);
+  if(ex.cardio){assert.doesNotMatch(media,/<video|data-view="video"/);assert.equal(ex.unit,'seg');assert.ok(['baixo','moderado'].includes(ex.impact));}
+  else {assert.match(media,/data-view="video"/);assert.ok(media.includes('src="demos/'+clip+'.mp4"')&&media.includes('poster="demos/'+clip+'.jpg"'),id);
   for(const ext of ['mp4','jpg']){
    const bytes=fs.readFileSync(path.join(__dirname,'..','demos',clip+'.'+ext));
    assert.ok(bytes.length>1000,clip);
    if(ext==='mp4')assert.equal(bytes.toString('ascii',4,8),'ftyp');
    else assert.equal(bytes.readUInt16BE(0),0xffd8);
   }
+  }
   assert.doesNotMatch(local.get('library').innerHTML,/<canvas/);
   app.startPlan('single:'+id);app.openSessionExercise(0);
   assert.match(local.get('modalContent').innerHTML,new RegExp('data-exercise-media="'+id+'"'));
   assert.match(local.get('modalContent').innerHTML,/data-view="woman"/);
-  if(clip)assert.ok(local.get('modalContent').innerHTML.includes('src="demos/'+clip+'.mp4"'));
+  if(!ex.cardio)assert.ok(local.get('modalContent').innerHTML.includes('src="demos/'+clip+'.mp4"'));
   assert.match(local.get('nextExercise').innerHTML,/Como foi o esforço/);
   if(ex.unit.startsWith('seg'))assert.match(local.get('modalContent').innerHTML,/seriesClock/);
   if(id==='pelvicfloor'){assert.match(local.get('modalContent').innerHTML,/max="4"/);assert.match(local.get('modalContent').innerHTML,/max="1"/)}
@@ -117,9 +119,17 @@ const legacy={records:[],profile:p,habits:{},food:[],water:[]};
  assert.equal(JSON.parse(local.local['ritmo-fit-v1']).records.length,2);
  app.nav('train');app.startPlan('D');assert.equal(app.read().draft.items.length,5);local.get('discardSession').click();
  const past=[1,2,3].map(i=>({...mobility,date:'2026-12-'+(25-i)}));
+ const baseCheck={symptoms:'none',sleep:'good',minutes:20,variation:0,goal:'fatloss',impact:'low'};
+ const low=app.coach.build({records:[],date:'2026-12-25',check:baseCheck,energy:'Bem',exercises:app.exercises});
+ assert.equal(low.category,'Cardio');assert.equal(low.kind,'train');assert.equal(low.items[0].id,'recoverstep');assert.ok(low.items.every(x=>app.exercises.find(e=>e.id===x.id).impact==='baixo'));
+ assert.equal(low.items.length,new Set(low.items.map(x=>x.id)).size);
+ const dyn=app.coach.build({records:[],date:'2026-12-25',check:{...baseCheck,impact:'dynamic',goal:'conditioning'},energy:'Bem',exercises:app.exercises});assert.ok(dyn.items.some(x=>app.exercises.find(e=>e.id===x.id).impact==='moderado'));
+ const regular=app.coach.build({records:[],date:'2026-12-25',check:{...baseCheck,impact:'dynamic'},energy:'Regular',exercises:app.exercises});assert.ok(regular.items.every(x=>app.exercises.find(e=>e.id===x.id).impact==='baixo'&&x.sets===1));
+ assert.equal(app.coach.build({records:[],date:'2026-12-25',check:{...baseCheck,symptoms:'yes'},energy:'Bem',exercises:app.exercises}).kind,'blocked');
+ assert.equal(app.strengthRecord({type:'strength',plan:'I'}),false);assert.equal(app.modality({type:'strength',plan:'coach',category:'Cardio'}),'Cardio');
  const result=app.coach.build({records:past,date:'2026-12-25',check:{symptoms:'none',sleep:'good',minutes:20,variation:0},energy:'Bem',exercises:app.exercises});
  assert.equal(result.kind,'train','mobility must not use up strength session allowance');
- console.log('PASS: 50 exercises, workout/health/mobility/strength/hypertrophy categories, 50 animation paths at multiple frames, details and sessions, timed series controls, history, and recovery logic.');
+ console.log('PASS: 72 exercises, workout/health/mobility/strength/hypertrophy categories, 72 animation paths at multiple frames, details and sessions, timed series controls, history, and recovery logic.');
  // Strength and free workout dose, optional load and history.
  app.nav('train');app.startPlan('G');assert.equal(app.read().draft.items[0].reps,6);assert.equal(app.read().draft.items[0].restSeconds,120);
  app.openSessionExercise(2);assert.match(local.get('modalContent').innerHTML,/Carga total da mochila/);

@@ -65,12 +65,25 @@ const exercises=[
 {"id":"openbook","name":"Rotação torácica livro aberto","cat":"Mobilidade","muscle":"Coluna torácica · ombros","sets":1,"reps":6,"unit":"reps por lado","anim":"openbook","level":"Iniciante","equipment":"Tapete","desc":"Deite de lado com os joelhos flexionados e juntos.","steps":["Estenda os braços à frente, mãos juntas.","Abra o braço superior e acompanhe com o olhar de forma confortável.","Retorne sem deixar os joelhos se separarem; troque de lado."],"easy":"Abra menos e use uma almofada sob os joelhos."},
 {"id":"anklemobility","name":"Mobilidade de tornozelo na parede","cat":"Mobilidade","muscle":"Tornozelo · panturrilha","sets":1,"reps":8,"unit":"reps por lado","anim":"anklemobility","level":"Iniciante","equipment":"Parede","desc":"Posicione um pé perto da parede e use-a como apoio.","steps":["Mantenha o calcanhar de frente apoiado e leve o joelho em direção à parede.","Deixe o joelho acompanhar a direção do pé, sem forçar dor.","Retorne e repita com o outro pé."],"easy":"Aproxime o pé da parede e faça um movimento menor."}
 ];
+exercises.push(...[{"id":"runkick","name":"Corrida no lugar + chutes frontais","cat":"Cardio","muscle":"Pernas · abdômen · cardio","sets":1,"reps":25,"unit":"seg","anim":"runkick","desc":"Alterne pequenos passos de corrida com chutes baixos e controlados.","steps":["Faça quatro passos leves no lugar, com cotovelos flexionados.","Eleve um joelho e estenda a perna à frente sem travar o joelho.","Recolha o pé, retome os passos e chute com a outra perna."],"easy":"Troque os passos de corrida por marcha e faça chutes abaixo da cintura.","equipment":"Nenhum","level":"Intermediário","impact":"moderado","cardio":true},{"id":"marchkick","name":"Marcha com chutes à frente","cat":"Cardio","muscle":"Pernas · equilíbrio · cardio","sets":1,"reps":30,"unit":"seg","anim":"marchkick","desc":"Chutes alternados com apoio de pelo menos um pé.","steps":["Marche em um espaço livre e permaneça ereto.","Eleve um joelho e faça um chute baixo e lento.","Volte com o pé ao chão e alterne o lado."],"easy":"Use apoio firme e reduza a altura do chute.","equipment":"Nenhum","level":"Iniciante","impact":"baixo","cardio":true},{"id":"jogplace","name":"Corrida estacionária","cat":"Cardio","muscle":"Cardio · pernas","sets":1,"reps":25,"unit":"seg","anim":"jogplace","desc":"Corrida no lugar com passadas curtas.","steps":["Mantenha os pés sob os quadris.","Eleve os calcanhares alternadamente, com aterrissagem suave.","Balance os braços e mantenha um ritmo que você controla."],"easy":"Faça marcha rápida sem saltar.","equipment":"Nenhum","level":"Intermediário","impact":"moderado","cardio":true},{"id":"highmarch","name":"Marcha com joelhos elevados","cat":"Cardio","muscle":"Core · quadril · cardio","sets":1,"reps":30,"unit":"seg","anim":"highmarch","desc":"Marcha alternada com elevação confortável dos joelhos.","steps":["Fique ereto com o abdômen firme.","Eleve um joelho enquanto o outro pé permanece apoiado.","Alterne os lados sem inclinar excessivamente o tronco."],"easy":"Eleve os joelhos menos e faça devagar.","equipment":"Nenhum","level":"Iniciante","impact":"baixo","cardio":true},{"id":"highknees","name":"Corrida com joelhos elevados","cat":"Cardio","muscle":"Core · quadril · cardio","sets":1,"reps":20,"unit":"seg","anim":"highknees","desc":"Passos rápidos com joelhos elevados de forma confortável.","steps":["Comece com corrida leve no lugar.","Eleve o joelho alternado conforme sua mobilidade.","Aterrisse suavemente e reduza o ritmo se perder o controle."],"easy":"Faça marcha com joelhos elevados.","equipment":"Nenhum","level":"Intermediário","impact":"moderado","cardio":true},{"id":"heelmarch","name":"Calcanhares em direção aos glúteos sem salto","cat":"Cardio","muscle":"Posteriores · cardio","sets":1,"reps":30,"unit":"seg","anim":"heelmarch","desc":"Flexão alternada dos joelhos, sem tirar os dois pés do solo.","steps":["Mantenha o tronco ereto e os joelhos próximos.","Dobre um joelho levando o calcanhar para trás.","Apoie o pé e repita do outro lado."],"easy":"Dobre menos o joelho e use apoio.","equipment":"Nenhum","level":"Iniciante","impact":"baixo","cardio":true},{"id":"heelrun","name":"Corrida com calcanhares atrás","cat":"Cardio","muscle":"Posteriores · cardio","sets":1,"reps":20,"unit":"seg","anim":"heelrun","desc":"Corrida leve com flexão alternada de joelhos.","steps":["Comece com passos curtos no lugar.","Leve os calcanhares para trás sem forçar contato com os glúteos.","Aterrisse macio e mantenha os joelhos alinhados."],"easy":"Faça a versão de marcha sem salto.","equipment":"Nenhum","level":"Intermediário","impact":"moderado","cardio":true},{"id":"jackjump","name":"Polichinelo com salto baixo","cat":"Cardio","muscle":"Cardio · ombros · pernas","sets":1,"reps":20,"unit":"seg","anim":"jackjump","desc":"Abra e feche pernas e braços em saltos baixos.","steps":["Comece com os pés próximos e joelhos relaxados.","Salte pouco, afaste os pés e eleve os braços.","Retorne com amortecimento e repita."],"easy":"Faça polichinelo sem salto, um pé de cada vez.","equipment":"Nenhum","level":"Intermediário","impact":"moderado","cardio":true},{"id":"lateralreach","name":"Passo lateral com alcance","cat":"Cardio","muscle":"Cardio · ombros · quadril","sets":1,"reps":30,"unit":"seg","anim":"lateralreach","desc":"Passos de um lado ao outro com alcance dos braços.","steps":["Dê um passo lateral curto.","Alcance para cima com o braço do mesmo lado.","Volte ao centro e alterne o lado."],"easy":"Dê passos menores e alcance até a altura do ombro.","equipment":"Nenhum","level":"Iniciante","impact":"baixo","cardio":true},{"id":"skaterstep","name":"Patinador sem salto","cat":"Cardio","muscle":"Glúteos · pernas · cardio","sets":1,"reps":30,"unit":"seg","anim":"skaterstep","desc":"Desloque o peso lateralmente, tocando um pé atrás.","steps":["Dê um passo confortável para um lado.","Toque o outro pé atrás sem cruzar demais.","Retorne e alterne, com joelho de apoio alinhado."],"easy":"Faça apenas o toque lateral atrás com apoio.","equipment":"Nenhum","level":"Iniciante","impact":"baixo","cardio":true},{"id":"skaterhop","name":"Patinador com salto curto","cat":"Cardio","muscle":"Glúteos · equilíbrio · cardio","sets":1,"reps":20,"unit":"seg","anim":"skaterhop","desc":"Deslocamentos laterais curtos com aterrissagem controlada.","steps":["Flexione levemente os joelhos.","Faça um salto lateral pequeno, aterrissando em um pé com o outro próximo.","Alterne somente quando estiver equilibrado."],"easy":"Use o patinador sem salto.","equipment":"Nenhum","level":"Intermediário","impact":"moderado","cardio":true},{"id":"shadowjab","name":"Boxe no ar · jab e direto","cat":"Cardio","muscle":"Ombros · core · cardio","sets":1,"reps":30,"unit":"seg","anim":"shadowjab","desc":"Soco alternado no ar sem equipamento.","steps":["Mantenha os pés afastados e as mãos à frente do peito.","Estenda um braço sem travar o cotovelo, girando o tronco suavemente.","Recolha a mão e alterne com o outro braço."],"easy":"Faça sentado ou com amplitude menor.","equipment":"Nenhum","level":"Iniciante","impact":"baixo","cardio":true},{"id":"shadowupper","name":"Boxe no ar · uppercut","cat":"Cardio","muscle":"Braços · core · cardio","sets":1,"reps":30,"unit":"seg","anim":"shadowupper","desc":"Golpes ascendentes alternados, sem impacto externo.","steps":["Flexione os joelhos levemente e mantenha as mãos na guarda.","Eleve um punho em arco curto, com cotovelo flexionado.","Recolha e alterne os braços."],"easy":"Mantenha os pés firmes e reduza o arco.","equipment":"Nenhum","level":"Iniciante","impact":"baixo","cardio":true},{"id":"squatpunch","name":"Agachamento com soco alternado","cat":"Cardio","muscle":"Pernas · glúteos · braços","sets":1,"reps":25,"unit":"seg","anim":"squatpunch","desc":"Combine agachamento confortável e um soco no ar ao subir.","steps":["Afaste os pés na largura confortável.","Desça pouco, levando os quadris para trás.","Suba e estenda um braço; alterne na próxima repetição."],"easy":"Faça meio agachamento e soco curto.","equipment":"Nenhum","level":"Iniciante","impact":"baixo","cardio":true},{"id":"squatreach","name":"Agachamento com alcance acima","cat":"Cardio","muscle":"Pernas · ombros · cardio","sets":1,"reps":25,"unit":"seg","anim":"squatreach","desc":"Agache e alcance acima ao retornar, sem salto.","steps":["Afaste os pés e mantenha joelhos alinhados.","Dobre quadris e joelhos em amplitude confortável.","Suba e alcance os braços para cima sem arquear a lombar."],"easy":"Alcance à frente ou até os ombros.","equipment":"Nenhum","level":"Iniciante","impact":"baixo","cardio":true},{"id":"kneepunch","name":"Joelho alternado com soco cruzado","cat":"Cardio","muscle":"Core · quadril · braços","sets":1,"reps":30,"unit":"seg","anim":"kneepunch","desc":"Eleve o joelho e estenda o braço oposto no ar.","steps":["Fique ereto, com mãos perto do peito.","Eleve um joelho e faça um soco curto com o braço oposto.","Volte ao chão e alterne o lado."],"easy":"Reduza a elevação e faça o soco bem leve.","equipment":"Nenhum","level":"Iniciante","impact":"baixo","cardio":true},{"id":"stepforward","name":"Passos à frente e para trás","cat":"Cardio","muscle":"Cardio · pernas · coordenação","sets":1,"reps":30,"unit":"seg","anim":"stepforward","desc":"Pequenos passos à frente e retorno ao ponto inicial.","steps":["Mantenha espaço livre à frente e atrás.","Dê um passo curto à frente e junte os pés.","Volte ao ponto inicial e alterne o pé que inicia."],"easy":"Faça apenas toque à frente, mantendo o pé de apoio.","equipment":"Nenhum","level":"Iniciante","impact":"baixo","cardio":true},{"id":"floorclimb","name":"Escalador no chão sem salto","cat":"Cardio","muscle":"Core · ombros · quadril","sets":1,"reps":20,"unit":"seg","anim":"floorclimb","desc":"Prancha alta com avanço alternado de um joelho.","steps":["Apoie mãos sob ombros em uma superfície firme.","Aproxime um joelho do tronco sem elevar muito o quadril.","Retorne o pé à posição inicial e alterne lentamente."],"easy":"Faça escalador na parede para reduzir a carga.","equipment":"Nenhum","level":"Intermediário","impact":"baixo","cardio":true},{"id":"wallclimb","name":"Escalador na parede","cat":"Cardio","muscle":"Core · quadril · cardio","sets":1,"reps":30,"unit":"seg","anim":"wallclimb","desc":"Elevação alternada de joelhos com apoio firme na parede.","steps":["Apoie as mãos na parede à altura do peito.","Incline o corpo suavemente, com um pé firme no chão.","Eleve um joelho, volte ao chão e alterne."],"easy":"Fique mais perto da parede e eleve menos.","equipment":"Parede firme","level":"Iniciante","impact":"baixo","cardio":true},{"id":"shufflestep","name":"Deslocamento lateral rápido sem salto","cat":"Cardio","muscle":"Cardio · pernas · coordenação","sets":1,"reps":30,"unit":"seg","anim":"shufflestep","desc":"Dois passos curtos de lado com retorno, sem cruzar os pés.","steps":["Flexione levemente os joelhos.","Dê dois passos curtos de lado, mantendo controle.","Volte para o outro lado sem saltar."],"easy":"Dê um passo de cada vez em ritmo lento.","equipment":"Nenhum","level":"Iniciante","impact":"baixo","cardio":true},{"id":"squatknee","name":"Agachamento com elevação de joelho","cat":"Cardio","muscle":"Glúteos · core · pernas","sets":1,"reps":25,"unit":"seg","anim":"squatknee","desc":"Agache de forma confortável e eleve um joelho ao subir.","steps":["Inicie com pés afastados e joelhos relaxados.","Faça um agachamento curto.","Suba e eleve um joelho; apoie e alterne na repetição seguinte."],"easy":"Faça meio agachamento e toque o pé à frente.","equipment":"Nenhum","level":"Iniciante","impact":"baixo","cardio":true},{"id":"recoverstep","name":"Marcha de recuperação com respiração","cat":"Cardio","muscle":"Cardio leve · coordenação","sets":1,"reps":45,"unit":"seg","anim":"recoverstep","desc":"Passos suaves para aquecer ou desacelerar entre movimentos.","steps":["Marche devagar, com passos curtos.","Solte os ombros e respire normalmente.","Diminua o ritmo gradualmente conforme se sentir confortável."],"easy":"Fique parado e recupere a respiração naturalmente.","equipment":"Nenhum","level":"Iniciante","impact":"baixo","cardio":true}]);
 const plans={A:{name:'Superiores',desc:'Peito, costas e braços',time:'20–25 min',image:'row',ids:['push','row','curl','angel','plank']},B:{name:'Pernas + core',desc:'Força e estabilidade',time:'20–25 min',image:'squat',ids:['squat','lunge','bridge','calf','plank']},C:{name:'Corpo completo',desc:'Treino combinado',time:'25–30 min',image:'lunge',ids:['push','row','squat','bridge','plank']},
  D:{name:'Workout funcional',desc:'Cardio de baixo impacto e força',time:'15–20 min',image:'deadbug',ids:['march','squat','push','deadbug','bridge'],category:'Workout'},
  E:{name:'Mobilidade e recuperação',desc:'Coluna, quadril e pernas',time:'5–8 min',image:'childpose',ids:['catcow','childpose','hipflexor','butterfly'],category:'Mobilidade'},
  F:{name:'Bem-estar pélvico',desc:'Mobilidade, respiração e controle',time:'5–8 min',image:'pelvictilt',ids:['diaphragm','pelvictilt','bridge','butterfly'],category:'Saúde pélvica',dose:{bridge:{sets:1,reps:8}}},
  G:{name:'Força bruta',desc:'Corpo inteiro · controle e pausas maiores',time:'20–30 min',image:'pausesquat',category:'Força',ids:['pausesquat','push','bagrow','baghinge','fullplank'],dose:{pausesquat:{sets:2,reps:6},push:{sets:2,reps:6},bagrow:{sets:2,reps:6},baghinge:{sets:2,reps:6},fullplank:{sets:2,reps:15}}},
  H:{name:'Hipertrofia livre',desc:'Estímulo muscular com peso corporal ou mochila',time:'25–35 min',image:'bagsquat',category:'Hipertrofia',ids:['bagsquat','push','bagrow','bridge','curl','calf'],dose:{bagsquat:{sets:2,reps:10},push:{sets:2,reps:8},bagrow:{sets:2,reps:10},bridge:{sets:2,reps:12},curl:{sets:2,reps:10},calf:{sets:2,reps:12}}}};
+// Cardio programmes use self-paced timed stations with warm-up and recovery.
+const cardioPlans={
+ I:{name:'Cardio em casa sem saltos',desc:'Baixo impacto · corpo todo',time:'8–12 min',image:'marchkick',ids:['recoverstep','marchkick','lateralreach','shadowjab','squatreach','heelmarch'],category:'Cardio'},
+ J:{name:'Corrida com chutes e boxe',desc:'Passos curtos, chutes baixos e socos no ar',time:'10–15 min',image:'runkick',ids:['recoverstep','runkick','shadowjab','heelmarch','kneepunch','marchkick'],category:'Cardio'},
+ K:{name:'Cardio dinâmico',desc:'Saltos opcionais · para quem já tem familiaridade',time:'12–18 min',image:'jackjump',ids:['recoverstep','jogplace','jackjump','skaterhop','shadowupper','highknees','heelrun'],category:'Cardio'},
+ L:{name:'Cardio + pernas e abdômen',desc:'Movimento e força com peso corporal · sem saltos',time:'12–18 min',image:'squatpunch',ids:['recoverstep','squatpunch','highmarch','wallclimb','squatknee','floorclimb','skaterstep'],category:'Cardio'},
+ M:{name:'Cardio leve para começar',desc:'Passos simples, sem salto e sem equipamento',time:'6–10 min',image:'stepforward',ids:['recoverstep','stepforward','shufflestep','heelmarch','lateralreach'],category:'Cardio'}
+};
+for(const p of Object.values(cardioPlans)){
+ p.dose=Object.fromEntries(p.ids.map(id=>{const e=exercises.find(x=>x.id===id);return [id,{sets:id==='recoverstep'||p===cardioPlans.M?1:2,reps:e.reps,restSeconds:id==='recoverstep'?45:60}]}));
+}
+Object.assign(plans,cardioPlans);
 const freeModes={'free:strength':'Força','free:hypertrophy':'Hipertrofia'};
 const strengthEligible=['kneepush', 'pressbag', 'latraise', 'frontraise', 'tricep', 'reversefly', 'goodmorning', 'reverselunge', 'sidelunge', 'wallsit', 'seatedcalf', 'bridgemarch', 'hipabduct', 'clamshell', 'sideplank', 'heeltap', 'crunch','wallpush','push','floorpush','slowpush','row','bagrow','curl','angel','squat','pausesquat','bagsquat','chairsquat','lunge','bridge','baghinge','calf','plank','fullplank','birddog','deadbug'];
 const loadIds=new Set(['row','curl','baghinge','bagrow','bagsquat','pressbag','latraise','frontraise','tricep']);
@@ -79,18 +92,20 @@ function workoutItems(ids,category,dose={}){
  return ids.map(id=>{
   const e=exercises.find(x=>x.id===id),strength=category==='Força',hyper=category==='Hipertrofia';
   const target=strength&&!isTimed(e)?Math.min(8,e.reps):hyper&&!isTimed(e)?Math.min(12,Math.max(6,e.reps)):e.reps;
-  return {id,sets:dose[id]?.sets??((strength||hyper)?2:e.sets),reps:dose[id]?.reps??target,done:0,...(strength||hyper?{restSeconds:strength?120:90}:{}),...(loadIds.has(id)?{loadKg:null}:{})}
+  return {id,sets:dose[id]?.sets??((strength||hyper)?2:e.sets),reps:dose[id]?.reps??target,done:0,...(strength||hyper?{restSeconds:strength?120:90}:e.cardio?{restSeconds:dose[id]?.restSeconds||60}:{}),...(loadIds.has(id)?{loadKg:null}:{})}
  });
 }
 
 function modality(r){
  if(r.type==='run')return 'Corrida';
+ if(r.category==='Cardio'||r.category==='Mobilidade')return r.category;
  if(planCategory(r.plan))return planCategory(r.plan);
- if(typeof r.plan==='string'&&r.plan.startsWith('single:')){const cat=exercises.find(e=>e.id===r.plan.slice(7))?.cat;if(['Workout','Mobilidade','Saúde pélvica'].includes(cat))return cat}
+ if(typeof r.plan==='string'&&r.plan.startsWith('single:')){const cat=exercises.find(e=>e.id===r.plan.slice(7))?.cat;if(['Cardio','Workout','Mobilidade','Saúde pélvica'].includes(cat))return cat}
  return 'Calistenia';
 }
-const strengthRecord=r=>r.type==='strength'&&!['Mobilidade','Saúde pélvica'].includes(modality(r));
+const strengthRecord=r=>r.type==='strength'&&!['Cardio','Mobilidade','Saúde pélvica'].includes(modality(r));
 const categoryInfo={
+ 'Cardio':'Condicionamento e apoio à redução de gordura. Alterne movimentos e pausas em esforço moderado, em local fresco. O suor não mede a queima de gordura. Se estiver cansado ou com sintomas, pare e recupere-se.',
  'Workout':'Condicionamento, força e estabilidade sem academia. Escolha uma variação confortável.',
  'Força':'Força bruta, com técnica e controle: escolha uma variação que permita completar as repetições sem esforço máximo. Comece com duas séries e 120 s de descanso. Sem teste de carga máxima; priorize movimentos confortáveis.',
  'Hipertrofia':'Hipertrofia livre: peso corporal ou mochila leve, duas séries por exercício para começar e cerca de 90 s de descanso. Evolua gradualmente conforme técnica, recuperação e esforço. Não é necessário treinar até a falha.',
@@ -111,14 +126,14 @@ let filter='Todos',histFilter='Todos',histDate='',exerciseQuery='';
 const normalizeExercise=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 $('exerciseSearch').addEventListener('input',e=>{exerciseQuery=e.target.value;renderLibrary()});
 function renderLibrary(){
- const cats=['Todos','Força','Hipertrofia','Superiores','Pernas','Core','Workout','Mobilidade','Saúde pélvica'];
+ const cats=['Todos','Cardio','Força','Hipertrofia','Superiores','Pernas','Core','Workout','Mobilidade','Saúde pélvica'];
  $('filters').innerHTML=cats.map(c=>'<button data-filter="'+c+'" class="'+(c===filter?'active':'')+'">'+c+'</button>').join('');
  $('libraryNote').hidden=!categoryInfo[filter];$('libraryNote').textContent=categoryInfo[filter]||'';
  const list=exercises.filter(e=>(filter==='Todos'||e.cat===filter||(['Força','Hipertrofia'].includes(filter)&&strengthEligible.includes(e.id)))&&normalizeExercise([e.name,e.muscle,e.cat,e.equipment||''].join(' ')).includes(normalizeExercise(exerciseQuery.trim())));
  $('libraryCount').textContent=list.length+' de '+exercises.length+' exercícios';
- $('library').innerHTML=list.map(e=>'<button class="card exercise" data-ex="'+e.id+'">'+thumbnail(e)+'<div class="info"><h3>'+e.name+'</h3><small>'+e.muscle+'</small><br><span class="tag" style="margin-top:5px">'+(e.level||'Iniciante')+'</span>'+(e.equipment&&e.equipment!=='Nenhum'?' <small>'+e.equipment+'</small>':'')+'</div><b>›</b></button>').join('')||'<p class="routine-note">Nenhum exercício encontrado. Tente outro termo.</p>';
+ $('library').innerHTML=list.map(e=>'<button class="card exercise" data-ex="'+e.id+'">'+thumbnail(e)+'<div class="info"><h3>'+e.name+'</h3><small>'+e.muscle+'</small><br><span class="tag" style="margin-top:5px">'+(e.level||'Iniciante')+'</span>'+(e.cardio?' <small>'+ (e.impact==='baixo'?'Sem salto':'Com impacto')+'</small>':'')+(e.equipment&&e.equipment!=='Nenhum'?' <small>'+e.equipment+'</small>':'')+'</div><b>›</b></button>').join('')||'<p class="routine-note">Nenhum exercício encontrado. Tente outro termo.</p>';
 }
-function renderHistory(){ currentActivityTotals();$('allStats').innerHTML=statHTML(state.records);let start=new Date();start.setDate(start.getDate()-6);let dd=days(start),counts=dd.map(d=>state.records.filter(r=>r.date===dateKey(d)).length),max=Math.max(1,...counts);$('chart').innerHTML=dd.map((d,i)=>'<div class="barcol"><strong>'+counts[i]+'</strong><div class="bar" style="height:'+Math.max(3,counts[i]/max*73)+'px"></div><small>'+d.getDate()+'/'+(d.getMonth()+1)+'</small></div>').join('');$('historyFilters').innerHTML=['Todos','Calistenia','Força','Hipertrofia','Corrida','Workout','Mobilidade','Saúde pélvica'].map(x=>'<button data-hfilter="'+x+'" class="'+(histFilter===x?'active':'')+'">'+x+'</button>').join('');let rs=state.records.filter(r=>(!histDate||r.date===histDate)&&(histFilter==='Todos'||modality(r)===histFilter)).sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created);$('records').innerHTML=rs.length?rs.map(r=>'<div class="card record"><div class="recicon">'+(r.type==='run'?'↗':'✦')+'</div><button style="border:0;background:none;text-align:left;padding:0" class="description" data-record="'+esc(r.id)+'"><b>'+esc(r.name)+'</b><small>'+parseDate(r.date).toLocaleDateString('pt-BR')+' · '+(r.type==='run'?Number(r.km).toLocaleString('pt-BR')+' km · '+fmtTime(r.seconds)+(Activity.count(r.steps)?' · '+r.steps.toLocaleString('pt-BR')+' passos':''):r.exercises.reduce((s,e)=>s+e.done,0)+' séries realizadas')+'</small></button><button class="del" data-delete="'+esc(r.id)+'" aria-label="Excluir registro">✕</button></div>').join(''):'<div class="card empty">Nenhum treino registrado ainda.</div>'}
+function renderHistory(){ currentActivityTotals();$('allStats').innerHTML=statHTML(state.records);let start=new Date();start.setDate(start.getDate()-6);let dd=days(start),counts=dd.map(d=>state.records.filter(r=>r.date===dateKey(d)).length),max=Math.max(1,...counts);$('chart').innerHTML=dd.map((d,i)=>'<div class="barcol"><strong>'+counts[i]+'</strong><div class="bar" style="height:'+Math.max(3,counts[i]/max*73)+'px"></div><small>'+d.getDate()+'/'+(d.getMonth()+1)+'</small></div>').join('');$('historyFilters').innerHTML=['Todos','Calistenia','Força','Hipertrofia','Corrida','Cardio','Workout','Mobilidade','Saúde pélvica'].map(x=>'<button data-hfilter="'+x+'" class="'+(histFilter===x?'active':'')+'">'+x+'</button>').join('');let rs=state.records.filter(r=>(!histDate||r.date===histDate)&&(histFilter==='Todos'||modality(r)===histFilter)).sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created);$('records').innerHTML=rs.length?rs.map(r=>'<div class="card record"><div class="recicon">'+(r.type==='run'?'↗':'✦')+'</div><button style="border:0;background:none;text-align:left;padding:0" class="description" data-record="'+esc(r.id)+'"><b>'+esc(r.name)+'</b><small>'+parseDate(r.date).toLocaleDateString('pt-BR')+' · '+(r.type==='run'?Number(r.km).toLocaleString('pt-BR')+' km · '+fmtTime(r.seconds)+(Activity.count(r.steps)?' · '+r.steps.toLocaleString('pt-BR')+' passos':''):r.exercises.reduce((s,e)=>s+e.done,0)+' séries realizadas')+'</small></button><button class="del" data-delete="'+esc(r.id)+'" aria-label="Excluir registro">✕</button></div>').join(''):'<div class="card empty">Nenhum treino registrado ainda.</div>'}
 $('historyDate').onchange=e=>{histDate=e.target.value;renderHistory();renderDailySummary()};function renderDailySummary(){let el=$('dailySummary');el.hidden=!histDate;if(!histDate)return;const h=state.habits[histDate]||{};el.innerHTML='<h3>'+parseDate(histDate).toLocaleDateString('pt-BR')+'</h3><p style="margin:9px 0">'+foodStats(histDate).count+' alimentos · '+volume(sumWater(histDate))+' em líquidos</p><p style="margin:9px 0">'+decimal(Activity.totals(state.records,state.daySteps,[histDate]).km)+' km registrados · '+(Activity.totals(state.records,state.daySteps,[histDate]).known?Activity.totals(state.records,state.daySteps,[histDate]).steps.toLocaleString('pt-BR')+' passos':'passos não informados')+'</p><div class="stack">'+habits.map(x=>'<label class="habit"><span>'+x[1]+'</span><input type="checkbox" data-historic-habit="'+x[0]+'" '+(h[x[0]]?'checked':'')+'></label>').join('')+'</div><button class="btn ghost full" style="margin-top:12px" id="openDailyFood">Abrir diário deste dia</button>';$('openDailyFood').onclick=()=>{diaryDate=histDate;nav('nutrition')}}
 document.addEventListener('change',e=>{if(e.target.dataset.historicHabit&&histDate){state.habits[histDate]={...(state.habits[histDate]||{}),[e.target.dataset.historicHabit]:e.target.checked};save();renderHome()}});
 function nav(page){if(page!=='run'&&runActive())pauseRun('Pausado ao mudar de tela.');document.querySelectorAll('.page').forEach(x=>x.hidden=x.id!==page);document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.nav===page));window.scrollTo(0,0);if(page==='train')renderDraftList();if(page==='history'){renderHistory();renderDailySummary()}if(page==='home'){renderHome();renderNutritionHome()}if(page==='nutrition')renderNutrition();if(page==='run')currentActivityTotals()}
@@ -129,11 +144,21 @@ function clipPath(id){
  const names={push:'incline',floorpush:'push',slowpush:'push'};
  return 'demos/'+(names[id]||id)
 }
-function thumbnail(e){return '<img class="comic-thumb" loading="lazy" decoding="async" alt="" src="'+clipPath(e.id)+'.jpg">'}
+const cardioThumbs=new Map();
+function thumbnail(e){
+ if(e.cardio){
+  if(!cardioThumbs.has(e.id))try{
+    const c=document.createElement('canvas');c.dataset.anim=e.id;draw(c,640,{width:160,height:105});
+    if(typeof c.toDataURL==='function')cardioThumbs.set(e.id,c.toDataURL('image/jpeg',.8));
+  }catch{}
+  const src=cardioThumbs.get(e.id);
+  return src?'<img class="comic-thumb" alt="" src="'+src+'">':'<span class="comic-thumb cardio-placeholder" aria-hidden="true">▶</span>';
+ }
+ return '<img class="comic-thumb" loading="lazy" decoding="async" alt="" src="'+clipPath(e.id)+'.jpg">'}
 function demo(e){
  const src=clipPath(e.id);
  const cue=e.id==='pelvicfloor'?'A imagem mostra a postura. O movimento interno não é visível. Siga as orientações abaixo.':e.id==='diaphragm'?'Respire no seu ritmo. O ciclo do vídeo é ilustrativo.':e.unit.includes('lado')?'Repita dos dois lados.':'';
- return '<section class="exercise-media" data-exercise-media="'+e.id+'"><div class="anim-options" style="display:flex;margin:12px 0"><button type="button" data-view="woman">Feminina · 2D</button><button type="button" data-view="video">Vídeo original</button></div><canvas width="640" height="420" class="comic demo" style="aspect-ratio:320/210;height:auto" role="img" aria-label="Demonstração feminina de '+esc(e.name)+'"></canvas><video class="comic" poster="'+src+'.jpg" src="'+src+'.mp4" playsinline muted loop controls preload="metadata" aria-label="'+e.name+'"></video><div class="anim-options" style="display:flex;flex-wrap:wrap"><button type="button" data-toggle-demo>Iniciar</button>'+(e.id==='slowpush'?'<button type="button" data-speed=".36">Descida lenta</button>':'')+'<button type="button" data-speed=".5">0,5×</button><button type="button" data-speed="1">1×</button></div>'+(cue?'<small>'+cue+'</small>':'')+'</section>'
+ return '<section class="exercise-media" data-exercise-media="'+e.id+'"><div class="anim-options" style="display:flex;margin:12px 0"><button type="button" data-view="woman">Feminina · 2D</button>'+(e.cardio?'':'<button type="button" data-view="video">Vídeo original</button>')+'</div><canvas width="640" height="420" class="comic demo" style="aspect-ratio:320/210;height:auto" role="img" aria-label="Demonstração feminina de '+esc(e.name)+'"></canvas>'+(e.cardio?'':'<video class="comic" poster="'+src+'.jpg" src="'+src+'.mp4" playsinline muted loop controls preload="metadata" aria-label="'+e.name+'"></video>')+'<div class="anim-options" style="display:flex;flex-wrap:wrap"><button type="button" data-toggle-demo>Iniciar</button>'+(e.id==='slowpush'?'<button type="button" data-speed=".36">Descida lenta</button>':'')+'<button type="button" data-speed=".5">0,5×</button><button type="button" data-speed="1">1×</button></div>'+(cue?'<small>'+cue+'</small>':'')+'</section>'
 }
 let preferredView='woman',disposeDemo=null;
 try{if(localStorage.getItem('ritmo.demo.view')==='video')preferredView='video'}catch{}
@@ -144,13 +169,13 @@ function mountClip(){
  const id=root.dataset.exerciseMedia,video=root.querySelector('video'),canvas=root.querySelector('canvas');
  const toggle=root.querySelector('[data-toggle-demo]'),slow=root.querySelector('[data-speed=".36"]');
  const speeds=root.querySelectorAll('[data-speed]'),views=root.querySelectorAll('[data-view]');
- let speed=1,playing=!reduced;
+ let speed=1,playing=!reduced,view=video?preferredView:'woman';
  canvas.dataset.anim=id;
  canvas.elapsed=0;
- const isWoman=()=>preferredView==='woman';
+ const isWoman=()=>view==='woman';
  function rate(n){
   speed=n;
-  video.defaultPlaybackRate=video.playbackRate=n;
+  if(video)video.defaultPlaybackRate=video.playbackRate=n;
   speeds.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.speed===n)));
  }
  function refresh(){
@@ -158,14 +183,15 @@ function mountClip(){
   canvas.running=isWoman()&&playing;
   canvas.last=null;
   if(isWoman())queueFrame();
-  else if(playing)video.play().catch(()=>{});
+  else if(playing&&video)video.play().catch(()=>{});
  }
- function select(view){
-  preferredView=view;
-  video.pause();
+ function select(next){
+  view=video?next:'woman';
+  if(video)preferredView=view;
+  video?.pause();
   canvas.style.display=isWoman()?'block':'none';
   canvas.style.maxHeight='none';
-  video.style.display=isWoman()?'none':'block';
+  if(video)video.style.display=isWoman()?'none':'block';
   toggle.hidden=!isWoman();
   if(slow)slow.hidden=isWoman();
   views.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
@@ -174,7 +200,7 @@ function mountClip(){
   refresh();
  }
  views.forEach(b=>b.onclick=()=>{
-  if(b.dataset.view===preferredView)return;
+  if(b.dataset.view===view)return;
   select(b.dataset.view);
   try{localStorage.setItem('ritmo.demo.view',preferredView)}catch{}
  });
@@ -182,9 +208,9 @@ function mountClip(){
  toggle.onclick=()=>{playing=!playing;refresh()};
  const observer=window.ResizeObserver?new ResizeObserver(()=>queueFrame()):null;
  observer?.observe(canvas);
- disposeDemo=()=>{observer?.disconnect();video.pause();canvas.running=false};
- video.muted=true;
- select(preferredView);
+ disposeDemo=()=>{observer?.disconnect();video?.pause();canvas.running=false};
+ if(video)video.muted=true;
+ select(view);
  function advance(t){
   if(canvas.running&&canvas.last!=null)canvas.elapsed+=Math.min(100,t-canvas.last)*speed;
   canvas.last=t;
@@ -192,7 +218,7 @@ function mountClip(){
  }
  canvas.advance=advance;
 }
-function explain(e){return (e.equipment?'<p><span class="tag">'+e.equipment+'</span> <span class="tag">'+e.level+'</span></p>':'')+'<p>'+e.desc+'</p><ol class="steps">'+e.steps.map(s=>'<li>'+s+'</li>').join('')+'</ol><div class="notice"><b>Adaptação:</b> '+e.easy+'</div>'}
+function explain(e){return (e.cardio?'<p class="routine-note">'+(e.impact==='baixo'?'Sem salto':'Impacto moderado · experimente a adaptação se necessário')+' · movimente-se com controle; descanse se necessário.</p>':'')+(e.equipment?'<p><span class="tag">'+e.equipment+'</span> <span class="tag">'+e.level+'</span></p>':'')+'<p>'+e.desc+'</p><ol class="steps">'+e.steps.map(s=>'<li>'+s+'</li>').join('')+'</ol><div class="notice"><b>Adaptação:</b> '+e.easy+'</div>'}
 function showExercise(id){let e=exercises.find(x=>x.id===id);modal(e.cat,'<h2>'+e.name+'</h2>'+demo(e)+explain(e)+'<button class="btn full" style="margin-top:14px" data-single="'+id+'">Registrar este exercício</button>')}
 let trainingDate=today;$('trainDate').value=today;$('trainDate').onchange=e=>{if(e.target.value){trainingDate=e.target.value;renderDraftList()}};function renderDraftList(){const list=Object.values(state.drafts).filter(d=>d&&d.date===trainingDate);$('draftList').innerHTML=list.map(d=>'<button class="btn ghost full" data-resume="'+esc(d.date+'|'+d.plan)+'">Continuar '+esc(d.name)+' · '+d.items.reduce((n,x)=>n+x.done,0)+' séries</button>').join('')}
 function startPlan(id){let chosen=$('train').hidden?today:trainingDate;let existing=state.drafts[chosen+'|'+id];if(existing){state.draft=existing;save();return openSession()}if(coachSettings(chosen).symptoms==='yes'){say('Não inicie exercício com sintomas informados. Procure avaliação e recupere-se.');return}if(id==='single:pelvicfloor'&&!confirm('Contrações pélvicas são opcionais. Um profissional indicou este exercício para você? Se houver dor ou tensão pélvica, faça apenas relaxamento e procure avaliação.'))return;let p=id.startsWith('single:')?{name:exercises.find(x=>x.id===id.slice(7)).name,ids:[id.slice(7)]}:plans[id];state.draft={plan:id,name:p.name,date:chosen,started:Date.now(),items:workoutItems(p.ids,p.category,p.dose||{})};save();openSession();renderHome();renderDraftList()}
@@ -212,7 +238,7 @@ function createFreeWorkout(mode,ids,chosen){
  save();openSession();renderHome();renderDraftList();return true;
 }
 $('freeWorkout').onclick=showFreeWorkout;
-function openSession(){stopSeriesTimer();let d=state.draft;if(!d)return;let complete=d.items.reduce((s,x)=>s+x.done,0),total=d.items.reduce((s,x)=>s+x.sets,0);modal('Treino em andamento','<h2>'+esc(d.name)+'</h2>'+(categoryInfo[planCategory(d.plan)]?'<p class="routine-note">'+esc(categoryInfo[planCategory(d.plan)])+'</p>':'')+'<div class="row"><small>'+complete+' de '+total+' séries</small><b>'+Math.round(complete/total*100)+'%</b></div><div class="progress" style="margin:10px 0 15px"><i style="width:'+complete/total*100+'%"></i></div><div class="stack sessionlist">'+d.items.map((x,i)=>{let e=exercises.find(y=>y.id===x.id);return '<button class="exercise '+(x.done===x.sets?'done':'')+'" data-session="'+i+'"><div class="info"><b>'+e.name+'</b><small style="display:block">'+x.sets+' × '+x.reps+' '+e.unit+' · '+x.done+' concluídas'+(Number.isFinite(x.loadKg)?' · '+x.loadKg+' kg':'')+(validRpe(x.rpe)?' · esforço '+x.rpe+'/10':'')+'</small></div><b>'+(x.done===x.sets?'✓':'›')+'</b></button>'}).join('')+'</div><label style="margin-top:14px">Data do treino<input type="date" id="sessionDate" value="'+d.date+'"></label><button class="btn full" id="finishSession" style="margin-top:15px" '+(complete?'':'disabled')+'>Salvar treino realizado</button><button class="btn ghost full" id="discardSession" style="margin-top:9px">Descartar sessão</button>');$('sessionDate').onchange=e=>{if(e.target.value){let old=d.date+'|'+d.plan,next=e.target.value+'|'+d.plan;if(next!==old&&state.drafts[next]){e.target.value=d.date;say('Já existe um rascunho deste treino nessa data.');return}delete state.drafts[old];d.date=e.target.value;save();renderDraftList()}};$('finishSession').onclick=finishSession;$('discardSession').onclick=()=>{if(confirm('Descartar este treino não salvo?')){delete state.drafts[d.date+'|'+d.plan];state.draft=null;save();close();renderHome();renderDraftList()}}}
+function openSession(){stopSeriesTimer();let d=state.draft;if(!d)return;let complete=d.items.reduce((s,x)=>s+x.done,0),total=d.items.reduce((s,x)=>s+x.sets,0);modal('Treino em andamento','<h2>'+esc(d.name)+'</h2>'+(categoryInfo[d.category||planCategory(d.plan)]?'<p class="routine-note">'+esc(categoryInfo[d.category||planCategory(d.plan)])+'</p>':'')+'<div class="row"><small>'+complete+' de '+total+' séries</small><b>'+Math.round(complete/total*100)+'%</b></div><div class="progress" style="margin:10px 0 15px"><i style="width:'+complete/total*100+'%"></i></div><div class="stack sessionlist">'+d.items.map((x,i)=>{let e=exercises.find(y=>y.id===x.id);return '<button class="exercise '+(x.done===x.sets?'done':'')+'" data-session="'+i+'"><div class="info"><b>'+e.name+'</b><small style="display:block">'+x.sets+' × '+x.reps+' '+e.unit+' · '+x.done+' concluídas'+(Number.isFinite(x.loadKg)?' · '+x.loadKg+' kg':'')+(validRpe(x.rpe)?' · esforço '+x.rpe+'/10':'')+'</small></div><b>'+(x.done===x.sets?'✓':'›')+'</b></button>'}).join('')+'</div><label style="margin-top:14px">Data do treino<input type="date" id="sessionDate" value="'+d.date+'"></label><button class="btn full" id="finishSession" style="margin-top:15px" '+(complete?'':'disabled')+'>Salvar treino realizado</button><button class="btn ghost full" id="discardSession" style="margin-top:9px">Descartar sessão</button>');$('sessionDate').onchange=e=>{if(e.target.value){let old=d.date+'|'+d.plan,next=e.target.value+'|'+d.plan;if(next!==old&&state.drafts[next]){e.target.value=d.date;say('Já existe um rascunho deste treino nessa data.');return}delete state.drafts[old];d.date=e.target.value;save();renderDraftList()}};$('finishSession').onclick=finishSession;$('discardSession').onclick=()=>{if(confirm('Descartar este treino não salvo?')){delete state.drafts[d.date+'|'+d.plan];state.draft=null;save();close();renderHome();renderDraftList()}}}
 function openSessionExercise(i){stopRest();stopSeriesTimer();let x=state.draft.items[i],e=exercises.find(y=>y.id===x.id);if(e.id==='pelvicfloor'){x.sets=1;x.reps=Math.max(1,Math.min(4,Math.round(x.reps)||1));x.done=Math.min(x.done,1)}modal('Exercício '+(i+1)+' de '+state.draft.items.length,'<div class="row"><h2>'+e.name+'</h2><button class="iconbtn" id="backSession">←</button></div>'+demo(e)+explain(e)+'<div class="inputrow" style="margin:14px 0"><label>Séries planejadas<input id="setQty" type="number" min="1" max="'+(e.id==='pelvicfloor'?1:10)+'" value="'+x.sets+'"></label><label>'+(isTimed(e)?(e.unit.includes('lado')?'Segundos por lado':'Segundos por série'):(e.unit.includes('lado')?'Repetições por lado':'Repetições por série'))+'<input id="repQty" type="number" min="1" max="'+(e.id==='pelvicfloor'?4:300)+'" value="'+x.reps+'"></label></div>'+(loadIds.has(e.id)?loadMarkup(e,x):'')+(isTimed(e)?seriesTimerMarkup(e,x):'')+(e.unit.includes('lado')?'<p class="muted series-note">Uma série inclui os dois lados.</p>':'')+'<h3>Marque as séries feitas</h3><div class="sets" style="margin:10px 0" id="setButtons"></div><div class="row"><small id="setSummary"></small><button class="btn ghost pause" id="restBtn">Descanso 60s</button></div><button class="btn full" style="margin-top:15px" id="nextExercise">'+(i===state.draft.items.length-1?'Voltar ao resumo':'Próximo exercício →')+'</button>');function sets(){ $('setButtons').innerHTML=Array.from({length:x.sets},(_,j)=>'<button class="'+(j<x.done?'on':'')+'" data-set="'+j+'" aria-label="Série '+(j+1)+'" aria-pressed="'+(j<x.done)+'">'+(j<x.done?'✓':j+1)+'</button>').join('');$('setSummary').textContent=x.done+' de '+x.sets+' feitas';save() }sets();$('setButtons').onclick=ev=>{let b=ev.target.closest('[data-set]');if(b){let n=Number(b.dataset.set)+1;x.done=x.done===n?n-1:n;sets()}};$('setQty').onchange=ev=>{x.sets=Math.max(1,Math.min(e.id==='pelvicfloor'?1:10,Math.round(Number(ev.target.value)||1)));x.done=Math.min(x.done,x.sets);ev.target.value=x.sets;sets()};$('repQty').onchange=ev=>{x.reps=Math.max(1,Math.min(e.id==='pelvicfloor'?4:300,Math.round(Number(ev.target.value)||1)));ev.target.value=x.reps;save();if(isTimed(e))mountSeriesTimer(x)};if(isTimed(e))mountSeriesTimer(x);if(loadIds.has(e.id))$('loadKg').onchange=ev=>{const raw=ev.target.value;const n=Number(raw);x.loadKg=raw!==''&&Number.isFinite(n)&&n>=0&&n<=100?Math.round(n*10)/10:null;ev.target.value=x.loadKg??'';save()};$('backSession').onclick=()=>{stopRest();openSession()};$('nextExercise').onclick=()=>{stopRest();i===state.draft.items.length-1?openSession():openSessionExercise(i+1)};$('restBtn').onclick=()=>startRest()}
 function loadMarkup(e,x){
  const last=RitmoCoach.samples(state.records,state.draft.date,e.id).find(r=>Number.isFinite(r.loadKg)&&r.loadKg>=0);
@@ -234,7 +260,7 @@ function mountSeriesTimer(x){
 }
 let restTimer=null;function stopRest(){clearInterval(restTimer);restTimer=null}function startRest(seconds=60){stopRest();let end=Date.now()+Math.max(30,Math.min(180,seconds))*1000;function tick(){let n=Math.max(0,Math.ceil((end-Date.now())/1000)),b=$('restBtn');if(!b){stopRest();return}b.textContent=n?'Descanso '+n+'s':'Descanso concluído ✓';if(!n){stopRest();say('Descanso concluído')}}tick();restTimer=setInterval(tick,250)}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,9)}
-function finishSession(){let d=state.draft;let items=d.items.filter(x=>x.done>0);if(!items.length)return;if(items.length!==d.items.length||items.some(x=>x.done<x.sets)){if(!confirm('Salvar apenas as séries realizadas?'))return}state.records.push({id:uid(),type:'strength',name:d.name,date:d.date,created:Date.now(),plan:d.plan,coach:d.coach===true,exercises:items});delete state.drafts[d.date+'|'+d.plan];state.draft=null;close();persist('Treino salvo!');renderDraftList();nav('history')}
+function finishSession(){let d=state.draft;let items=d.items.filter(x=>x.done>0);if(!items.length)return;if(items.length!==d.items.length||items.some(x=>x.done<x.sets)){if(!confirm('Salvar apenas as séries realizadas?'))return}state.records.push({id:uid(),type:'strength',name:d.name,date:d.date,created:Date.now(),plan:d.plan,coach:d.coach===true,...(d.category?{category:d.category}:{}),exercises:items});delete state.drafts[d.date+'|'+d.plan];state.draft=null;close();persist('Treino salvo!');renderDraftList();nav('history')}
 function fmtTime(s){s=Math.max(0,Math.round(s));let h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=s%60;return (h?h+':':'')+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0')}
 const Activity=window.RitmoActivity;
 const legacyRun=!state.runDays;
@@ -463,8 +489,8 @@ loadRun(runDay);setInterval(runTick,500);
 function showRecord(id){let r=state.records.find(x=>x.id===id);if(!r)return;modal('Registro salvo','<h2>'+esc(r.name)+'</h2><p class="muted">'+parseDate(r.date).toLocaleDateString('pt-BR')+'</p><div class="card stack section">'+(r.type==='run'?'<div class="row"><b>Distância</b><span>'+decimal(r.km,3)+' km · '+(r.distanceSource==='gps'?'GPS':r.distanceSource==='unavailable'?'não medida':'manual')+'</span></div><div class="row"><b>Tempo</b><span>'+fmtTime(r.seconds)+'</span></div><div class="row"><b>Ritmo</b><span>'+(r.km>0?fmtTime(r.seconds/r.km)+'/km':'—')+'</span></div><div class="row"><b>Passos</b><span>'+(Activity.count(r.steps)?r.steps.toLocaleString('pt-BR')+' · '+(r.stepsSource==='native'?'sensor Android':r.stepsSource==='sensor'?'estimados':'manuais'):'Não informados')+'</span></div><div class="row"><b>Esforço</b><span>'+esc(r.effort)+(validRpe(r.rpe)?' · '+r.rpe+'/10':'')+'</span></div>'+'<div id="runRecordVisual"></div>'+(r.splits?.length?'<div id="recordSplits"></div>':''):r.exercises.map(x=>'<div class="row"><b>'+esc(exercises.find(y=>y.id===x.id)?.name||x.id)+'</b><span>'+x.done+' × '+x.reps+' '+(exercises.find(y=>y.id===x.id)?.unit||'')+(Number.isFinite(x.loadKg)?' · '+x.loadKg+' kg':'')+(validRpe(x.rpe)?' · '+x.rpe+'/10':'')+'</span></div>').join(''))+'</div>');if(r.type==='run'){window.RitmoRun?.renderRecord($('runRecordVisual'),r);if(r.splits?.length)renderSplits('recordSplits',r.splits)}}
 document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;let d=b.dataset;if(d.nav)nav(d.nav);else if(d.resume){state.draft=state.drafts[d.resume];if(state.draft){save();openSession()}}else if(d.plan)startPlan(d.plan);else if(d.ex)showExercise(d.ex);else if(d.single)startPlan('single:'+d.single);else if(d.session!==undefined)openSessionExercise(Number(d.session));else if(d.filter){filter=d.filter;renderLibrary()}else if(d.hfilter){histFilter=d.hfilter;renderHistory()}else if(d.record)showRecord(d.record);else if(d.delete&&confirm('Excluir este registro?')){state.records=state.records.filter(r=>r.id!==d.delete);persist('Registro excluído.')}else if(d.day){let ds=state.records.filter(r=>r.date===d.day);let p=schedule[parseDate(d.day).getDay()];modal('Agenda', '<h2>'+parseDate(d.day).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})+'</h2><p>'+ (p==='rest'?'Descanso':p==='run'?'Corrida leve':plans[p].name)+'</p><div class="card section">'+(ds.length?ds.map(r=>'<p>✓ '+esc(r.name)+'</p>').join(''):'<p class="muted">Nenhum registro neste dia.</p>')+'</div>')}});
 document.addEventListener('change',e=>{if(e.target.dataset.habit){state.habits[today]={...(state.habits[today]||{}),[e.target.dataset.habit]:e.target.checked};save();$('habitCount').textContent=habits.filter(x=>state.habits[today][x[0]]).length+'/4'}});
-$('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify({format:'ritmo-v1',runGoals:state.runGoals,records:state.records,habits:state.habits,food:state.food,water:state.water,profile:state.profile,mealPlans:state.mealPlans,checkins:state.checkins,coachDays:state.coachDays,runDays:state.runDays,daySteps:state.daySteps,draft:state.draft,drafts:state.drafts,formDrafts:state.formDrafts},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ritmo-backup-'+today+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let j=JSON.parse(await f.text());if(j.format!=='ritmo-v1'||!Array.isArray(j.records)||j.records.length>10000||!j.records.every(r=>r&&typeof r.id==='string'&&typeof r.name==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(r.date)&&Number.isFinite(r.created)&&(r.type==='run'?Number.isFinite(r.km)&&r.km>=0&&r.km<=200&&Number.isFinite(r.seconds)&&r.seconds>0&&r.seconds<=86400&&typeof r.effort==='string'&&(r.steps==null||Activity.count(r.steps))&&(r.km>0||r.steps>0):r.type==='strength'&&Array.isArray(r.exercises)&&r.exercises.every(x=>exercises.some(e=>e.id===x.id)&&Number.isInteger(x.done)&&x.done>0&&Number.isFinite(x.reps)&&x.reps>0))))throw Error();let by=new Map(state.records.map(r=>[r.id,r]));j.records.forEach(r=>{if(r.type==='run'&&r.route){const route=window.RitmoRun?.cleanRoute(r.route)||[];if(route.length>=2)r.route=route;else delete r.route;}by.set(r.id,r);});if(j.runGoals&&window.RitmoRun)state.runGoals=window.RitmoRun.cleanGoals(j.runGoals);state.records=[...by.values()];if(j.habits&&typeof j.habits==='object'&&!Array.isArray(j.habits))state.habits=Object.fromEntries([...new Set([...Object.keys(state.habits),...Object.keys(j.habits)])].map(k=>[k,{...state.habits[k],...j.habits[k]}]));mergeNutrition(j);state.daySteps={...state.daySteps,...Activity.cleanDaySteps(j.daySteps)};if(runActive())pauseRun();if(j.runDays&&typeof j.runDays==='object')for(const [k,v] of Object.entries(j.runDays)){if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&v&&typeof v==='object'&&Number.isFinite(v.elapsed)&&v.elapsed>=0)state.runDays[k]=Activity.cleanRun(v)}if(j.drafts&&typeof j.drafts==='object')for(const d of Object.values(j.drafts)){if(d&&typeof d.name==='string'&&typeof d.plan==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d.date)&&Array.isArray(d.items)&&d.items.length&&d.items.every(x=>exercises.some(e=>e.id===x.id)&&Number.isInteger(x.sets)&&x.sets>=1&&x.sets<=10&&Number.isFinite(x.reps)&&Number.isInteger(x.done)&&x.done>=0&&x.done<=x.sets))state.drafts[d.date+'|'+d.plan]=d}if(j.formDrafts&&typeof j.formDrafts==='object')state.formDrafts={...j.formDrafts,...state.formDrafts};if(!state.draft&&j.draft&&Array.isArray(j.draft.items)&&j.draft.items.length&&j.draft.items.every(x=>exercises.some(e=>e.id===x.id)&&Number.isInteger(x.sets)&&x.sets>=1&&x.sets<=10&&Number.isFinite(x.reps)&&Number.isInteger(x.done)&&x.done>=0&&x.done<=x.sets))state.draft=j.draft;loadRun(runDay);persist('Backup importado!');renderNutrition()}catch(err){say('Arquivo inválido. Escolha um backup do Ritmo.')}e.target.value=''};
-$('todayLabel').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'short',day:'numeric',month:'short'});$('workouts').innerHTML=['A','B','C'].map(cardPlan).join('')+runCard+['D','G','H','E','F'].map(cardPlan).join('');$('trainCards').innerHTML=$('workouts').innerHTML;renderHome();renderLibrary();renderHistory();
+$('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify({format:'ritmo-v1',runGoals:state.runGoals,records:state.records,habits:state.habits,food:state.food,water:state.water,profile:state.profile,mealPlans:state.mealPlans,checkins:state.checkins,coachDays:state.coachDays,coachPrefs:state.coachPrefs,runDays:state.runDays,daySteps:state.daySteps,draft:state.draft,drafts:state.drafts,formDrafts:state.formDrafts},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ritmo-backup-'+today+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let j=JSON.parse(await f.text());if(j.format!=='ritmo-v1'||!Array.isArray(j.records)||j.records.length>10000||!j.records.every(r=>r&&typeof r.id==='string'&&typeof r.name==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(r.date)&&Number.isFinite(r.created)&&(r.type==='run'?Number.isFinite(r.km)&&r.km>=0&&r.km<=200&&Number.isFinite(r.seconds)&&r.seconds>0&&r.seconds<=86400&&typeof r.effort==='string'&&(r.steps==null||Activity.count(r.steps))&&(r.km>0||r.steps>0):r.type==='strength'&&Array.isArray(r.exercises)&&r.exercises.every(x=>exercises.some(e=>e.id===x.id)&&Number.isInteger(x.done)&&x.done>0&&Number.isFinite(x.reps)&&x.reps>0))))throw Error();let by=new Map(state.records.map(r=>[r.id,r]));j.records.forEach(r=>{if(r.type==='run'&&r.route){const route=window.RitmoRun?.cleanRoute(r.route)||[];if(route.length>=2)r.route=route;else delete r.route;}by.set(r.id,r);});if(j.runGoals&&window.RitmoRun)state.runGoals=window.RitmoRun.cleanGoals(j.runGoals);state.records=[...by.values()];if(j.habits&&typeof j.habits==='object'&&!Array.isArray(j.habits))state.habits=Object.fromEntries([...new Set([...Object.keys(state.habits),...Object.keys(j.habits)])].map(k=>[k,{...state.habits[k],...j.habits[k]}]));mergeNutrition(j);state.daySteps={...state.daySteps,...Activity.cleanDaySteps(j.daySteps)};if(runActive())pauseRun();if(j.runDays&&typeof j.runDays==='object')for(const [k,v] of Object.entries(j.runDays)){if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&v&&typeof v==='object'&&Number.isFinite(v.elapsed)&&v.elapsed>=0)state.runDays[k]=Activity.cleanRun(v)}if(j.drafts&&typeof j.drafts==='object')for(const d of Object.values(j.drafts)){if(d&&typeof d.name==='string'&&typeof d.plan==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d.date)&&Array.isArray(d.items)&&d.items.length&&d.items.every(x=>exercises.some(e=>e.id===x.id)&&Number.isInteger(x.sets)&&x.sets>=1&&x.sets<=10&&Number.isFinite(x.reps)&&Number.isInteger(x.done)&&x.done>=0&&x.done<=x.sets))state.drafts[d.date+'|'+d.plan]=d}if(j.formDrafts&&typeof j.formDrafts==='object')state.formDrafts={...j.formDrafts,...state.formDrafts};if(!state.draft&&j.draft&&Array.isArray(j.draft.items)&&j.draft.items.length&&j.draft.items.every(x=>exercises.some(e=>e.id===x.id)&&Number.isInteger(x.sets)&&x.sets>=1&&x.sets<=10&&Number.isFinite(x.reps)&&Number.isInteger(x.done)&&x.done>=0&&x.done<=x.sets))state.draft=j.draft;loadRun(runDay);persist('Backup importado!');renderNutrition()}catch(err){say('Arquivo inválido. Escolha um backup do Ritmo.')}e.target.value=''};
+$('todayLabel').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'short',day:'numeric',month:'short'});$('workouts').innerHTML=['I','J','M','K','L'].map(cardPlan).join('')+['A','B','C'].map(cardPlan).join('')+runCard+['D','G','H','E','F'].map(cardPlan).join('');$('trainCards').innerHTML=$('workouts').innerHTML;renderHome();renderLibrary();renderHistory();
 // Ilustrações Canvas 2.0: movimento mais fluido, cenário em camadas e renderização eficiente.
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // O relógio de cada demonstração exclui pausas e tempo em segundo plano.
@@ -776,6 +802,112 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
      arms=[-1,1].map(s=>s===-side?{e:[160+s*22*(1-q),83+11*q],h:[160+s*25*(1-q),50+17*q]}:hand(160+s*26,103));
    }
    shadow(160,66);frontRig(hip,sh,head,feet,arms);
+ }else if(['runkick','marchkick','jogplace','highmarch','highknees','heelmarch','heelrun','recoverstep'].includes(a)){
+   // Profile view: hip and knee articulation; alternate the support and moving leg.
+   const combo=a==='runkick',kick=a==='marchkick',run=['runkick','jogplace','highknees','heelrun'].includes(a);
+   const period=a==='recoverstep'?2.6:run?1.02:1.96;
+   const beat=(clock/period)%1,side=beat<.5?0:1,u=(beat*2)%1;
+   const comboCycle=clock%5.4,comboHalf=comboCycle%2.7,comboKick=combo&&comboHalf>=1.2;
+   const comboStep=Math.floor(comboHalf/.4)%2;
+   const q=combo?Math.sin(Math.PI*(comboKick?(comboHalf-1.2)/1.5:(comboHalf%.4)/.4))**2:Math.sin(Math.PI*u)**2;
+   const isKick=kick||comboKick,high=a==='highknees'||a==='highmarch',heel=a==='heelmarch'||a==='heelrun';
+   const active=combo?(comboKick?(comboCycle>=2.7?1:0):(comboStep+(comboCycle>=2.7?1:0))%2):side;
+   const bounce=run&&!comboKick?3*q:0;
+   const hip=[153,105-bounce],sh=[158,59-bounce],head=[165,34-bounce];
+   function moving(){
+     let thigh,shin;
+     if(isKick){thigh=1.26*q;shin=(1.30*q-1.95*Math.sin(Math.PI*q));}
+     else if(heel){thigh=-.16*q;shin=-1.72*q;}
+     else if(high){thigh=1.42*q;shin=-.55*q;}
+     else {thigh=(a==='recoverstep'?.30:.70)*q;shin=-(a==='recoverstep'?.35:1.04)*q;}
+     let k=angle(hip,thigh,39),f=angle(k,shin,39);
+     if(f[1]>181)f[1]=181;
+     return {...ft(f[0],f[1],f[0]+12,f[1]+3),k};
+   }
+   const fixed={...ft(151,181,164,184),k:[151,145-bounce/2]},legs=active===0?[moving(),fixed]:[fixed,moving()];
+   function swing(i){
+     const sign=i===active?-1:1,e=angle(sh,.12+sign*.66*q,24),h=angle(e,1.5+sign*.48*q,23);
+     if(isKick){return {e:add(sh,[6,22]),h:add(sh,[25,4])};}
+     return {e,h};
+   }
+   shadow(155,51);rig(hip,sh,head,legs,[swing(0),swing(1)]);
+ }else if(a==='jackjump'){
+   const cycle=(clock/1.2)%1,open=Math.sin(Math.PI*cycle)**2,lift=7*Math.abs(Math.sin(2*Math.PI*cycle));
+   const hip=[160,105-lift],sh=[160,59-lift],head=[160,34-lift];
+   const legs=[-1,1].map(s=>{const x=160+s*(13+32*open),f=[x,181-lift*.66];return {...ft(...f,x+s*10,f[1]+2),k:[160+s*(11+16*open),143-lift*.7]}});
+   const arms=[-1,1].map(s=>{const o=add(sh,[s*15,1]),r=.12+2.68*open,e=add(o,[s*Math.sin(r)*24,Math.cos(r)*24]);return {e,h:add(e,[s*Math.sin(r)*23,Math.cos(r)*23])}});
+   shadow(160,70);frontRig(hip,sh,head,legs,arms);
+ }else if(['lateralreach','skaterstep','skaterhop','shufflestep'].includes(a)){
+   const period=a==='shufflestep'?2.8:a==='skaterhop'?1.75:2.8;
+   const cycle=(clock/period)%1,side=cycle<.5?-1:1,u=(cycle*2)%1,q=Math.sin(Math.PI*u)**2;
+   const skater=a==='skaterstep'||a==='skaterhop',hop=a==='skaterhop'?7*Math.sin(Math.PI*u):0;
+   const dx=side*(a==='shufflestep'?46:30)*q,drop=(skater?13:4)*q,hip=[160+dx,105+drop-hop],sh=add(hip,[-(skater?side*7*q:0),-44]),head=add(sh,[0,-25]);
+   const legs=[-1,1].map(s=>{
+     const x=160+s*14+(s===side?dx+side*8*q:skater?dx-side*13*q:dx*.66);
+     const y=s!==side&&skater?181-12*q:181-hop;
+     return {...ft(x,y,x+s*11,y+2),k:[hip[0]+s*(11+8*q),144+drop*.5-hop]};
+   });
+   const arms=[-1,1].map(s=>{
+     const o=add(sh,[s*15,1]);
+     if(a==='lateralreach'&&side===s){const r=.2+2.5*q,e=add(o,[s*Math.sin(r)*24,Math.cos(r)*24]);return {e,h:add(e,[s*Math.sin(r)*23,Math.cos(r)*23])};}
+     if(skater)return {e:add(o,[s*14*(1-q),23]),h:add(o,[-side*19*q+s*7,38-20*q])};
+     return {e:add(o,[s*9,23]),h:add(o,[s*17,6+6*q])};
+   });
+   shadow(160+dx,58);frontRig(hip,sh,head,legs,arms);
+ }else if(['shadowjab','shadowupper','squatpunch'].includes(a)){
+   const squat=a==='squatpunch',cycle=(clock/(squat?4.6:2.4))%1,side=cycle<.5?0:1,u=(cycle*2)%1;
+   const dip=squat&&u<.54?Math.sin(Math.PI*u/.54)**2:0;
+   const reach=squat?(u<.54?0:Math.sin(Math.PI*(u-.54)/.46)**2):Math.sin(Math.PI*u)**2;
+   const hip=[154-25*dip,105+20*dip],sh=add(hip,[5+18*dip,-44+4*dip]),head=add(sh,[7,-25]);
+   const feet=[ft(146,181,158,184),ft(160,181,173,184)];
+   const arms=[0,1].map(i=>{
+     const o=i===0?add(sh,[-5,1]):sh;
+     if(i!==side)return {e:add(o,[5,22]),h:add(o,[20,0])};
+     if(a==='shadowupper')return {e:add(o,[8+9*reach,22-13*reach]),h:add(o,[20+3*reach,-22*reach])};
+     return {e:add(o,[5+18*reach,22*(1-reach)]),h:add(o,[20+26*reach,0])};
+   });
+   shadow(155,55);rig(hip,sh,head,feet,arms);
+ }else if(['kneepunch','squatreach','squatknee'].includes(a)){
+   const squat=a==='squatpunch'||a==='squatreach'||a==='squatknee',cycle=(clock/(squat?4:2))%1,side=cycle<.5?-1:1,u=(cycle*2)%1;
+   const dip=squat&&u<.54?Math.sin(Math.PI*u/.54)**2:0;
+   const action=squat?(u<.54?0:Math.sin(Math.PI*(u-.54)/.46)**2):Math.sin(Math.PI*u)**2;
+   const knee=a==='kneepunch'||a==='squatknee',drop=22*dip+(a==='shadowupper'?4*action:0);
+   const hip=[160,105+drop],sh=[160+side*4*action,59+drop],head=[160+side*4*action,34+drop];
+   const legs=[-1,1].map(s=>{
+     const x=160+s*(squat?19:14);
+     if(knee&&s===side)return {...ft(x-s*5*action,181-34*action,x+s*6,183-34*action),k:[x+s*2,144-42*action]};
+     return {...ft(x,181,x+s*10,183),k:[x+s*5*dip,145+drop*.48]};
+   });
+   const arms=[-1,1].map(s=>{
+     const o=add(sh,[s*15,0]);
+     if(a==='squatreach'){const r=.35+2.75*action,e=add(o,[s*Math.sin(r)*24,Math.cos(r)*24]);return {e,h:add(e,[s*Math.sin(r)*23,Math.cos(r)*23])};}
+     if(a==='squatknee')return {e:add(o,[s*8,23]),h:add(o,[s*10,5])};
+     if(s===-side){
+       if(a==='shadowupper')return {e:add(o,[s*(8-3*action),24-9*action]),h:add(o,[s*5,-3-25*action])};
+       return {e:add(o,[s*7*(1-action)-s*12*action,23-15*action]),h:add(o,[s*6*(1-action)-s*32*action,3-2*action])};
+     }
+     return {e:add(o,[s*7,23]),h:add(o,[s*7,1])};
+   });
+   shadow(160,64);frontRig(hip,sh,head,legs,arms);
+ }else if(a==='stepforward'){
+   const cycle=(clock/3.2)%1,u=(cycle*2)%1,side=cycle<.5?0:1,q=Math.sin(Math.PI*u)**2,dx=25*q;
+   const hip=[148+dx*.5,105-2*q],sh=add(hip,[5,-46]),head=add(sh,[6,-25]);
+   const plant={...ft(145+dx*.35,181,158+dx*.35,184),k:[150+dx*.3,144]},move={...ft(148+dx,181-6*q,161+dx,184-6*q),k:[155+dx*.7,143-8*q]};
+   const arms=[0,1].map(i=>{let e=angle(sh,(i===side?-.55:.55)*q,24);return {e,h:angle(e,.7+(i===side?0:1)*q,23)}});
+   shadow(158,53);rig(hip,sh,head,side===0?[move,plant]:[plant,move],arms);
+ }else if(a==='floorclimb'){
+   // Side view: hands planted, alternating knee toward chest with stable trunk.
+   const cycle=(clock/2.5)%1,side=cycle<.5?0:1,q=Math.sin(Math.PI*((cycle*2)%1))**2;
+   const hip=[132,124],sh=[176,117],head=[200,111],plant={...ft(63,179,77,184),k:[100,151]};
+   const k=[102+57*q,151-15*q],f=[63+80*q,179-22*q],moving={...ft(...f,f[0]+12,f[1]+5),k};
+   const arms=[{e:[173,153],h:[182,184]},{e:[181,152],h:[190,184]}];
+   shadow(144,99);rig(hip,sh,head,side===0?[moving,plant]:[plant,moving],arms,{far:[-4,-3]});
+ }else if(a==='wallclimb'){
+   const cycle=(clock/2.2)%1,side=cycle<.5?0:1,q=Math.sin(Math.PI*((cycle*2)%1))**2;
+   const hip=[143,110],sh=[162,68],head=[174,45];
+   g.fillStyle='#c5d0be';g.fillRect(224,12,8,176);
+   const plant={...ft(114,181,128,184),k:[130,146]},k=[128+45*q,145-31*q],f=[114+52*q,181-30*q],moving={...ft(...f,f[0]+12,f[1]+3),k};
+   shadow(141,67);rig(hip,sh,head,side===0?[moving,plant]:[plant,moving],[{e:[192,80],h:[224,62]},{e:[198,78],h:[224,62]}]);
  }else if(a==='openbook'){
    // Overhead view of the side-lying torso; knees stay stacked.
    const hip=[160,116],sh=[160,70],head=[160,45],r=.18+2.85*p;
@@ -1088,6 +1220,33 @@ const RitmoCoach=(()=>{
   const hardRun=days.some(r=>r.type==='run'&&age(r,date)<=1&&(r.effort==='Intenso'||(validRpe(r.rpe)&&r.rpe>=8)));
   const hardStrength=days.filter(r=>r.type==='strength').some(r=>age(r,date)<=1&&r.exercises?.some(x=>validRpe(x.rpe)&&x.rpe>=8));
   if(hardRun||hardStrength)return {kind:'rest',title:'Dê tempo para recuperar',reason:'Seu registro recente indica esforço elevado. Descanse antes de tentar progredir.'};
+  if(['fatloss','conditioning'].includes(check.goal)){
+   const dynamic=check.impact==='dynamic'&&energy==='Bem';
+   const minutes=[10,20,30].includes(check.minutes)?check.minutes:20,variation=Number.isInteger(check.variation)?clamp(check.variation,0,999):0;
+   const groups=[
+    dynamic?['runkick','jogplace','highknees','heelrun']:['marchkick','highmarch','heelmarch'],
+    ['shadowjab','shadowupper','kneepunch'],
+    dynamic?['jackjump','skaterhop','shufflestep']:['lateralreach','skaterstep','stepforward','shufflestep'],
+    ['squatpunch','squatreach','squatknee','wallclimb'],
+    ['stepforward','lateralreach','heelmarch','marchkick'],
+    ['shadowupper','shadowjab','highmarch','wallclimb']
+   ];
+   const count=minutes===10?3:minutes===20?4:6,used=new Set(['recoverstep']);
+   const items=[{id:'recoverstep',sets:1,reps:45,done:0,rpe:null,restSeconds:45,why:'Aquecimento confortável'}];
+   for(let i=0;i<count;i++){
+    const pool=groups[i].filter(id=>!used.has(id)).map(id=>{const e=exercises.find(x=>x.id===id),hs=samples(records,date,id),last=hs[0];return {e,last,score:(last?Math.min(last.age,14):15)-(validRpe(last?.rpe)&&last.rpe>=7?20:0)}}).filter(x=>x.e).sort((a,b)=>b.score-a.score||a.e.id.localeCompare(b.e.id));
+    if(!pool.length)continue;
+    const {e,last}=pool[(variation+i)%pool.length];used.add(e.id);
+    const easy=energy==='Regular'||validRpe(last?.rpe)&&last.rpe>=7;
+    items.push({id:e.id,sets:minutes===10||easy?1:2,reps:easy?Math.min(20,e.reps):e.reps,done:0,rpe:null,restSeconds:easy?90:60,why:easy?'Dose leve pelo esforço ou disposição':e.impact==='baixo'?'Movimento sem salto':'Impacto moderado selecionado'});
+   }
+   return {kind:'train',category:'Cardio',title:check.goal==='fatloss'?'Cardio em casa · reduzir gordura':'Cardio · condicionamento',reason:'Treino intervalado em ritmo confortável, conforme o tempo e impacto escolhidos. Descanse e desacelere no final. A intensidade é guiada pelo esforço, não pelo suor.',items,minutes,focus:'cardio'};
+  }
+  if(check.goal==='mobility'){
+   const minutes=[10,20,30].includes(check.minutes)?check.minutes:20;
+   const ids=['catcow','childpose','hipflexor','butterfly'];
+   return {kind:'train',category:'Mobilidade',title:'Mobilidade e relaxamento',reason:'Amplitude confortável, sem dor nem pressa.',minutes,focus:'mobility',items:ids.map(id=>{let e=exercises.find(x=>x.id===id);return {id,sets:1,reps:e.reps,done:0,rpe:null,restSeconds:60,why:'Controle e mobilidade'}})};
+  }
   if(strength.length>=3)return {kind:'rest',title:'Semana de força concluída',reason:'Você tem três ou mais sessões de força nos últimos sete dias. A recuperação também faz parte do progresso.'};
   const yesterday=strength.find(r=>age(r,date)===1),previousGroups=yesterday?sessionGroups(yesterday):null;
   if(previousGroups?.upper&&previousGroups?.lower)return {kind:'rest',title:'Recupere o corpo completo',reason:'Você trabalhou superiores e pernas ontem. O orientador evita repetir uma sessão completa em dias seguidos.'};
@@ -1144,12 +1303,14 @@ function cleanCoachDays(raw){
  const result={};if(!raw||typeof raw!=='object'||Array.isArray(raw))return result;
  for(const [date,d] of Object.entries(raw).slice(-2000)){
   if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!d||typeof d!=='object')continue;
-  result[date]={sleep:['good','poor'].includes(d.sleep)?d.sleep:'',symptoms:['none','yes'].includes(d.symptoms)?d.symptoms:'',minutes:[10,20,30].includes(d.minutes)?d.minutes:20,variation:Number.isInteger(d.variation)?Math.max(0,Math.min(999,d.variation)):0};
+  result[date]={sleep:['good','poor'].includes(d.sleep)?d.sleep:'',symptoms:['none','yes'].includes(d.symptoms)?d.symptoms:'',minutes:[10,20,30].includes(d.minutes)?d.minutes:20,variation:Number.isInteger(d.variation)?Math.max(0,Math.min(999,d.variation)):0,...(['balanced','fatloss','conditioning','mobility'].includes(d.goal)?{goal:d.goal}:{}),...(['low','dynamic'].includes(d.impact)?{impact:d.impact}:{})};
  }
  return result;
 }
 state.coachDays=cleanCoachDays(state.coachDays);
-const coachSettings=date=>state.coachDays[date]||{sleep:'',symptoms:'',minutes:20,variation:0};
+const cleanCoachPrefs=v=>({goal:['balanced','fatloss','conditioning','mobility'].includes(v?.goal)?v.goal:'balanced',impact:['low','dynamic'].includes(v?.impact)?v.impact:'low'});
+state.coachPrefs=cleanCoachPrefs(state.coachPrefs);
+const coachSettings=date=>({sleep:'',symptoms:'',minutes:20,variation:0,...state.coachPrefs,...state.coachDays[date]});
 function recommendation(date){return RitmoCoach.build({records:state.records,date,check:coachSettings(date),energy:state.checkins[date]?.energy||'',exercises})}
 function coachOption(date,key,options,selected){return '<div class="smart-options">'+options.map(([v,l])=>'<button class="'+(v==='yes'?'risk-option':'')+'" type="button" data-coach-date="'+date+'" data-coach-key="'+key+'" data-coach-value="'+esc(v)+'" aria-pressed="'+(String(v)===String(selected))+'">'+esc(l)+'</button>').join('')+'</div>'}
 function renderAdaptive(date,id){
@@ -1163,14 +1324,14 @@ function renderAdaptive(date,id){
  }else if(showDraft&&plan.kind==='check'){output+='<p style="margin-top:8px">Seu rascunho está preservado. Complete o check-in para retomar.</p>'}
  else if(showDraft){output+='<p style="margin-top:8px">Seu rascunho continua salvo; não é necessário terminá-lo hoje.</p>'}
  output+='</div>';
- el.innerHTML='<div class="smart-head"><div class="smart-symbol" aria-hidden="true">✦</div><div><h2>Coach Ritmo</h2><small>'+parseDate(date).toLocaleDateString('pt-BR',{weekday:'short',day:'numeric',month:'short'})+'</small></div><span class="tag">Local</span></div><div class="smart-controls"><div><span class="smart-label">Disposição</span>'+coachOption(date,'energy',[['Bem','Bem'],['Regular','Regular'],['Cansado','Cansado']],energy)+'</div><div><span class="smart-label">Como dormiu?</span>'+coachOption(date,'sleep',[['good','Bem'],['poor','Mal']],c.sleep)+'</div><div><span class="smart-label">Dor, coceira ou mal-estar agora?</span>'+coachOption(date,'symptoms',[['none','Não'],['yes','Sim']],c.symptoms)+'</div><div><span class="smart-label">Tempo disponível</span>'+coachOption(date,'minutes',[[10,'10 min'],[20,'20 min'],[30,'30 min']],c.minutes)+'</div></div>'+output+'<details class="smart-explain"><summary>Como funciona a inteligência local?</summary><p>O recomendador usa os registros recentes e uma média ponderada de até quatro esforços semelhantes para estimar dificuldade. As regras de descanso e segurança têm prioridade. Só propõe pequena progressão após sessões completas e confortáveis. Sem modelo generativo, Internet ou envio de dados. Não substitui avaliação profissional.</p><p>Referências: <a href="https://www.cdc.gov/physical-activity-basics/measuring/index.html" target="_blank" rel="noopener">CDC — intensidade percebida</a> · <a href="https://www.gov.br/saude/pt-br/composicao/saps/ecv/publicacoes/guia-de-atividade-fisica-para-populacao-brasileira" target="_blank" rel="noopener">Guia brasileiro de atividade física</a>.</p></details>';
+ el.innerHTML='<div class="smart-head"><div class="smart-symbol" aria-hidden="true">✦</div><div><h2>Coach Ritmo</h2><small>'+parseDate(date).toLocaleDateString('pt-BR',{weekday:'short',day:'numeric',month:'short'})+'</small></div><span class="tag">Local</span></div><div class="smart-controls"><div><span class="smart-label">Objetivo do treino</span>'+coachOption(date,'goal',[['balanced','Força + equilíbrio'],['fatloss','Reduzir gordura'],['conditioning','Condicionamento'],['mobility','Mobilidade']],c.goal)+'</div>'+(['fatloss','conditioning'].includes(c.goal)?'<div><span class="smart-label">Preferência de impacto</span>'+coachOption(date,'impact',[['low','Sem saltos'],['dynamic','Com saltos (familiar)']],c.impact)+'</div>':'')+'<div><span class="smart-label">Disposição</span>'+coachOption(date,'energy',[['Bem','Bem'],['Regular','Regular'],['Cansado','Cansado']],energy)+'</div><div><span class="smart-label">Como dormiu?</span>'+coachOption(date,'sleep',[['good','Bem'],['poor','Mal']],c.sleep)+'</div><div><span class="smart-label">Dor, coceira ou mal-estar agora?</span>'+coachOption(date,'symptoms',[['none','Não'],['yes','Sim']],c.symptoms)+'</div><div><span class="smart-label">Tempo disponível</span>'+coachOption(date,'minutes',[[10,'10 min'],[20,'20 min'],[30,'30 min']],c.minutes)+'</div></div>'+output+'<details class="smart-explain"><summary>Como funciona a inteligência local?</summary><p>O recomendador usa os registros recentes e uma média ponderada de até quatro esforços semelhantes para estimar dificuldade. As regras de descanso e segurança têm prioridade. Só propõe pequena progressão após sessões completas e confortáveis. Sem modelo generativo, Internet ou envio de dados. Não substitui avaliação profissional.</p><p>Referências: <a href="https://www.cdc.gov/physical-activity-basics/measuring/index.html" target="_blank" rel="noopener">CDC — intensidade percebida</a> · <a href="https://www.gov.br/saude/pt-br/composicao/saps/ecv/publicacoes/guia-de-atividade-fisica-para-populacao-brasileira" target="_blank" rel="noopener">Guia brasileiro de atividade física</a>.</p></details>';
 }
 function startAdaptive(date){
  const plan=recommendation(date);if(plan.kind!=='train'){say('Revise como você está antes de iniciar.');return}
  const key=date+'|coach';
  if(state.drafts[key]){state.draft=state.drafts[key];save();openSession();return}
  // Preserve fixed plans and all other day-specific drafts.
- state.draft={plan:'coach',name:'Coach · '+plan.title,date,started:Date.now(),coach:true,items:plan.items.map(x=>({...x}))};
+ state.draft={plan:'coach',name:'Coach · '+plan.title,date,started:Date.now(),coach:true,...(plan.category?{category:plan.category}:{}),items:plan.items.map(x=>({...x}))};
  save();openSession();renderHome();renderDraftList();
 }
 function showCoachFood(date,id){
@@ -1207,7 +1368,7 @@ function renderRunCoach(){
 function renderCoachPanels(){renderAdaptive(today,'coachHome');renderAdaptive(trainingDate,'coachTrain');renderCoachProgress();renderRunCoach();showCoachFood(diaryDate,'coachNutrition')}
 function effortSection(x){
  const last=RitmoCoach.samples(state.records,state.draft.date,x.id),ex=exercises.find(y=>y.id===x.id),est=RitmoCoach.predicted(last,x.reps);
- return '<section class="smart-effort"><div class="row"><h3>Como foi o esforço?</h3><button class="iconbtn" id="clearRpe">Limpar</button></div><p class="smart-explain" style="margin:6px 0 9px">Informe após as séries: 1–3 leve, 4–6 moderado, 7–10 difícil a máximo. Não é uma meta para chegar ao máximo.</p><div class="effort-scale" id="rpeButtons">'+Array.from({length:10},(_,i)=>'<button type="button" data-rpe="'+(i+1)+'" aria-pressed="'+(x.rpe===i+1)+'">'+(i+1)+'</button>').join('')+'</div><p class="smart-explain" id="rpeHint"></p>'+(est?'<p class="smart-explain">Histórico semelhante: esforço estimado '+num(est.value)+'/10 ('+est.n+' registro(s)).</p>':'')+'<div style="margin-top:12px"><span class="smart-label">Intervalo entre séries</span><div class="smart-options" id="restOptions">'+[60,90,120].map(t=>'<button type="button" data-rest-seconds="'+t+'" aria-pressed="'+((x.restSeconds||90)===t)+'">'+t+'s</button>').join('')+'</div></div><button class="smart-stop" id="symptomStop">Senti dor, coceira ou mal-estar</button></section>';
+ return '<section class="smart-effort"><div class="row"><h3>Como foi o esforço?</h3><button class="iconbtn" id="clearRpe">Limpar</button></div><p class="smart-explain" style="margin:6px 0 9px">Informe após as séries: 1–3 leve, 4–6 moderado, 7–10 difícil a máximo. Não é uma meta para chegar ao máximo.</p><div class="effort-scale" id="rpeButtons">'+Array.from({length:10},(_,i)=>'<button type="button" data-rpe="'+(i+1)+'" aria-pressed="'+(x.rpe===i+1)+'">'+(i+1)+'</button>').join('')+'</div><p class="smart-explain" id="rpeHint"></p>'+(est?'<p class="smart-explain">Histórico semelhante: esforço estimado '+num(est.value)+'/10 ('+est.n+' registro(s)).</p>':'')+'<div style="margin-top:12px"><span class="smart-label">Intervalo entre séries</span><div class="smart-options" id="restOptions">'+(ex.cardio?[45,60,90,120]:[60,90,120]).map(t=>'<button type="button" data-rest-seconds="'+t+'" aria-pressed="'+((x.restSeconds||90)===t)+'">'+t+'s</button>').join('')+'</div></div><button class="smart-stop" id="symptomStop">Senti dor, coceira ou mal-estar</button></section>';
 }
 function mountEffort(i){
  const d=state.draft,x=d?.items[i];if(!x)return;
@@ -1247,13 +1408,13 @@ const coachBaseSession=openSession;openSession=function(){coachBaseSession();if(
 const coachBaseExercise=openSessionExercise;openSessionExercise=function(i){coachBaseExercise(i);mountEffort(i);if(state.draft&&coachSettings(state.draft.date).symptoms==='yes')$('modalContent').insertAdjacentHTML('afterbegin','<div class="notice">Registre apenas o que já realizou. Não continue o exercício que desencadeou sintomas.</div>')};
 const coachBaseCheckin=renderCheckin;renderCheckin=function(){coachBaseCheckin();renderHome();renderAdaptive(trainingDate,'coachTrain')};
 const coachBaseLoad=loadRun;loadRun=function(date){coachBaseLoad(date);renderRunCoach()};
-const coachBaseMerge=mergeNutrition;mergeNutrition=function(j){coachBaseMerge(j);state.coachDays={...state.coachDays,...cleanCoachDays(j.coachDays)}};
+const coachBaseMerge=mergeNutrition;mergeNutrition=function(j){coachBaseMerge(j);state.coachDays={...state.coachDays,...cleanCoachDays(j.coachDays)};if(j.coachPrefs)state.coachPrefs=cleanCoachPrefs(j.coachPrefs)};
 document.addEventListener('click',ev=>{
  const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.coachKey&&d.coachDate){
   const date=d.coachDate,k=d.coachKey,v=d.coachValue;
   if(k==='energy'){if(!['Bem','Regular','Cansado'].includes(v))return;state.checkins[date]={...(state.checkins[date]||{note:''}),energy:v}}
-  else{const c={...coachSettings(date)};if(k==='minutes'&&[10,20,30].includes(Number(v)))c.minutes=Number(v);else if(k==='sleep'&&['good','poor'].includes(v))c.sleep=v;else if(k==='symptoms'&&['none','yes'].includes(v))c.symptoms=v;else return;state.coachDays[date]=c}
+  else{const c={...coachSettings(date)};if(k==='minutes'&&[10,20,30].includes(Number(v)))c.minutes=Number(v);else if(k==='sleep'&&['good','poor'].includes(v))c.sleep=v;else if(k==='symptoms'&&['none','yes'].includes(v))c.symptoms=v;else if(k==='goal'&&['balanced','fatloss','conditioning','mobility'].includes(v)){c.goal=v;state.coachPrefs.goal=v}else if(k==='impact'&&['low','dynamic'].includes(v)){c.impact=v;state.coachPrefs.impact=v}else return;state.coachDays[date]=c}
   save();renderCheckin();renderRunCoach();
  }else if(d.coachVary){const date=d.coachVary;if(state.drafts[date+'|coach']){say('Finalize ou descarte o treino salvo antes de variar.');return}state.coachDays[date]={...coachSettings(date),variation:(coachSettings(date).variation+1)%1000};save();renderHome();renderAdaptive(trainingDate,'coachTrain')}
  else if(d.coachStart)startAdaptive(d.coachStart);

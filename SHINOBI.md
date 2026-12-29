@@ -31,3 +31,11 @@ A tela inicial usa a ilustração original. Flexão no chão e flexão lenta com
 - Registros de treino, alimentação, perfil, corrida, passos, autenticação e sincronização preservam o formato anterior.
 - Testes: node tests/activity.test.cjs e node tests/access.test.cjs. O segundo verifica 50 IDs únicos, 50 demonstrações em vários instantes, detalhes, sessões e busca.
 - Android 1.1.0, versionCode 2. O APK de depuração é assinado pela chave do ambiente de build; se a assinatura do APK anterior for diferente, faça backup dos registros e sincronize antes de desinstalar.
+
+# Ritmo 2.1.0 · Cardio em casa
+
+- 22 movimentos de cardio novos (72 exercícios no total), com instruções em português, variações de menor impacto e demonstrações femininas articuladas em 2D. As demonstrações são esquemáticas, locais e funcionam sem conexão; não são novos vídeos 3D.
+- Cinco rotinas prontas com exercícios por tempo, descanso e combinações de cardio e força. A ficha e a sessão permitem pausar ou reduzir a velocidade da animação.
+- Coach com objetivo e preferência de impacto, preservando a seleção por tempo e check-in de recuperação. A opção redução de gordura combina cardio e força, sem prometer resultados com base no suor.
+- Mantidos corrida, passos, registros, autenticação e formato persistido. A assinatura definitiva e as mudanças adicionais de sincronização permanecem em espera. Faça backup antes de desinstalar.
+- Android versionCode 10. Testes incluem catálogo, trajetórias das demonstrações, filtros, planos e preferências do Coach.
