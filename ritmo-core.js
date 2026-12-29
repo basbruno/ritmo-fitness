@@ -147,7 +147,12 @@ function clipPath(id){
 const cardioThumbs=new Map();
 const shinobiAtlases={woman:null,man:null};
 function profileModel(){return state.profile?.sex==='Feminino'?'woman':'man'}
+function studio(e){
+ if(e.id==='runkick')return profileModel()==='woman'?'demos/runfemale':'demos/runmale';
+ return !e.cardio&&profileModel()==='man'?clipPath(e.id):null;
+}
 function thumbnail(e){
+ if(studio(e))return '<img class="comic-thumb" loading="lazy" alt="" src="'+studio(e)+'.jpg">';
   const key=profileModel()+':'+e.id;
   if(!cardioThumbs.has(key))try{
     const c=document.createElement('canvas');c.dataset.anim=e.id;c.dataset.model=profileModel();
@@ -159,9 +164,9 @@ function thumbnail(e){
   return src?'<img class="comic-thumb" alt="" src="'+src+'">':'<span class="comic-thumb cardio-placeholder" aria-hidden="true">▶</span>';
 }
 function demo(e){
- const src=clipPath(e.id),model=profileModel();
+ const src=studio(e)||clipPath(e.id),model=profileModel(),initial=studio(e)?'video':model;
  const cue=e.id==='pelvicfloor'?'A imagem mostra a postura. O movimento interno não é visível. Siga as orientações abaixo.':e.id==='diaphragm'?'Respire no seu ritmo. O ciclo do vídeo é ilustrativo.':e.unit.includes('lado')?'Repita dos dois lados.':'';
- return '<section class="exercise-media" data-exercise-media="'+e.id+'" data-default-view="'+model+'"><div class="anim-options" style="display:flex;flex-wrap:wrap;margin:12px 0"><button type="button" data-view="man">Masculina · 2D</button><button type="button" data-view="woman">Feminina · 2D</button>'+(e.cardio?'':'<button type="button" data-view="video">Vídeo original</button>')+'</div><canvas width="640" height="420" class="comic demo" style="aspect-ratio:320/210;height:auto" role="img" data-model="'+model+'" aria-label="Demonstração Shinobi '+(model==='woman'?'feminina':'masculina')+' de '+esc(e.name)+'"></canvas>'+(e.cardio?'':'<video class="comic" poster="'+src+'.jpg" src="'+src+'.mp4" playsinline muted loop controls preload="metadata" aria-label="'+e.name+'"></video>')+'<div class="anim-options" style="display:flex;flex-wrap:wrap"><button type="button" data-toggle-demo>Iniciar</button>'+(e.id==='slowpush'?'<button type="button" data-speed=".36">Descida lenta</button>':'')+'<button type="button" data-speed=".5">0,5×</button><button type="button" data-speed="1">1×</button></div>'+(cue?'<small>'+cue+'</small>':'')+'</section>'
+ return '<section class="exercise-media" data-exercise-media="'+e.id+'" data-default-view="'+initial+'"><div class="anim-options" style="display:flex;flex-wrap:wrap;margin:12px 0"><button type="button" data-view="man">Masculina · 2D</button><button type="button" data-view="woman">Feminina · 2D</button>'+(e.cardio&&!studio(e)?'':'<button type="button" data-view="video">Vídeo de estúdio</button>')+'</div><canvas width="640" height="420" class="comic demo" style="display:none;aspect-ratio:320/210;height:auto" role="img" data-model="'+model+'" aria-label="Demonstração Shinobi '+(model==='woman'?'feminina':'masculina')+' de '+esc(e.name)+'"></canvas>'+(e.cardio&&!studio(e)?'':'<video class="comic" style="display:none" poster="'+src+'.jpg" src="'+src+'.mp4" playsinline muted loop controls preload="metadata" aria-label="'+e.name+'"></video>')+'<div class="anim-options" style="display:flex;flex-wrap:wrap"><button type="button" data-toggle-demo>Iniciar</button>'+(e.id==='slowpush'?'<button type="button" data-speed=".36">Descida lenta</button>':'')+'<button type="button" data-speed=".5">0,5×</button><button type="button" data-speed="1">1×</button></div>'+(cue?'<small>'+cue+'</small>':'')+'</section>'
 }
 let disposeDemo=null;
 function stopDemo(){disposeDemo?.();disposeDemo=null}
@@ -195,6 +200,7 @@ function mountClip(){
    canvas.elapsed=0;
   }
   video?.pause();
+  if(video)video.style.maxHeight='none';
   canvas.style.display=isCanvas()?'block':'none';
   canvas.style.maxHeight='none';
   if(video)video.style.display=isCanvas()?'none':'block';
