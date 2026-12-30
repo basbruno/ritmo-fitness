@@ -50,6 +50,16 @@ const legacy={records:[],profile:p,habits:{},food:[],water:[]};
  app.read().profile.sex='Feminino';app.showExercise('runkick');assert.match(local.get('modalContent').innerHTML,/data-default-view="video".*runfemale.mp4/);assert.match(local.get('modalContent').innerHTML,/Demonstração Shinobi feminina/);
  for(const id of ['march','highmarch']){app.showExercise(id);assert.ok(local.get('modalContent').innerHTML.includes('demos/highmarchfemale.mp4'))}
  app.read().profile.sex='Masculino';app.showExercise('runkick');assert.match(local.get('modalContent').innerHTML,/data-default-view="video".*runmale.mp4/);
+ local.context.RitmoAndroid={};
+ for(const sex of ['Feminino','Masculino']){
+  app.read().profile.sex=sex;
+  for(const ex of app.exercises.filter(x=>x.cardio)){
+   app.showExercise(ex.id);const markup=local.get('modalContent').innerHTML;
+   assert.ok(markup.includes('data-default-view="video"'));
+   if(!['highmarch','runkick'].includes(ex.id))assert.ok(markup.includes('demos/'+ex.id+(sex==='Feminino'?'f':'m')+'.mp4'));
+  }
+ }
+ delete local.context.RitmoAndroid;
  const ids=app.exercises.map(e=>e.id);
  assert.equal(app.exercises.length,72);
  assert.equal(new Set(ids).size,72);
