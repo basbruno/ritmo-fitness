@@ -12,6 +12,25 @@ state.drafts=state.drafts&&typeof state.drafts==='object'?state.drafts:{};state.
 function save(){try{if(state.draft)state.drafts[state.draft.date+'|'+state.draft.plan]=state.draft;if(!accessContext.save(state))throw new Error('storage');return true}catch(e){$('storageWarning').hidden=false;return false}}
 function say(s){$('toast').textContent=s;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,2600)}let toastTimer;
 function persist(msg){const ok=save();renderHome();renderHistory();if(msg)say(ok?msg+(accessContext.mode==='account'?' · sincronização pendente':''):'Registro mantido apenas nesta sessão; exporte o backup.')}
+if(window.RitmoAndroid?.reminders){
+ const panel=$('dailyAlerts'), water=$('dailyWater'), food=$('dailyFood'), status=$('dailyStatus');
+ panel.hidden=false;
+ function refresh(initial){
+  const [w,f,saved,allowed]=window.RitmoAndroid.reminders().split('|');
+  if(initial){water.value=w;food.value=f}
+  status.textContent=saved!=='true'?'Sugestões de horário. Salve para ativar.':!w&&!f?'Lembretes desativados.':allowed==='true'?'Lembretes diários ativos neste aparelho.':'Horários salvos. Ative as notificações do Ritmo no Android.';
+ }
+ refresh(true);
+ window.addEventListener('focus',()=>refresh(false));
+ $('dailySave').onclick=()=>{
+  const times=[water.value.trim(),food.value.trim()];
+  for(const t of times)if(t&&(t.split(',').length>12||t.split(',').some(x=>!/^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(x.trim())))){
+   status.textContent='Use até 12 horários por campo no formato 08:00, 10:30.';return
+  }
+  window.RitmoAndroid.saveReminders(...times);
+  setTimeout(()=>refresh(true),450);
+ };
+}
 const exercises=[
 {id:'push',name:'Flexão inclinada',cat:'Superiores',muscle:'Peitoral · tríceps',sets:2,reps:8,unit:'reps',anim:'push',desc:'Use uma superfície alta, firme e estável, como uma bancada fixa.',steps:['Apoie as mãos um pouco além da largura dos ombros.','Mantenha o corpo alinhado e dobre os cotovelos.','Empurre de volta sem elevar o quadril.'],easy:'Faça na parede se ainda estiver difícil.'},
 {id:'row',name:'Remada com mochila',cat:'Superiores',muscle:'Costas · bíceps',sets:2,reps:10,unit:'reps',anim:'row',desc:'Mochila fechada com poucos livros ou garrafas, bem distribuídos.',steps:['Flexione levemente os joelhos e incline o tronco pelo quadril.','Puxe a mochila em direção à cintura com os cotovelos para trás.','Desça devagar, mantendo a coluna neutra.'],easy:'Comece com a mochila vazia ou bem leve.'},
@@ -145,16 +164,20 @@ function clipPath(id){
  return 'demos/'+(names[id]||id)
 }
 function profileModel(){return state.profile?.sex==='Feminino'?'woman':'man'}
-function studio(e){
- if(e.id==='highmarch'||e.id==='march')return profileModel()==='woman'?'demos/highmarchfemale':'demos/march';
- if(e.id==='runkick')return profileModel()==='woman'?'demos/runfemale':'demos/runmale';
- return clipPath(e.id)
+const soloCardio=new Set(["marchkick","jogplace","highknees","heelmarch","heelrun","jackjump","lateralreach","skaterstep","skaterhop","shadowjab","shadowupper","squatpunch","squatreach","kneepunch","stepforward","floorclimb","wallclimb","shufflestep","squatknee","recoverstep"]);
+let demoSpeed=1;
+try{if(localStorage.getItem('ritmo-speed')==='0.5')demoSpeed=.5}catch{}
+function studio(e,model=profileModel()){
+ const female=model==='woman';
+ if(e.id==='highmarch'||e.id==='march')return female?'demos/highmarchfemale':'demos/march';
+ if(e.id==='runkick')return female?'demos/runfemale':'demos/runmale';
+ return clipPath(e.id)+(female?'f':soloCardio.has(e.id)?'m':'')
 }
 function thumbnail(e){return '<img class="comic-thumb" loading="lazy" alt="" src="'+studio(e)+'.jpg">'}
 function demo(e){
  const src=studio(e);
  const cue=e.id==='pelvicfloor'?'A imagem mostra a postura. O movimento interno não é visível.':e.id==='diaphragm'?'Respire no seu ritmo.':e.unit.includes('lado')?'Repita dos dois lados.':'';
- return '<section class="exercise-media" data-exercise-media="'+e.id+'"><video class="comic" style="aspect-ratio:1;max-height:48vh" poster="'+src+'.jpg" src="'+src+'.mp4" playsinline muted loop controls preload="metadata" aria-label="Vídeo de estúdio de '+esc(e.name)+'"></video><div class="anim-options" style="display:flex;flex-wrap:wrap">'+(e.id==='slowpush'?'<button type="button" data-speed=".36">Descida lenta</button>':'')+'<button type="button" data-speed=".5">0,5×</button><button type="button" data-speed="1">1×</button></div><small data-media-error hidden>Não foi possível abrir o vídeo. Consulte os passos abaixo.</small>'+(cue?'<small>'+cue+'</small>':'')+'</section>'
+ return '<section class="exercise-media" data-exercise-media="'+e.id+'"><video class="comic" style="aspect-ratio:1;max-height:48vh" poster="'+src+'.jpg" src="'+src+'.mp4" playsinline muted loop controls preload="metadata" aria-label="Vídeo de estúdio de '+esc(e.name)+'"></video><div class="anim-options" style="display:flex;flex-wrap:wrap"><button type="button" data-model="woman">Feminino</button><button type="button" data-model="man">Masculino</button></div><div class="anim-options" style="display:flex"><button type="button" data-speed=".5">0,5×</button><button type="button" data-speed="1">1×</button></div><small data-media-error hidden>Não foi possível abrir o vídeo. Consulte os passos abaixo.</small>'+(cue?'<small>'+cue+'</small>':'')+'</section>'
 }
 let disposeDemo=null;
 function stopDemo(){disposeDemo?.();disposeDemo=null}
@@ -167,10 +190,22 @@ function mountClip(){
   buttons.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.speed===v)));
  }
  video.muted=true;video.onerror=()=>{root.querySelector('[data-media-error]').hidden=false};
- rate(root.dataset.exerciseMedia==='slowpush'?.36:1);
- buttons.forEach(b=>b.onclick=()=>{rate(+b.dataset.speed);video.play().catch(()=>{})});
+ const exercise=exercises.find(e=>e.id===root.dataset.exerciseMedia);
+ const models=root.querySelectorAll('[data-model]');
+ const mark=m=>models.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.model===m)));
+ mark(profileModel());
+ rate(demoSpeed);
+ video.onloadedmetadata=()=>rate(demoSpeed);
+ models.forEach(b=>b.onclick=()=>{
+  const src=studio(exercise,b.dataset.model);
+  mark(b.dataset.model);
+  root.querySelector('[data-media-error]').hidden=true;
+  video.poster=src+'.jpg';video.src=src+'.mp4';rate(demoSpeed);
+  video.play().catch(()=>{});
+ });
+ buttons.forEach(b=>b.onclick=()=>{demoSpeed=+b.dataset.speed;try{localStorage.setItem('ritmo-speed',String(demoSpeed))}catch{}rate(demoSpeed);video.play().catch(()=>{})});
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)video.play().catch(()=>{});
- disposeDemo=()=>{video.pause();video.onerror=null}
+ disposeDemo=()=>{video.pause();video.onerror=video.onloadedmetadata=null}
 }
 function explain(e){return (e.cardio?'<p class="routine-note">'+(e.impact==='baixo'?'Sem salto':'Impacto moderado · experimente a adaptação se necessário')+' · movimente-se com controle; descanse se necessário.</p>':'')+(e.equipment?'<p><span class="tag">'+e.equipment+'</span> <span class="tag">'+e.level+'</span></p>':'')+'<p>'+e.desc+'</p><ol class="steps">'+e.steps.map(s=>'<li>'+s+'</li>').join('')+'</ol><div class="notice"><b>Adaptação:</b> '+e.easy+'</div>'}
 function showExercise(id){let e=exercises.find(x=>x.id===id);modal(e.cat,'<h2>'+e.name+'</h2>'+demo(e)+explain(e)+'<button class="btn full" style="margin-top:14px" data-single="'+id+'">Registrar este exercício</button>')}

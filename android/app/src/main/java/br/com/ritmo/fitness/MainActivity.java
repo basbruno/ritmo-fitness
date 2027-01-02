@@ -106,6 +106,7 @@ public final class MainActivity extends Activity {
     }
     @Override public void onRequestPermissionsResult(int code,String[] p,int[] g){
         super.onRequestPermissionsResult(code,p,g);
+        if(code==74){message(Reminders.allowed(this)?"Lembretes ativados.":"Ative as notificações do Ritmo nas configurações do Android.");return;}
         if(code==PERMS){permissionResult=true;web.post(()->{if(ready()&&permissionResult){permissionResult=false;launch();}});}
     }
     @Override protected void onActivityResult(int req,int result,Intent data){
@@ -114,6 +115,24 @@ public final class MainActivity extends Activity {
         if(req==SAVE){String json=pendingExport;pendingExport=null;if(result==RESULT_OK&&data!=null&&data.getData()!=null&&json!=null)try(java.io.OutputStream out=getContentResolver().openOutputStream(data.getData())){if(out!=null)out.write(json.getBytes(StandardCharsets.UTF_8));message("Backup salvo.");}catch(Exception e){message("Não foi possível gravar o backup.");}}
     }
     private final class Bridge {
+        @JavascriptInterface public String reminders(){
+            SharedPreferences p=Reminders.prefs(MainActivity.this);
+            return p.getString("water","08:00,10:00,14:00,16:00,18:00,20:00")+"|"+p.getString("food","07:00,12:00,16:30,19:30")+"|"+p.contains("water")+"|"+Reminders.allowed(MainActivity.this);
+        }
+        @JavascriptInterface public void saveReminders(String water,String food){
+            runOnUiThread(()->{
+                if(!ready())return;
+                try{
+                    String w=Reminders.clean(water), f=Reminders.clean(food);
+                    Reminders.prefs(MainActivity.this).edit().putString("water",w).putString("food",f).apply();
+                    Reminders.schedule(MainActivity.this);
+                    if(w.isEmpty()&&f.isEmpty()){message("Lembretes desativados.");return;}
+                    if(Build.VERSION.SDK_INT>=33&&checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)!=PackageManager.PERMISSION_GRANTED){
+                        requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS},74);
+                    }else message(Reminders.allowed(MainActivity.this)?"Lembretes salvos.":"Ative as notificações do Ritmo no Android.");
+                }catch(IllegalArgumentException e){message("Confira os horários. Use até 12 por categoria.");}
+            });
+        }
         @JavascriptInterface public String snapshot(String key){String owner=scope(key);return owner.isEmpty()?"{}":TrackingService.snapshot(MainActivity.this,owner).toString();}
         @JavascriptInterface public void start(String key,String kind,boolean autoPause,boolean voice){
             String owner=scope(key);String type=Arrays.asList("Corrida leve","Caminhada","Corrida + caminhada","Corrida contínua").contains(kind)?kind:"Corrida leve";

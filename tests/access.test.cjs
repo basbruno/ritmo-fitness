@@ -56,7 +56,11 @@ const legacy={records:[],profile:p,habits:{},food:[],water:[]};
   for(const ex of app.exercises){
    app.showExercise(ex.id);const markup=local.get('modalContent').innerHTML;
    assert.match(markup,/<video /);assert.doesNotMatch(markup,/canvas|data-view|2D|3D/);
-   if(!['highmarch','march','runkick'].includes(ex.id)&&ex.cardio)assert.ok(markup.includes('demos/'+ex.id+'.mp4'));
+   for(const tag of ['data-model="man"','data-model="woman"','data-speed=".5"','data-speed="1"'])assert.ok(markup.includes(tag));
+   const src=markup.match(/src="(demos\/[a-z]+)\.mp4"/)[1];
+   for(const ext of ['.mp4','.jpg'])assert.ok(fs.existsSync(path.join(__dirname,'..',src+ext)),src);
+   if(sex==='Feminino')assert.match(src,/f$|female$/);
+   else assert.doesNotMatch(src,/female$/);
   }
  }
  delete local.context.RitmoAndroid;
@@ -98,7 +102,7 @@ const legacy={records:[],profile:p,habits:{},food:[],water:[]};
 
 
   app.showExercise(id);assert.match(local.get('modalContent').innerHTML,new RegExp('data-exercise-media="'+id+'"'));
-  const clip={runkick:'runmale',highmarch:'march',push:'incline',floorpush:'push',slowpush:'push'}[id]||id;
+  const clip={runkick:'runmale',highmarch:'march',push:'incline',floorpush:'push',slowpush:'push'}[id]||(id+(["marchkick","jogplace","highknees","heelmarch","heelrun","jackjump","lateralreach","skaterstep","skaterhop","shadowjab","shadowupper","squatpunch","squatreach","kneepunch","stepforward","floorclimb","wallclimb","shufflestep","squatknee","recoverstep"].includes(id)?'m':''));
   const media=local.get('modalContent').innerHTML;
 
 
