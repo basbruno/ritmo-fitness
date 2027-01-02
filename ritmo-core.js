@@ -166,6 +166,8 @@ function clipPath(id){
 function profileModel(){return state.profile?.sex==='Feminino'?'woman':'man'}
 const soloCardio=new Set(["marchkick","jogplace","highknees","heelmarch","heelrun","jackjump","lateralreach","skaterstep","skaterhop","shadowjab","shadowupper","squatpunch","squatreach","kneepunch","stepforward","floorclimb","wallclimb","shufflestep","squatknee","recoverstep"]);
 let demoSpeed=1;
+const studioCover=$('studioCover');
+if(studioCover)studioCover.src=studio({id:'squat'})+'.jpg';
 try{if(localStorage.getItem('ritmo-speed')==='0.5')demoSpeed=.5}catch{}
 function studio(e,model=profileModel()){
  const female=model==='woman';
@@ -177,7 +179,7 @@ function thumbnail(e){return '<img class="comic-thumb" loading="lazy" alt="" src
 function demo(e){
  const src=studio(e);
  const cue=e.id==='pelvicfloor'?'A imagem mostra a postura. O movimento interno não é visível.':e.id==='diaphragm'?'Respire no seu ritmo.':e.unit.includes('lado')?'Repita dos dois lados.':'';
- return '<section class="exercise-media" data-exercise-media="'+e.id+'"><video class="comic" style="aspect-ratio:1;max-height:48vh" poster="'+src+'.jpg" src="'+src+'.mp4" playsinline muted loop controls preload="metadata" aria-label="Vídeo de estúdio de '+esc(e.name)+'"></video><div class="anim-options" style="display:flex;flex-wrap:wrap"><button type="button" data-model="woman">Feminino</button><button type="button" data-model="man">Masculino</button></div><div class="anim-options" style="display:flex"><button type="button" data-speed=".5">0,5×</button><button type="button" data-speed="1">1×</button></div><small data-media-error hidden>Não foi possível abrir o vídeo. Consulte os passos abaixo.</small>'+(cue?'<small>'+cue+'</small>':'')+'</section>'
+ return '<section class="exercise-media" data-exercise-media="'+e.id+'"><b>↗ RITMO / STUDIO</b><video class="comic" style="aspect-ratio:1;max-height:48vh" poster="'+src+'.jpg" src="'+src+'.mp4" playsinline muted loop preload="metadata" aria-label="Vídeo de estúdio de '+esc(e.name)+'"></video><input type="range" data-position min="0" max="1000" value="0" aria-label="Posição na repetição"><div class="anim-options" style="display:flex;flex-wrap:wrap"><button type="button" data-model="woman">Feminino</button><button type="button" data-model="man">Masculino</button></div><div class="anim-options" style="display:flex"><button type="button" data-toggle>Reproduzir</button><button type="button" data-speed=".5">0,5×</button><button type="button" data-speed="1">1×</button></div><small data-media-error hidden>Não foi possível abrir o vídeo. Consulte os passos abaixo.</small>'+(cue?'<small>'+cue+'</small>':'')+(e.id==='squat'?'<details><summary>Créditos da animação</summary>Modelos gerados por IA. Poses e ritmo adaptados de Bodyweight Squats, Danielflefil. https://commons.wikimedia.org/wiki/File:Bodyweight_Squats.gif · Adaptação CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/</details>':'')+'</section>'
 }
 let disposeDemo=null;
 function stopDemo(){disposeDemo?.();disposeDemo=null}
@@ -195,17 +197,36 @@ function mountClip(){
  const mark=m=>models.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.model===m)));
  mark(profileModel());
  rate(demoSpeed);
- video.onloadedmetadata=()=>rate(demoSpeed);
+ const bar=root.querySelector('[data-position]'),toggle=root.querySelector('[data-toggle]');
+ let pending=null;
+ function progress(){return pending??(video.duration?video.currentTime/video.duration:0)}
+ function seek(f){
+  pending=f;
+  if(video.readyState>=1&&Number.isFinite(video.duration)&&video.duration>0){
+   video.currentTime=Math.min(f*video.duration,Math.max(0,video.duration-1/60));pending=null;
+  }
+ }
+ function sync(){toggle.textContent=video.paused?'Reproduzir':'Pausar'}
+ function play(){video.play().catch(sync)}
+ video.onpause=video.onplay=sync;
+ toggle.onclick=video.onclick=()=>video.paused?play():video.pause();
+ bar.oninput=()=>{video.pause();seek(+bar.value/1000)};
+ video.ontimeupdate=()=>{if(!video.paused)bar.value=Math.round(progress()*1000)};
+ video.onloadedmetadata=()=>{rate(demoSpeed);if(pending!==null)seek(pending)};
  models.forEach(b=>b.onclick=()=>{
   const src=studio(exercise,b.dataset.model);
+  if(b.getAttribute?.('aria-pressed')==='true')return;
+  const active=!video.paused;
+  pending=progress();
   mark(b.dataset.model);
   root.querySelector('[data-media-error]').hidden=true;
   video.poster=src+'.jpg';video.src=src+'.mp4';rate(demoSpeed);
-  video.play().catch(()=>{});
+  if(active)play();else sync();
  });
- buttons.forEach(b=>b.onclick=()=>{demoSpeed=+b.dataset.speed;try{localStorage.setItem('ritmo-speed',String(demoSpeed))}catch{}rate(demoSpeed);video.play().catch(()=>{})});
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches)video.play().catch(()=>{});
- disposeDemo=()=>{video.pause();video.onerror=video.onloadedmetadata=null}
+ buttons.forEach(b=>b.onclick=()=>{demoSpeed=+b.dataset.speed;try{localStorage.setItem('ritmo-speed',String(demoSpeed))}catch{}rate(demoSpeed)});
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)play();
+ disposeDemo=()=>{video.pause();video.onerror=video.onloadedmetadata=video.onpause=video.onplay=video.ontimeupdate=video.onclick=null}
+
 }
 function explain(e){return (e.cardio?'<p class="routine-note">'+(e.impact==='baixo'?'Sem salto':'Impacto moderado · experimente a adaptação se necessário')+' · movimente-se com controle; descanse se necessário.</p>':'')+(e.equipment?'<p><span class="tag">'+e.equipment+'</span> <span class="tag">'+e.level+'</span></p>':'')+'<p>'+e.desc+'</p><ol class="steps">'+e.steps.map(s=>'<li>'+s+'</li>').join('')+'</ol><div class="notice"><b>Adaptação:</b> '+e.easy+'</div>'}
 function showExercise(id){let e=exercises.find(x=>x.id===id);modal(e.cat,'<h2>'+e.name+'</h2>'+demo(e)+explain(e)+'<button class="btn full" style="margin-top:14px" data-single="'+id+'">Registrar este exercício</button>')}

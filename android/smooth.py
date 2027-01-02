@@ -28,6 +28,9 @@ def diff(a,b):
 
 def render(path):
     rate, frames = read(path)
+    if path.stem in {'squat', 'squatf'}:
+        assert rate==60 and len(frames)==168, path
+        return
     count = round(len(frames)*FPS/rate)
     # Collapse runs of still frames. Retain the timing of genuine holds.
     idx = [0]

@@ -23,3 +23,16 @@ for(const e of list){
  speeds[0].onclick();ctx.stopDemo();ctx.mountClip();assert.equal(video.playbackRate,.5);ctx.stopDemo();
 }
 console.log('player',list.length*4,files.size);assert.equal(files.size,140);
+const bar={value:'500'},toggle={};
+root.querySelector=s=>s==='video'?video:s==='[data-position]'?bar:s==='[data-toggle]'?toggle:{};
+Object.assign(video,{duration:2.8,readyState:1,currentTime:0,paused:true,play(){this.paused=false;this.onplay?.();return Promise.resolve()},pause(){this.paused=true;this.onpause?.()}});
+root.dataset.exerciseMedia='squat';
+ctx.mountClip();
+bar.oninput();assert.equal(video.currentTime,1.4);assert.ok(video.paused);
+mods[0].onclick();video.currentTime=0;video.onloadedmetadata();
+assert.equal(video.src,'demos/squatf.mp4');assert.equal(video.currentTime,1.4);assert.ok(video.paused);
+speeds[0].onclick();assert.equal(video.playbackRate,.5);assert.ok(video.paused);
+toggle.onclick();assert.equal(toggle.textContent,'Pausar');
+mods[1].onclick();video.onloadedmetadata();assert.equal(video.src,'demos/squat.mp4');assert.equal(video.currentTime,1.4);assert.ok(!video.paused);
+ctx.stopDemo();assert.ok(video.paused);
+console.log('PASS Studio');
