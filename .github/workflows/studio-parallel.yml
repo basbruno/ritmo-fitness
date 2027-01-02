@@ -37,7 +37,7 @@ jobs:
           unzip -jo "$apk" 'assets/demos/*.mp4' -d demos >/dev/null
           mkdir -p android/vendor
           unzip -p "$apk" assets/supabase.js > android/vendor/supabase.js
-          sed -i 's/applicationId "br.com.ritmo.fitness"/applicationId "br.com.ritmo.fitness.studio"/' android/app/build.gradle
+          sed -i "/applicationId /s/br.com.ritmo.fitness/br.com.ritmo.fitness.studio/" android/app/build.gradle
           sed -i 's/android:label="Ritmo Fitness"/android:label="Ritmo Studio"/' android/app/src/main/AndroidManifest.xml
           node tests/player.test.cjs
           gradle -p android --no-daemon assembleDebug
