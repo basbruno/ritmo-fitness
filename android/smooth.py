@@ -64,7 +64,7 @@ def render(path):
                 forward = dis.calc(gray[i],gray[j],None)
                 backward = dis.calc(gray[j],gray[i],None)
             for n in range(start,end):
-                t = float(n-start)/(end-start)
+                t = float(n-start)/int(end-start)
                 out = a
                 if n!=start:
                     left = cv.remap(a,grid-forward*t,None,cv.INTER_LINEAR,borderMode=cv.BORDER_REPLICATE)
