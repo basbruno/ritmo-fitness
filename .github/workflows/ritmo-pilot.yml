@@ -1,0 +1,29 @@
+name: Ritmo studio pilot
+on:
+  push:
+    branches: [pilot/filmagens-ritmo]
+    paths: ['.github/workflows/ritmo-pilot.yml']
+permissions: {}
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Prepare attributed exercise clips
+        run: |
+          mkdir pilot
+          python3 -m pip install --user imageio-ffmpeg==0.6.0
+          ffmpeg=$(python3 -c 'import imageio_ffmpeg as f; print(f.get_ffmpeg_exe())')
+          for item in d/df/Bodyweight_Squats.gif 4/43/Narrow_Push_Ups.gif; do
+            name=$(basename "$item" .gif)
+            if curl -fLSs --retry 2 -A "RitmoFitnessPreview/1.0 (https://github.com/basbruno/ritmo-fitness)" "https://upload.wikimedia.org/wikipedia/commons/$item" -o "$name.gif"; then
+              "$ffmpeg" -loglevel error -ignore_loop 1 -i "$name.gif" -an -vf scale=720:720 -pix_fmt yuv420p -c:v libx264 -crf 15 -movflags +faststart -metadata artist=Danielflefil -metadata comment="Converted and scaled, CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ https://commons.wikimedia.org/wiki/File:$name.gif" "pilot/$name.mp4"
+              echo "$name — Danielflefil — https://commons.wikimedia.org/wiki/File:$name.gif — resized MP4 under CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/" >> pilot/CREDITS.txt
+            fi
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: studio-pilot
+          path: pilot/
+          if-no-files-found: error
+          retention-days: 3
