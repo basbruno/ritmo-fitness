@@ -25,7 +25,7 @@ permissions:
 jobs:
   apk:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -49,6 +49,13 @@ jobs:
           mkdir -p android/vendor
           curl --fail --retry 3 -L 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0' -o android/vendor/supabase.js
           test -s android/vendor/supabase.js
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Smooth Android exercise loops
+        run: |
+          python -m pip install numpy==2.2.6 opencv-python-headless==4.11.0.86 imageio-ffmpeg==0.6.0
+          python android/smooth.py
       - name: Validate and build
         run: |
           node tests/activity.test.cjs
@@ -65,8 +72,8 @@ jobs:
       - name: Verify signed APK
         run: |
           mkdir -p dist
-          cp android/app/build/outputs/apk/debug/app-debug.apk dist/Ritmo-Fitness-v2.5.0-debug.apk
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs dist/Ritmo-Fitness-v2.5.0-debug.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk dist/Ritmo-Fitness-v2.5.1-debug.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs dist/Ritmo-Fitness-v2.5.1-debug.apk
           cd dist && sha256sum *.apk > SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
