@@ -1,0 +1,51 @@
+name: Ritmo Studio - instalação paralela
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/cardio-at-home]
+    paths: ['.github/workflows/studio-parallel.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+      - uses: android-actions/setup-android@v3
+      - uses: actions/download-artifact@v4
+        with:
+          name: ritmo-fitness-android
+          run-id: 53300061783
+          github-token: ${{ github.token }}
+          path: verified
+      - name: Build 2.6.0 companion using validated assets
+        run: |
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+          (cd verified && sha256sum -c SHA256SUMS.txt)
+          apk=verified/Ritmo-Fitness-v2.6.0-debug.apk
+          unzip -jo "$apk" 'assets/demos/*.mp4' -d demos >/dev/null
+          mkdir -p android/vendor
+          unzip -p "$apk" assets/supabase.js > android/vendor/supabase.js
+          sed -i 's/applicationId "br.com.ritmo.fitness"/applicationId "br.com.ritmo.fitness.studio"/' android/app/build.gradle
+          sed -i 's/android:label="Ritmo Fitness"/android:label="Ritmo Studio"/' android/app/src/main/AndroidManifest.xml
+          node tests/player.test.cjs
+          gradle -p android --no-daemon assembleDebug
+          mkdir -p dist
+          cp android/app/build/outputs/apk/debug/app-debug.apk dist/Ritmo-Studio-v2.6.0-paralelo.apk
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging dist/*.apk > badging.txt
+          grep -F "package: name='br.com.ritmo.fitness.studio'" badging.txt
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose dist/*.apk
+          cd dist && sha256sum *.apk > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ritmo-studio-paralelo
+          path: dist/
+          retention-days: 30
